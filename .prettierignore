@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+blob-report
+package-lock.json
+*.docx
+KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md
+KICK_THE_MACHINE_CODEX_TASKS.md
+KICK_THE_MACHINE_CODEX_FIRST_PROMPT.txt
+KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md
+KICK_THE_MACHINE_CODEX_TASKS.md
+KICK_THE_MACHINE_CODEX_FIRST_PROMPT.txt

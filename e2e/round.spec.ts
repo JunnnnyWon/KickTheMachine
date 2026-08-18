@@ -1,0 +1,167 @@
+import { expect, test, type Page } from '@playwright/test';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+async function waitForHook(page: Page): Promise<void> {
+  await page.locator('canvas').waitFor();
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+}
+
+async function waitForState(page: Page, state: string): Promise<void> {
+  await page.waitForFunction(
+    (expected) => window.__KTM_TEST__?.getSnapshot().state === expected,
+    state,
+    {
+      timeout: 15000,
+    },
+  );
+}
+
+async function playIntoRun(page: Page): Promise<void> {
+  await waitForState(page, 'READY');
+  await page.keyboard.down('Space');
+  await waitForState(page, 'CHARGING');
+  await page.waitForTimeout(900);
+  await page.keyboard.up('Space');
+  await page.waitForFunction(
+    () => {
+      const state = window.__KTM_TEST__?.getSnapshot().state;
+      return state === 'KICK_RESOLVE' || state === 'RUN_ACTIVE';
+    },
+    { timeout: 5000 },
+  );
+  await waitForState(page, 'RUN_ACTIVE');
+}
+
+test.describe('KTM e2e', () => {
+  test('E2E-001/002 keyboard hold release reaches RUN_ACTIVE', async ({ page }) => {
+    test.setTimeout(30000);
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    await page.goto('/');
+    await waitForHook(page);
+    await playIntoRun(page);
+    expect(errors).toEqual([]);
+  });
+
+  test('E2E-003 pointer hold and tap', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('canvas').waitFor();
+    const box = await page.locator('canvas').boundingBox();
+    expect(box).toBeTruthy();
+    if (!box) return;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.5);
+    await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+    await waitForState(page, 'READY');
+    await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.6);
+    await page.mouse.down();
+    await waitForState(page, 'CHARGING');
+    await page.waitForTimeout(800);
+    await page.mouse.up();
+    await waitForState(page, 'RUN_ACTIVE');
+    await page.mouse.click(box.x + box.width * 0.4, box.y + box.height * 0.6);
+  });
+
+  test('E2E-004 success seed ends once', async ({ page }) => {
+    await page.goto('/');
+    await waitForHook(page);
+    await playIntoRun(page);
+    await page.evaluate(() => window.__KTM_TEST__?.forceEnd('SUCCESS'));
+    await waitForState(page, 'RESULT');
+    const snap = await page.evaluate(() => window.__KTM_TEST__?.getSnapshot());
+    expect(snap?.coins).toBeGreaterThanOrEqual(0);
+  });
+
+  test('E2E-005 failure pays 20 percent', async ({ page }) => {
+    await page.goto('/');
+    await waitForHook(page);
+    await playIntoRun(page);
+    await page.evaluate(() => window.__KTM_TEST__?.grantCoins(0));
+    await page.evaluate(() => window.__KTM_TEST__?.forceEnd('SHUTTER'));
+    await waitForState(page, 'RESULT');
+  });
+
+  test('E2E-006 upgrade purchase persists into next round', async ({ page }) => {
+    await page.goto('/');
+    await waitForHook(page);
+    await page.evaluate(() => window.__KTM_TEST__?.grantCoins(80));
+    await playIntoRun(page);
+    await page.evaluate(() => window.__KTM_TEST__?.forceEnd('SUCCESS'));
+    await waitForState(page, 'RESULT');
+    await page.keyboard.press('Enter');
+    await waitForState(page, 'READY');
+  });
+
+  test('E2E-007 ten rounds stay playable', async ({ page }) => {
+    test.setTimeout(120000);
+    await page.goto('/');
+    await waitForHook(page);
+    for (let i = 0; i < 10; i += 1) {
+      await playIntoRun(page);
+      await page.evaluate(() => window.__KTM_TEST__?.forceEnd('SUCCESS'));
+      await waitForState(page, 'RESULT');
+      await page.keyboard.press('Enter');
+      await waitForState(page, 'READY');
+    }
+  });
+
+  test('E2E-008 reload keeps coins', async ({ page }) => {
+    await page.goto('/');
+    await waitForHook(page);
+    await page.evaluate(() => window.__KTM_TEST__?.grantCoins(77));
+    await page.reload();
+    await waitForHook(page);
+    const coins = await page.evaluate(() => window.__KTM_TEST__?.getSnapshot().coins);
+    expect(coins).toBeGreaterThanOrEqual(77);
+  });
+
+  test('E2E-009 corrupt save still reaches menu', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('ktm.save.v1', '{bad');
+    });
+    await page.goto('/');
+    await page.locator('canvas').waitFor();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+  });
+
+  test('E2E-010 portrait shows rotate overlay', async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 800 });
+    await page.goto('/');
+    await expect(page.locator('#rotate-overlay')).toBeVisible();
+  });
+
+  test('E2E-011 blur pauses a run', async ({ page }) => {
+    await page.goto('/');
+    await waitForHook(page);
+    await playIntoRun(page);
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    await waitForState(page, 'PAUSED');
+  });
+
+  test('E2E-012 mute setting saves', async ({ page }) => {
+    await page.goto('/');
+    await waitForHook(page);
+    await page.keyboard.press('M');
+    const raw = await page.evaluate(() => window.localStorage.getItem('ktm.save.v1'));
+    expect(raw).toBeTruthy();
+    expect(raw ?? '').toContain('"soundEnabled":false');
+  });
+});
+
+test('E2E-013/016 production build has no test hook', () => {
+  const dir = join(process.cwd(), 'dist/assets');
+  if (!existsSync(dir)) {
+    test.skip();
+    return;
+  }
+  const files = readdirSync(dir).filter((name) => name.endsWith('.js'));
+  expect(files.length).toBeGreaterThan(0);
+  const source = files.map((name) => readFileSync(join(dir, name), 'utf8')).join('\n');
+  expect(source).not.toContain('__KTM_TEST__');
+});

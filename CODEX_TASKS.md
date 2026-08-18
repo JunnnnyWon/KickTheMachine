@@ -1,0 +1,3 @@
+# CODEX_TASKS.md
+
+Authoritative ticket list: [`KICK_THE_MACHINE_CODEX_TASKS.md`](./KICK_THE_MACHINE_CODEX_TASKS.md).

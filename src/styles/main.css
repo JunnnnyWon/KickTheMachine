@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111111;
+  color: #f4f0e6;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#game-root {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#game-root canvas {
+  display: block;
+}
+
+#rotate-overlay,
+#error-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #111111;
+  color: #f4f0e6;
+  text-align: center;
+  padding: 32px;
+  font-size: 28px;
+}
+
+#rotate-overlay[hidden],
+#error-overlay[hidden] {
+  display: none;
+}
+
+#error-overlay button {
+  min-width: 160px;
+  min-height: 64px;
+  font-size: 22px;
+  background: #c45c26;
+  color: #111111;
+  border: 3px solid #111111;
+  cursor: pointer;
+}
+
+#rotate-overlay[hidden],
+#error-overlay[hidden] {
+  display: none;
+}

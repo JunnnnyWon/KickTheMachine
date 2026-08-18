@@ -1,0 +1,31 @@
+# README
+
+**KICK THE MACHINE!** is a one-button 2D hypercasual browser game: hold to charge a vending-machine kick, then auto-run left collecting snacks before a security shutter closes.
+
+## Play
+
+Open `npm run dev` or serve `dist/` as static files. Landscape 16:9, logical 1280×720.
+
+- Keyboard: Space / Enter hold-release and jump; P or Esc pause; M mute; R run again on the result screen.
+- Pointer: hold, release, tap on the non-UI canvas.
+- LocalStorage only. No account and no network after the page loads.
+
+## Commands
+
+```bash
+npm ci
+npm run dev
+npm run check
+npm run test:e2e
+npm run test:e2e:prod
+npm run build
+npm run preview
+```
+
+Requires Node.js 24.x.
+
+## Stack
+
+Phaser 3.90.0, Vite 8.2.1, TypeScript 7.0.2, Vitest 4.1.10, Playwright 1.62.1, Prettier 3.9.6.
+
+Authoritative spec: `KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md`. Tickets: `KICK_THE_MACHINE_CODEX_TASKS.md`.
