@@ -1,0 +1,21 @@
+JOB: SHU-DANGER
+ASSET: shutter-danger
+MODE: edit
+ASPECT RATIO: 1:2
+RESOLUTION: 2k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 04_REFERENCES/palette-style-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create a tall vertical rolling security shutter sprite: same shutter very close to closing, intense red lamp, lower edge occupying most of the frame, urgent chevron shapes. Blue-charcoal metal slats, yellow-red hazard edge, fixed camera and fixed width across all states. No wall or room background. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/shutter-danger.png
+
+FINAL TARGET
+256×720px, anchor=bottom-center, atlas=world, Phaser key=shutter:danger
+
+NOTES
+Keep full height and lower edge visible; production crop is 256×720.

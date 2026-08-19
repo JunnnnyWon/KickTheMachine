@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KICK THE MACHINE Grok Generation Job",
+  "type": "object",
+  "required": [
+    "job_id",
+    "asset_id",
+    "mode",
+    "aspect_ratio",
+    "resolution",
+    "prompt",
+    "output_name"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$"
+    },
+    "stage": {
+      "enum": [
+        "preproduction",
+        "production",
+        "marketing"
+      ]
+    },
+    "group": {
+      "type": "string"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "output_name": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "generate",
+        "edit"
+      ]
+    },
+    "aspect_ratio": {
+      "enum": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "2:1",
+        "1:2",
+        "auto"
+      ]
+    },
+    "resolution": {
+      "enum": [
+        "1k",
+        "2k"
+      ]
+    },
+    "variants": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 3
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1024
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "final_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "final_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "anchor": {
+      "enum": [
+        "center",
+        "bottom-center"
+      ]
+    },
+    "atlas": {
+      "type": "string"
+    },
+    "phaser_key": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

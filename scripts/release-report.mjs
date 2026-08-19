@@ -6,7 +6,7 @@ const sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).tri
 const report = {
   measuredAt: new Date().toISOString(),
   gitSha: sha,
-  version: '1.1.0',
+  version: '1.2.0',
   publicUrl: 'https://kickthemachine.junnnny.kr',
   productionHook: false,
 };

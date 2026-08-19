@@ -1,0 +1,21 @@
+JOB: PRE-001
+ASSET: environment-master
+MODE: generate
+ASPECT RATIO: 16:9
+RESOLUTION: 2k
+VARIANTS: 4
+
+UPLOAD REFERENCES
+- 없음
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create a polished full-scene visual reference for a late-night convenience-store aisle in a 2D side-scrolling arcade game. Show the blue vending machine on the right, the snack raider nearby, bright packaged snacks bursting leftward, a rolling security shutter threatening from the far right, and a blue-white emergency exit on the far left. Clear foreground/midground/background separation, readable silhouettes, comic energy, no HUD and no title text.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/environment-master.png
+
+FINAL TARGET
+2048×1152px, anchor=center, atlas=none, Phaser key=none
+
+NOTES
+Choose one variant and save it as 07_OUTPUT_FOLDERS/selected/environment-master.png.

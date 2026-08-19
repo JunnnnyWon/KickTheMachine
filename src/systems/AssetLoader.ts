@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { THEME_ASSETS } from '../config/theme.ts';
+import { THEME_ASSETS, withAssetVersion } from '../config/theme.ts';
 import { createPlaceholderForFailedAsset } from '../ui/placeholders.ts';
 
 export class AssetLoadStats {
@@ -11,15 +11,23 @@ export function queueThemeAssets(scene: Phaser.Scene, stats: AssetLoadStats): vo
   scene.load.atlas(
     'player-atlas',
     THEME_ASSETS['player-atlas'],
-    'assets/images/player/player-atlas.json',
+    withAssetVersion('assets/images/player/player-atlas.json'),
   );
   scene.load.atlas(
     'world-atlas',
     THEME_ASSETS['world-atlas'],
-    'assets/images/world/world-atlas.json',
+    withAssetVersion('assets/images/world/world-atlas.json'),
   );
-  scene.load.atlas('ui-atlas', THEME_ASSETS['ui-atlas'], 'assets/images/ui/ui-atlas.json');
-  scene.load.atlas('vfx-atlas', THEME_ASSETS['vfx-atlas'], 'assets/images/vfx/vfx-atlas.json');
+  scene.load.atlas(
+    'ui-atlas',
+    THEME_ASSETS['ui-atlas'],
+    withAssetVersion('assets/images/ui/ui-atlas.json'),
+  );
+  scene.load.atlas(
+    'vfx-atlas',
+    THEME_ASSETS['vfx-atlas'],
+    withAssetVersion('assets/images/vfx/vfx-atlas.json'),
+  );
   scene.load.image('bg-far', THEME_ASSETS['bg-far']);
   scene.load.image('bg-mid', THEME_ASSETS['bg-mid']);
   scene.load.image('bg-near', THEME_ASSETS['bg-near']);

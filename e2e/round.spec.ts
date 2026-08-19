@@ -5,8 +5,16 @@ import { muteGameAudio } from './mute.ts';
 
 async function waitForHook(page: Page): Promise<void> {
   await page.locator('canvas').waitFor();
-  await page.waitForTimeout(400);
-  await page.keyboard.press('Enter');
+  await page.waitForLoadState('networkidle');
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    await page.keyboard.press('Enter');
+    try {
+      await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 2500 });
+      return;
+    } catch {
+      await page.waitForTimeout(250);
+    }
+  }
   await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
 }
 
@@ -134,8 +142,7 @@ test.describe('KTM e2e', () => {
     });
     await page.goto('/');
     await page.locator('canvas').waitFor();
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+    await waitForHook(page);
   });
 
   test('E2E-010 portrait shows rotate overlay', async ({ page }) => {
@@ -200,4 +207,22 @@ test('E2E-013/016 production build has no test hook', () => {
   expect(files.length).toBeGreaterThan(0);
   const source = files.map((name) => readFileSync(join(dir, name), 'utf8')).join('\n');
   expect(source).not.toContain('__KTM_TEST__');
+});
+
+test('optional marketing and bag assets stay out of dist', () => {
+  const dist = join(process.cwd(), 'dist');
+  if (!existsSync(dist)) {
+    test.skip();
+    return;
+  }
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = join(dir, entry.name);
+      return entry.isDirectory() ? walk(full) : [full];
+    });
+  const names = walk(dist).join('\n');
+  expect(names).not.toMatch(/promo-/);
+  expect(names).not.toMatch(/player-bag/);
+  expect(names).not.toMatch(/asset-source/);
+  expect(names).not.toMatch(/GROK_GENERATION/);
 });

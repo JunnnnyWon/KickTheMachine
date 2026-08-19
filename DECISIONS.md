@@ -59,4 +59,33 @@ Record deviations from SHOULD items, extra dependencies, and balance changes her
 
 ## KTM-029 / KTM-033
 
-- Codex must not fabricate playtest rows. G5 blocks tagging `v1.1.0` and replacing the live v1.0.0 dist.
+- Codex must not fabricate playtest rows. G5 was still pending when Phase 2 shipped to production on owner instruction. Spec3 created annotated tag `v1.1.0` on `1b68592` and does not move it.
+
+## KTM-034 / KTM-035
+
+- Source freeze lives in `artifacts/asset-source/grok-v1/`. The original drop folder `KICK_THE_MACHINE_Grok_Asset_Package_v1.0/` is gitignored so it is not stored twice.
+- Snack domain IDs stay `gum_pack`; Phaser keys are `snack:gum-pack`. Mapping is underscore→hyphen in `theme.ts` only.
+- Commercial use of xAI Grok Imagine outputs is recorded as PENDING human confirmation of current xAI terms. Codex did not stamp APPROVED.
+- `ui-load` is a backpack copy of the UI master. It is mapped, not regenerated.
+
+## KTM-036
+
+- Asset normalize/build uses Python 3.12 + Pillow 12.x as a local tool, like ffmpeg. Not an npm dependency.
+- Halo check uses silhouette pixels that neighbor transparency, not canvas-border pixels. Intended interior greens are not auto-erased.
+- Repeat-build SHA-256 of processed PNG matched for sampled player and background files.
+
+## KTM-037–039
+
+- Atlas pack order is `asset_id` ascending (spec), so world atlas is 2048×2048. File bytes still under the 1.8 MB hard cap.
+- Optional bag frames are processed but not packed into the runtime player atlas.
+- Marketing WebP is not copied to `public/` or `dist/`.
+
+## KTM-041–043
+
+- Charge/kick facing uses `flipX` because canonical frames face left while the machine is to the player's right. Run stays unflipped.
+- Jump uses velocity-selected frames; `animationcomplete` does not end the round.
+- Machine damaged/empty and exit success are visual-only timers/state mirrors. Sensors unchanged.
+
+## KTM-046
+
+- Visual freeze uses Scene pause plus a pinned kick frame, not `game.pause()`. `game.pause()` stopped rendering, so Playwright captured a random in-flight canvas (camera shake / VFX / tutorial HOLD text). Kick snapshot is still Codex-generated, not human-approved.

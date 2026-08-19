@@ -1,0 +1,21 @@
+JOB: VFX-01
+ASSET: vfx-dust
+MODE: edit
+ASPECT RATIO: 1:1
+RESOLUTION: 1k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 04_REFERENCES/palette-style-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create one isolated 2D game VFX sprite: compact off-white dust puff made of five rounded clouds, no floor. Crisp large shapes, no particles outside the safe margin, no glow that fills the entire canvas. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/vfx-dust.png
+
+FINAL TARGET
+256×256px, anchor=center, atlas=vfx, Phaser key=vfx:dust
+
+NOTES
+Reduced Motion may display only the main silhouette.

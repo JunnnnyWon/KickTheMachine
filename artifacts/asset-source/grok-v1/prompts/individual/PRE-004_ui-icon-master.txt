@@ -1,0 +1,22 @@
+JOB: PRE-004
+ASSET: ui-icon-master
+MODE: edit
+ASPECT RATIO: 1:1
+RESOLUTION: 1k
+VARIANTS: 2
+
+UPLOAD REFERENCES
+- 04_REFERENCES/palette-style-reference.png
+- 04_REFERENCES/ui-icon-style-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create a single sample UI icon: a bold backpack silhouette indicating load, flat vector-like shape, navy outline, yellow body, no text, readable at 24 pixels. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/ui-icon-master.png
+
+FINAL TARGET
+1024×1024px, anchor=center, atlas=none, Phaser key=none
+
+NOTES
+Choose one variant and save it as 07_OUTPUT_FOLDERS/selected/ui-icon-master.png.

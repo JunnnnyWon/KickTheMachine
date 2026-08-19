@@ -4,8 +4,9 @@ Read these files before changing gameplay code:
 
 1. [`KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md`](./KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md) — v1.0 implementation contract
 2. [`Spec2/KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC_v1.1_KR.md`](./Spec2/KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC_v1.1_KR.md) — Phase 2 contract
-3. [`KICK_THE_MACHINE_CODEX_TASKS.md`](./KICK_THE_MACHINE_CODEX_TASKS.md) and [`Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md`](./Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md)
-4. This file
+3. [`Spec3/KICK_THE_MACHINE_POST_GROK_ASSET_INTEGRATION_SPEC_v1.2_KR.md`](./Spec3/KICK_THE_MACHINE_POST_GROK_ASSET_INTEGRATION_SPEC_v1.2_KR.md) — Phase 3 contract
+4. [`KICK_THE_MACHINE_CODEX_TASKS.md`](./KICK_THE_MACHINE_CODEX_TASKS.md), [`Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md`](./Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md), and [`Spec3/KICK_THE_MACHINE_POST_GROK_TASKS_v1.2.md`](./Spec3/KICK_THE_MACHINE_POST_GROK_TASKS_v1.2.md)
+5. This file
 
 Short aliases: [`KICK_THE_MACHINE_DEVELOPMENT_SPEC.md`](./KICK_THE_MACHINE_DEVELOPMENT_SPEC.md), [`CODEX_TASKS.md`](./CODEX_TASKS.md).
 
@@ -18,6 +19,7 @@ Short aliases: [`KICK_THE_MACHINE_DEVELOPMENT_SPEC.md`](./KICK_THE_MACHINE_DEVEL
 - Work tickets in numerical order. Later tickets start only after prior acceptance checks pass.
 - After each ticket: run that ticket's required commands; update `CODEX_LOG.md` and `CHANGELOG.md`.
 - Ticket completion reports follow spec section 0.2.
+- Do not stamp HUMAN APPROVAL. Do not fill missing art with placeholders. Do not move tag `v1.1.0`.
 
 ## Quality commands
 
@@ -30,4 +32,8 @@ npm run build
 npm run check
 npm run test:e2e
 npm run test:e2e:prod
+npm run assets:intake
+npm run assets:normalize
+npm run assets:build
+npm run audit:assets
 ```

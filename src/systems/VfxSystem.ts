@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { PARTICLE_POOL_MAX } from '../data/constants.ts';
+import { vfxFrameKey } from '../config/theme.ts';
 import { Pool } from '../utils/pool.ts';
 
 export class VfxSystem {
@@ -9,7 +10,7 @@ export class VfxSystem {
 
   constructor(private readonly scene: Phaser.Scene) {
     this.pool = new Pool(
-      () => scene.add.image(-200, -200, 'vfx-atlas', 'vfx-dust').setDepth(12),
+      () => scene.add.image(-200, -200, 'vfx-atlas', vfxFrameKey('dust')).setDepth(12),
       PARTICLE_POOL_MAX,
       (item) => item.setActive(true).setVisible(true),
       (item) => item.setActive(false).setVisible(false),
@@ -31,7 +32,7 @@ export class VfxSystem {
     for (let i = 0; i < count; i += 1) {
       if (this.pool.activeCount >= PARTICLE_POOL_MAX) return;
       const sprite = this.pool.acquire();
-      sprite.setTexture('vfx-atlas', `vfx-${kind}`);
+      sprite.setTexture('vfx-atlas', vfxFrameKey(kind));
       sprite.setPosition(x + i * 8, y);
       sprite.setAlpha(1);
       sprite.setScale(reduced ? 0.8 : 1);

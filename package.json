@@ -1,6 +1,6 @@
 {
   "name": "kick-the-machine",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,6 +17,13 @@
     "test:e2e:prod": "playwright test -c playwright.prod.config.ts",
     "audit:baseline": "node scripts/audit-baseline.mjs",
     "audit:assets": "node scripts/audit-assets.mjs",
+    "assets:intake": "node scripts/assets-intake.mjs",
+    "assets:lock": "node scripts/assets-lock.mjs",
+    "assets:normalize": "node scripts/run-python.mjs scripts/asset-pipeline/postprocess_assets.py",
+    "assets:build": "node scripts/run-python.mjs scripts/asset-pipeline/build_atlases.py",
+    "assets:contact-sheets": "node scripts/run-python.mjs scripts/asset-pipeline/contact_sheets.py",
+    "assets:validate": "node scripts/run-python.mjs scripts/asset-pipeline/validate_assets.py",
+    "test:asset-contract": "vitest run src/tests/unit/assetContract.test.ts",
     "generate:assets": "node scripts/generate-assets.mjs",
     "simulate:balance": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/simulate-balance.ts",
     "test:visual": "playwright test -c playwright.visual.config.ts",

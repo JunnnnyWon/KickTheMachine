@@ -271,3 +271,53 @@
 - **Human decisions:** Do not overwrite `kickthemachine.junnnny.kr` without playtest.
 - **Issues found:** G5 blocker.
 - **Test results:** local `dist/` build only.
+
+## KTM-034 — Grok intake freeze
+
+- **Purpose:** Freeze Grok sources, checksum, audit 98+7, no game-code edits.
+- **Codex implementation:** Tagged `v1.1.0` at `1b68592`. Branch `phase3/grok-asset-integration`. Copied raw/selected/prompts/metadata/reviews to `artifacts/asset-source/grok-v1/`. Intake 98/98 required.
+- **Human decisions:** Contact-sheet and commercial-terms approval left PENDING.
+- **Issues found:** `ui-load` is a backpack duplicate; no sampled watermarks.
+- **Test results:** `npm run assets:intake` required=98/98 optional=7/7 extra=4 checksums=390.
+
+## KTM-035 — Manifest lock
+
+- **Purpose:** 1:1 lock, licenses, snack key map.
+- **Codex implementation:** `artifacts/asset-build/asset-lock.json`, `ASSET_LICENSES.md` actual Grok rows.
+- **Human decisions:** qaStatus PENDING on all art.
+- **Test results:** required unmapped 0.
+
+## KTM-036 — Normalize
+
+- **Purpose:** Deterministic processed PNG.
+- **Codex implementation:** `scripts/asset-pipeline/postprocess_assets.py` via `npm run assets:normalize`.
+- **Human decisions:** Pillow local tool.
+- **Test results:** validate ok errors=0; repeat SHA match.
+
+## KTM-037–039 — Atlases
+
+- **Purpose:** Player 44, world 33, UI 12, VFX 6, backgrounds 3. Marketing out of runtime.
+- **Codex implementation:** lossless WebP, no rotation/trim, edge extrude, `asset_id` pack order.
+- **Human decisions:** Contact sheets generated; approval PENDING.
+- **Test results:** atlas keys match manifest; optional/marketing not in `public/`.
+
+## KTM-040–043 — Runtime
+
+- **Purpose:** Loader, anims, world, UI/VFX without physics/balance changes.
+- **Codex implementation:** `theme.ts` Phaser keys + `?v=grok-v1`. Jump by velocity. flipX for charge/kick. HUD/menu icons over unchanged hit areas.
+- **Human decisions:** None.
+- **Test results:** unit asset-contract; typecheck.
+
+## KTM-044–046 — QA
+
+- **Purpose:** Readability, perf, visual regression, invariants.
+- **Codex implementation:** 14 visual snapshots. Kick freeze pins `player:kick:3` after Scene pause (not `game.pause()`, which never flushed WebGL). E2E waits retry Enter until `__KTM_TEST__` exists because Phaser text is not in the DOM.
+- **Human decisions:** Snapshot / contact-sheet / commercial-terms approval left PENDING. Codex did not stamp a name.
+- **Test results:** unit 62; `audit:assets` ok gzip ~1.95 MB / 26 files; visual 14 passed twice; e2e 30 passed; `test:e2e:prod` 4 passed (no `__KTM_TEST__`); soak 100 / 358485ms / listeners 1→1. JS gzip 341.57 kB.
+
+## KTM-047–048 — RC / release
+
+- **Purpose:** Tag `v1.2.0-rc.1` then `v1.2.0`, deploy, preserve `v1.1.0`.
+- **Codex implementation:** Version 1.2.0. Production has no `__KTM_TEST__`. RC screenshots copied from the 14 visual baselines (not human-approved). Rollback path: restore `/opt/kickthemachine/releases/` html taken before the v1.2.0 rsync. Tag `v1.1.0` stays on `1b68592`.
+- **Human decisions:** Visual/commercial HUMAN APPROVAL still PENDING; G5 playtest still empty. Engineering deploy on owner instruction to finish Spec3.
+- **Test results:** same as KTM-044–046 plus live smoke after deploy.

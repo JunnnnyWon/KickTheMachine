@@ -1,0 +1,5 @@
+항상 제외:
+text, letters, numbers, labels, prices, brand logos, signatures, watermark, border, frame, HUD, extra characters, extra objects, cropped subject, cast shadow, floor line, photorealism, 3D render, pixel art, anime rendering, Roblox-like block body, gore, horror, weapons, masks, extra limbs, duplicate hands, motion blur, realistic packaging text, overly detailed texture.
+
+배경 에셋에서는 추가 제외:
+player, vending machine, shutter, exit, snack collectibles, loose cans, puddles, cardboard boxes, wet-floor signs, shopping carts, HUD.

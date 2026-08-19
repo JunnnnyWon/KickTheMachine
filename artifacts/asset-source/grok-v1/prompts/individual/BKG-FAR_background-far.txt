@@ -1,0 +1,22 @@
+JOB: BKG-FAR
+ASSET: background-far
+MODE: edit
+ASPECT RATIO: 2:1
+RESOLUTION: 2k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 07_OUTPUT_FOLDERS/selected/environment-master.png
+- 04_REFERENCES/background-crop-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create a horizontally seamless 2D side-scroller background layer. lowest-contrast far layer: large night windows, simple blue city lights and distant building blocks; no shelves or floor objects. Left and right edges must tile exactly. Keep important content inside the central 70 percent height for later 2048x720 crop. No player, machine, shutter, exit, collectibles, obstacles, HUD or text. Full-frame environment, not chroma background.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/background-far.png
+
+FINAL TARGET
+2048×720px, anchor=center, atlas=background, Phaser key=background:far
+
+NOTES
+Post-process from 2:1 source to 2048×720; verify seam at 1280×720.

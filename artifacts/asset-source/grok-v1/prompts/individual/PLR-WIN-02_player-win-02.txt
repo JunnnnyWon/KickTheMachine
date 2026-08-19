@@ -1,0 +1,21 @@
+JOB: PLR-WIN-02
+ASSET: player-win-02
+MODE: edit
+ASPECT RATIO: 3:4
+RESOLUTION: 1k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 07_OUTPUT_FOLDERS/selected/player-master.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Exact approved adult snack raider: medium skin, short navy hair, yellow hoodie, blue cropped vest, charcoal joggers with red stripe, red high-tops, yellow sling bag; 3.5-head proportions, simple hands, left-facing full-body side view. Animation frame 3 of 6 for win. Pose: hold the sling bag proudly toward the viewer while remaining side-on. Match the approved reference exactly: identical face, hair, clothes, colors, body scale and bag. No motion blur, no duplicate limbs, no props. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/player-win-02.png
+
+FINAL TARGET
+96×128px, anchor=bottom-center, atlas=player, Phaser key=player:win:2
+
+NOTES
+Canonical left-facing frame. Runtime may flip the charge/kick states horizontally.

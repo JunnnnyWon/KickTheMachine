@@ -1,16 +1,16 @@
 {
   "images": [
-    "images/player/player-atlas.png",
+    "images/player/player-atlas.webp",
     "images/player/player-atlas.json",
-    "images/world/world-atlas.png",
+    "images/world/world-atlas.webp",
     "images/world/world-atlas.json",
-    "images/ui/ui-atlas.png",
+    "images/ui/ui-atlas.webp",
     "images/ui/ui-atlas.json",
-    "images/vfx/vfx-atlas.png",
+    "images/vfx/vfx-atlas.webp",
     "images/vfx/vfx-atlas.json",
-    "images/background/bg-far.png",
-    "images/background/bg-mid.png",
-    "images/background/bg-near.png"
+    "images/background/bg-far.webp",
+    "images/background/bg-mid.webp",
+    "images/background/bg-near.webp"
   ],
   "audio": [
     "audio/charge-loop.mp3",

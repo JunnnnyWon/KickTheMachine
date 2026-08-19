@@ -7,13 +7,14 @@ import {
   PLAYER_SPRITE_WIDTH,
   PLAYER_START_X,
 } from '../data/constants.ts';
+import { FRAME_KEYS } from '../config/theme.ts';
 
 export function createPlayer(scene: Phaser.Scene): Phaser.Physics.Arcade.Sprite {
   const sprite = scene.physics.add.sprite(
     PLAYER_START_X,
     GROUND_Y,
     'player-atlas',
-    'player-idle-0',
+    FRAME_KEYS.playerIdle0,
   );
   sprite.setOrigin(0.5, 1);
   sprite.body?.setSize(PLAYER_BODY_WIDTH, PLAYER_BODY_HEIGHT);

@@ -1,0 +1,21 @@
+JOB: OBS-PUDDLE-TRIGGERED
+ASSET: obstacle-puddle-triggered
+MODE: edit
+ASPECT RATIO: 1:1
+RESOLUTION: 1k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 04_REFERENCES/palette-style-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create one gameplay obstacle in strict side view: same puddle after contact with a single splash arc and two fading footprints. Muted colors and a low-detail silhouette; it must not resemble a collectible snack. Preserve a clear ground contact shape. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/obstacle-puddle-triggered.png
+
+FINAL TARGET
+128×32px, anchor=bottom-center, atlas=world, Phaser key=obstacle:puddle:triggered
+
+NOTES
+Visual danger boundary must match the existing sensor within 8 px per side.

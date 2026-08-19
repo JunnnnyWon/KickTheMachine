@@ -1,11 +1,15 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { deflateSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public', 'assets');
+const SKIP_IMAGES = existsSync(join(ROOT, 'artifacts/asset-build/asset-lock.json'));
+if (SKIP_IMAGES) {
+  console.log('Skipping raster generation; grok asset lock is present.');
+}
 
 const C = {
   navy: [0x17, 0x36, 0x5d, 255],
@@ -412,30 +416,32 @@ const vfxFrames = ['dust', 'spark', 'ring', 'star', 'crown', 'warning'].map((kin
   img: drawVfx(kind),
 }));
 
-writeAtlas(
-  join(OUT, 'images/player/player-atlas.png'),
-  join(OUT, 'images/player/player-atlas.json'),
-  playerFrames,
-  768,
-);
-writeAtlas(
-  join(OUT, 'images/world/world-atlas.png'),
-  join(OUT, 'images/world/world-atlas.json'),
-  worldFrames,
-  1024,
-);
-writeAtlas(
-  join(OUT, 'images/ui/ui-atlas.png'),
-  join(OUT, 'images/ui/ui-atlas.json'),
-  uiFrames,
-  256,
-);
-writeAtlas(
-  join(OUT, 'images/vfx/vfx-atlas.png'),
-  join(OUT, 'images/vfx/vfx-atlas.json'),
-  vfxFrames,
-  256,
-);
+if (!SKIP_IMAGES) {
+  writeAtlas(
+    join(OUT, 'images/player/player-atlas.png'),
+    join(OUT, 'images/player/player-atlas.json'),
+    playerFrames,
+    768,
+  );
+  writeAtlas(
+    join(OUT, 'images/world/world-atlas.png'),
+    join(OUT, 'images/world/world-atlas.json'),
+    worldFrames,
+    1024,
+  );
+  writeAtlas(
+    join(OUT, 'images/ui/ui-atlas.png'),
+    join(OUT, 'images/ui/ui-atlas.json'),
+    uiFrames,
+    256,
+  );
+  writeAtlas(
+    join(OUT, 'images/vfx/vfx-atlas.png'),
+    join(OUT, 'images/vfx/vfx-atlas.json'),
+    vfxFrames,
+    256,
+  );
+}
 
 function bg(kind) {
   const img = canvas(
@@ -455,9 +461,11 @@ function bg(kind) {
   }
   return img;
 }
-writePng(join(OUT, 'images/background/bg-far.png'), bg('far'));
-writePng(join(OUT, 'images/background/bg-mid.png'), bg('mid'));
-writePng(join(OUT, 'images/background/bg-near.png'), bg('near'));
+if (!SKIP_IMAGES) {
+  writePng(join(OUT, 'images/background/bg-far.png'), bg('far'));
+  writePng(join(OUT, 'images/background/bg-mid.png'), bg('mid'));
+  writePng(join(OUT, 'images/background/bg-near.png'), bg('near'));
+}
 
 const sfx = {
   'charge-loop': tone(180, 400, 0.25),
@@ -494,19 +502,33 @@ for (const [name, samples] of Object.entries(sfx)) {
 }
 
 const manifest = {
-  images: [
-    'images/player/player-atlas.png',
-    'images/player/player-atlas.json',
-    'images/world/world-atlas.png',
-    'images/world/world-atlas.json',
-    'images/ui/ui-atlas.png',
-    'images/ui/ui-atlas.json',
-    'images/vfx/vfx-atlas.png',
-    'images/vfx/vfx-atlas.json',
-    'images/background/bg-far.png',
-    'images/background/bg-mid.png',
-    'images/background/bg-near.png',
-  ],
+  images: SKIP_IMAGES
+    ? [
+        'images/player/player-atlas.webp',
+        'images/player/player-atlas.json',
+        'images/world/world-atlas.webp',
+        'images/world/world-atlas.json',
+        'images/ui/ui-atlas.webp',
+        'images/ui/ui-atlas.json',
+        'images/vfx/vfx-atlas.webp',
+        'images/vfx/vfx-atlas.json',
+        'images/background/bg-far.webp',
+        'images/background/bg-mid.webp',
+        'images/background/bg-near.webp',
+      ]
+    : [
+        'images/player/player-atlas.png',
+        'images/player/player-atlas.json',
+        'images/world/world-atlas.png',
+        'images/world/world-atlas.json',
+        'images/ui/ui-atlas.png',
+        'images/ui/ui-atlas.json',
+        'images/vfx/vfx-atlas.png',
+        'images/vfx/vfx-atlas.json',
+        'images/background/bg-far.png',
+        'images/background/bg-mid.png',
+        'images/background/bg-near.png',
+      ],
   audio: Object.keys(sfx).map((name) => `audio/${name}.mp3`),
 };
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2));

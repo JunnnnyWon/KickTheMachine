@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { COPY } from '../config/copy.ts';
+import { FRAME_KEYS } from '../config/theme.ts';
 import { APP_VERSION, LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../data/constants.ts';
 import type { GameSession } from '../app/GameSession.ts';
 
@@ -59,6 +60,14 @@ export class MenuScene extends Phaser.Scene {
         this.scene.restart();
       },
     );
+    this.add
+      .image(
+        155,
+        520,
+        'ui-atlas',
+        settings.soundEnabled ? FRAME_KEYS.uiSoundOn : FRAME_KEYS.uiSoundOff,
+      )
+      .setDisplaySize(32, 32);
     this.makeButton(
       640,
       520,
@@ -70,6 +79,14 @@ export class MenuScene extends Phaser.Scene {
         this.scene.restart();
       },
     );
+    this.add
+      .image(
+        485,
+        520,
+        'ui-atlas',
+        settings.reducedMotion ? FRAME_KEYS.uiMotionOn : FRAME_KEYS.uiMotionOff,
+      )
+      .setDisplaySize(32, 32);
     this.makeButton(
       1000,
       520,
@@ -78,6 +95,7 @@ export class MenuScene extends Phaser.Scene {
       this.session.isResetArmed() ? COPY.resetConfirm : COPY.reset,
       () => this.handleReset(),
     );
+    this.add.image(865, 520, 'ui-atlas', FRAME_KEYS.uiReset).setDisplaySize(32, 32);
 
     if (this.session.consumeStorageToast()) {
       this.add

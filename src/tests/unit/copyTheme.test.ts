@@ -19,7 +19,7 @@ describe('KTM-020 copy and theme', () => {
   it('maps each theme asset key once', () => {
     const values = Object.values(THEME_ASSETS);
     expect(new Set(values).size).toBe(values.length);
-    expect(THEME.assets['player-atlas']).toContain('player-atlas.png');
+    expect(THEME.assets['player-atlas']).toContain('player-atlas.webp');
   });
 });
 

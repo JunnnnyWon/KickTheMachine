@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.0 — Grok production art
+
+Engineering complete for KTM-034–046. Runtime art is Grok Imagine output packed as lossless WebP atlases. Gameplay, physics, and save schema are unchanged vs `v1.1.0`. **HUMAN APPROVAL is still PENDING** (contact sheets, commercial-use terms, visual snapshot sign-off). Codex did not stamp approver names.
+
+### KTM-034–039
+
+- Frozen source under `artifacts/asset-source/grok-v1/` with SHA-256. Required 98/98 mapped. Optional bag/marketing excluded from runtime.
+- Deterministic `assets:normalize` / `assets:build` (Python/Pillow). Repeat-build hashes match. Player 44, world 33, UI 12, VFX 6, backgrounds 3.
+
+### KTM-040–043
+
+- Theme/loader uses manifest Phaser keys (`player:idle:0`, `snack:gum-pack`) and `?v=grok-v1` cache busting. Jump frames follow vertical velocity. Machine/shutter/exit states are visual only.
+
+### KTM-044–048
+
+- Visual snapshots exist but are **not human-approved**. `freezeVisual` pauses the Scene and pins the kick frame so Playwright is stable. Image budget is under the 5.5 MB hard cap. Tags `v1.2.0-rc.1` / `v1.2.0` do not move `v1.1.0`.
+
 ## 1.1.0-rc.1 — Phase 2 technical candidate
 
 Engineering complete for KTM-020–028 and KTM-030–033 automation. **KTM-029 / G5 is blocked** (no five-person playtest; no fabricated T01–T05). Public URL is still the v1.0.0 dist. No `v1.1.0` tag and no production deploy until G5.

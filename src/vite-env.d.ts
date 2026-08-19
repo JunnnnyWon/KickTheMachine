@@ -28,6 +28,8 @@ declare global {
       forceEnd(reason: 'SUCCESS' | 'SHUTTER'): void;
       grantCoins(amount: number): void;
       setSeed(seed: number): void;
+      setReducedMotion?(enabled: boolean): void;
+      freezeVisual?(): void;
     };
   }
 }

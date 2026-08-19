@@ -1,0 +1,29 @@
+프로젝트 루트의 AGENTS.md, KICK_THE_MACHINE_DEVELOPMENT_SPEC.md v1.0,
+KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC.md v1.1,
+KICK_THE_MACHINE_POST_GROK_ASSET_INTEGRATION_SPEC_v1.2_KR.md,
+KICK_THE_MACHINE_POST_GROK_TASKS_v1.2.md를 모두 읽어라.
+
+기존 v1.1.0 태그를 이동·삭제·덮어쓰지 마라.
+phase3/grok-asset-integration 브랜치에서 KTM-034만 수행하라.
+
+Grok 생성 결과가 완료되었다는 설명만 신뢰하지 말고 실제 파일을 검사하라.
+필수 98개, 선택 7개, job ID, asset manifest, 파일명, 중복, 누락,
+워터마크, 브랜드, 읽을 수 있는 문구, 잘림, 디자인 드리프트,
+프롬프트 기록, 참조 권리, 라이선스 근거를 감사하라.
+
+이번 티켓에서는 게임 코드, 상태 머신, 밸런스, 물리 센서,
+저장 스키마, dependency, 이미지 내용, 후처리 스크립트를 변경하지 마라.
+누락·불합격 파일을 placeholder나 코드 도형으로 채우지 마라.
+확인할 수 없는 사실은 UNKNOWN 또는 BLOCKED로 기록하라.
+
+완료 후 다음 순서로 보고하라.
+1. 티켓 ID와 완료/차단 상태
+2. 현재 브랜치, Git SHA, working tree
+3. 변경 파일 목록
+4. 필수/선택 에셋 실제 집계
+5. 실행 명령과 실제 결과
+6. 차단 문제와 관련 job ID
+7. HUMAN APPROVAL 필요 항목
+8. KTM-035 착수 가능 여부
+
+다음 티켓은 시작하지 마라.

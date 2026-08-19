@@ -53,9 +53,18 @@ await page.addInitScript(() => {
 });
 await page.goto(url);
 await page.locator('canvas').waitFor();
-await page.waitForTimeout(400);
-await page.keyboard.press('Enter');
-await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+await page.waitForLoadState('networkidle');
+for (let attempt = 0; attempt < 8; attempt += 1) {
+  await page.keyboard.press('Enter');
+  try {
+    await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 2500 });
+    break;
+  } catch {
+    if (attempt === 7) {
+      await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+    }
+  }
+}
 const start = Date.now();
 let listenerStart = 0;
 let listenerEnd = 0;
@@ -68,7 +77,7 @@ try {
       listenerStart =
         (await page.evaluate(() => window.__KTM_TEST__?.getSnapshot().listeners)) ?? 0;
     await page.keyboard.down('Space');
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(900);
     await page.keyboard.up('Space');
     await page.waitForFunction(
       () => window.__KTM_TEST__?.getSnapshot().state === 'RUN_ACTIVE',

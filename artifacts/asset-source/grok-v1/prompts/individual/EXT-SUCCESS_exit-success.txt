@@ -1,0 +1,21 @@
+JOB: EXT-SUCCESS
+ASSET: exit-success
+MODE: edit
+ASPECT RATIO: 3:4
+RESOLUTION: 1k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 04_REFERENCES/palette-style-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create one side-scroller safe-zone exit asset: same exit door fully open toward the left, bright off-white-blue safe glow and a clear open passage, celebratory but not overexposed. Strong rectangular silhouette and blue-white safe language; no green emergency text. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/exit-success.png
+
+FINAL TARGET
+240×320px, anchor=bottom-center, atlas=world, Phaser key=exit:success
+
+NOTES
+Success state must read as open within 300 ms.

@@ -1,0 +1,22 @@
+JOB: PRE-003
+ASSET: machine-master
+MODE: edit
+ASPECT RATIO: 3:4
+RESOLUTION: 2k
+VARIANTS: 4
+
+UPLOAD REFERENCES
+- 04_REFERENCES/palette-style-reference.png
+- 04_REFERENCES/machine-proportion-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Exact approved retro vending machine: blue body, yellow trim, white product window, charcoal chute, one red lamp, rounded corners, no labels; fixed slight front-left view and proportions. Idle state, fully stocked window, calm lamp, closed chute. Produce one isolated machine only. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/machine-master.png
+
+FINAL TARGET
+768×1024px, anchor=bottom-center, atlas=none, Phaser key=none
+
+NOTES
+Choose one variant and save it as 07_OUTPUT_FOLDERS/selected/machine-master.png.

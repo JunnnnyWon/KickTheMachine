@@ -25,7 +25,7 @@ import {
   WORLD_WIDTH,
 } from '../data/constants.ts';
 import { COPY } from '../config/copy.ts';
-import { obstacleTextureKey, snackTextureKey } from '../config/theme.ts';
+import { FRAME_KEYS, jumpFrameKey, obstacleTextureKey, snackTextureKey } from '../config/theme.ts';
 import { AudioJuiceSystem } from '../systems/AudioJuiceSystem.ts';
 import { CollisionResolver } from '../systems/CollisionResolver.ts';
 import { InputRouter, isJumpLocked } from '../systems/InputSystem.ts';
@@ -99,6 +99,9 @@ export class GameScene extends Phaser.Scene {
   private tutorialText!: Phaser.GameObjects.Text;
   private pauseBtn!: Phaser.GameObjects.Rectangle;
   private muteBtn!: Phaser.GameObjects.Rectangle;
+  private muteIcon!: Phaser.GameObjects.Image;
+  private exitSprite!: Phaser.GameObjects.Image;
+  private bgNear!: Phaser.GameObjects.TileSprite;
   private vfx!: VfxSystem;
   private lastWarn: WarnBand | null = null;
   private lastSuccess = false;
@@ -106,6 +109,7 @@ export class GameScene extends Phaser.Scene {
   private sensorsOn = false;
   private resumeArmed = false;
   private spaceKey: Phaser.Input.Keyboard.Key | undefined;
+  private flashOverlay: Phaser.GameObjects.Rectangle | undefined;
 
   constructor() {
     super('GameScene');
@@ -167,12 +171,15 @@ export class GameScene extends Phaser.Scene {
       }
       this.lastWarn = warn;
       this.vfx.setWarning(warn, now, this.session.getSettings().reducedMotion);
+      const stage = this.shutter.stage(this.player.x);
       const shutterFrame =
-        warn === 'DANGER'
-          ? 'shutter-danger'
-          : warn === 'WARNING'
-            ? 'shutter-warning'
-            : 'shutter-far';
+        stage === 'CAPTURE'
+          ? FRAME_KEYS.shutterCatch
+          : warn === 'DANGER'
+            ? FRAME_KEYS.shutterDanger
+            : warn === 'WARNING'
+              ? FRAME_KEYS.shutterWarning
+              : FRAME_KEYS.shutterFar;
       this.shutterSprite.setFrame(shutterFrame);
       this.audio.setAlarmLoop(true, warn === 'DANGER' ? 1.15 : 1);
       this.syncAnim(state);
@@ -218,6 +225,7 @@ export class GameScene extends Phaser.Scene {
     this.lastSuccess = result.success;
     this.session.applyResult(result);
     this.bus.emit('ROUND_ENDED', result);
+    if (result.success) this.exitSprite.setFrame(FRAME_KEYS.exitSuccess);
     this.player.setVelocity(0, 0);
     this.audio.play(result.success ? 'success' : 'fail_slam');
     this.queue(SETTLE_MAX_MS, () => {
@@ -364,7 +372,16 @@ export class GameScene extends Phaser.Scene {
       perfect: result.rating === 'PERFECT',
     });
     if (onboard !== null) applyOnboardingLayout(this.layout, onboard);
-    this.machine.setFrame(result.rating === 'PERFECT' ? 'machine-impact' : 'machine-charging');
+    this.machine.setFrame(FRAME_KEYS.machineImpact);
+    this.queue(150, () => {
+      if (this.sm.getState() === 'KICK_RESOLVE') this.machine.setFrame(FRAME_KEYS.machineDamaged);
+    });
+    this.queue(650, () => {
+      const state = this.sm.getState();
+      if (state === 'KICK_RESOLVE' || state === 'RUN_ACTIVE') {
+        this.machine.setFrame(FRAME_KEYS.machineEmpty);
+      }
+    });
     this.spawnLayout();
     if (!this.session.getSettings().reducedMotion) {
       const perfect = result.rating === 'PERFECT';
@@ -454,8 +471,12 @@ export class GameScene extends Phaser.Scene {
     this.vfx.releaseAll();
     this.player.setPosition(PLAYER_START_X, GROUND_Y);
     this.player.setVelocity(0, 0);
+    this.player.setFlipX(true);
     this.shutterSprite.x = SHUTTER_START_X;
+    this.shutterSprite.setFrame(FRAME_KEYS.shutterFar);
     this.machine.setPosition(MACHINE_X, GROUND_Y);
+    this.machine.setFrame(FRAME_KEYS.machineIdle);
+    this.exitSprite.setFrame(FRAME_KEYS.exitIdle);
     if (this.sm.getState() === 'MENU') this.sm.transition('ROUND_INTRO');
     this.queue(ROUND_INTRO_MS, () => {
       if (this.sm.getState() === 'ROUND_INTRO') this.sm.transition('READY');
@@ -605,6 +626,7 @@ export class GameScene extends Phaser.Scene {
     const next = !this.session.getSettings().soundEnabled;
     this.session.setSettings({ soundEnabled: next });
     this.audio.setEnabled(next);
+    this.muteIcon.setFrame(next ? FRAME_KEYS.uiSoundOn : FRAME_KEYS.uiSoundOff);
   }
 
   private isUi(pointer: Phaser.Input.Pointer): boolean {
@@ -631,24 +653,34 @@ export class GameScene extends Phaser.Scene {
   private buildWorld(): void {
     this.cameras.main.setBackgroundColor(0x17365d);
     this.cameras.main.setBounds(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT);
+    const reduced = this.session.getSettings().reducedMotion;
     this.add
       .tileSprite(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT, 'bg-far')
       .setOrigin(0, 0)
-      .setScrollFactor(PARALLAX_FAR);
+      .setScrollFactor(PARALLAX_FAR)
+      .setDepth(0);
     this.add
       .tileSprite(0, 80, WORLD_WIDTH, LOGICAL_HEIGHT - 80, 'bg-mid')
       .setOrigin(0, 0)
-      .setScrollFactor(PARALLAX_MID);
-    this.add
+      .setScrollFactor(PARALLAX_MID)
+      .setDepth(0);
+    this.bgNear = this.add
       .tileSprite(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT, 'bg-near')
       .setOrigin(0, 0)
-      .setScrollFactor(PARALLAX_NEAR)
-      .setDepth(2);
+      .setScrollFactor(reduced ? PARALLAX_NEAR * 0.5 : PARALLAX_NEAR)
+      .setDepth(1);
     const ground = this.add.rectangle(WORLD_WIDTH / 2, GROUND_Y + 40, WORLD_WIDTH, 80, 0x3d2c22);
+    ground.setDepth(2);
     this.physics.add.existing(ground, true);
-    this.machine = createVendingMachine(this);
-    this.shutterSprite = createShutter(this);
+    this.exitSprite = this.add
+      .image(EXIT_X, GROUND_Y, 'world-atlas', FRAME_KEYS.exitIdle)
+      .setOrigin(0.5, 1)
+      .setDepth(4);
+    this.machine = createVendingMachine(this).setDepth(5);
+    this.shutterSprite = createShutter(this).setDepth(8);
     this.player = createPlayer(this);
+    this.player.setDepth(6);
+    this.player.setFlipX(true);
     this.physics.add.collider(this.player, ground);
     this.physics.world.setBounds(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT);
     this.snackPool = new Pool(
@@ -660,6 +692,8 @@ export class GameScene extends Phaser.Scene {
           snackTextureKey('gum_pack'),
         );
         sprite.body?.setAllowGravity(false);
+        sprite.setDepth(5);
+        sprite.setOrigin(0.5, 0.5);
         this.physics.add.overlap(
           this.player,
           sprite,
@@ -687,6 +721,8 @@ export class GameScene extends Phaser.Scene {
           obstacleTextureKey('can'),
         );
         sprite.body?.setAllowGravity(false);
+        sprite.setDepth(5);
+        sprite.setOrigin(0.5, 1);
         this.physics.add.overlap(
           this.player,
           sprite,
@@ -719,32 +755,43 @@ export class GameScene extends Phaser.Scene {
         color: '#f4f0e6',
       })
       .setOrigin(0.5)
-      .setVisible(false);
+      .setVisible(false)
+      .setDepth(10);
     this.tutorialText = this.add
       .text(MACHINE_X - 160, 140, '', {
         fontFamily: 'Georgia, Times New Roman, serif',
         fontSize: '22px',
         color: '#f2c811',
       })
-      .setOrigin(0.5);
+      .setOrigin(0.5)
+      .setDepth(10);
     this.pauseBtn = this.add
       .rectangle(LOGICAL_WIDTH - 48, 48, 64, 64, 0xf4f0e6)
       .setScrollFactor(0)
       .setInteractive({ useHandCursor: true })
-      .setData('ui', true);
+      .setData('ui', true)
+      .setDepth(20);
     this.add
-      .text(LOGICAL_WIDTH - 48, 48, 'P', { fontSize: '24px', color: '#111111' })
-      .setOrigin(0.5)
-      .setScrollFactor(0);
+      .image(LOGICAL_WIDTH - 48, 48, 'ui-atlas', FRAME_KEYS.uiPause)
+      .setDisplaySize(40, 40)
+      .setScrollFactor(0)
+      .setDepth(21);
     this.muteBtn = this.add
       .rectangle(LOGICAL_WIDTH - 120, 48, 64, 64, 0xf4f0e6)
       .setScrollFactor(0)
       .setInteractive({ useHandCursor: true })
-      .setData('ui', true);
-    this.add
-      .text(LOGICAL_WIDTH - 120, 48, 'M', { fontSize: '24px', color: '#111111' })
-      .setOrigin(0.5)
-      .setScrollFactor(0);
+      .setData('ui', true)
+      .setDepth(20);
+    this.muteIcon = this.add
+      .image(
+        LOGICAL_WIDTH - 120,
+        48,
+        'ui-atlas',
+        this.session.getSettings().soundEnabled ? FRAME_KEYS.uiSoundOn : FRAME_KEYS.uiSoundOff,
+      )
+      .setDisplaySize(40, 40)
+      .setScrollFactor(0)
+      .setDepth(21);
     this.pauseBtn.on('pointerup', () => {
       if (this.sm.getState() === 'PAUSED') this.requestResume();
       else this.requestPause();
@@ -754,9 +801,15 @@ export class GameScene extends Phaser.Scene {
 
   private syncAnim(state: RoundState): void {
     const airborne = !(this.player.body?.blocked.down || this.player.body?.touching.down);
+    const faceRight =
+      state === 'READY' ||
+      state === 'CHARGING' ||
+      state === 'KICK_RESOLVE' ||
+      state === 'ROUND_INTRO';
+    this.player.setFlipX(faceRight);
     if (state === 'CHARGING') {
       syncPlayerAnim(this.player, 'player:charge');
-      this.machine.setFrame('machine-charging');
+      this.machine.setFrame(FRAME_KEYS.machineCharging);
       return;
     }
     if (state === 'KICK_RESOLVE') {
@@ -764,7 +817,16 @@ export class GameScene extends Phaser.Scene {
       return;
     }
     if (state === 'RUN_ACTIVE') {
-      syncPlayerAnim(this.player, airborne ? 'player:jump' : 'player:run');
+      if (this.hits.stumbleMultiplier(this.time.now) < 1 && !airborne) {
+        syncPlayerAnim(this.player, 'player:stumble');
+        return;
+      }
+      if (airborne && this.player.body) {
+        this.player.anims.stop();
+        this.player.setFrame(jumpFrameKey(this.player.body.velocity.y));
+        return;
+      }
+      syncPlayerAnim(this.player, 'player:run');
       return;
     }
     if (state === 'RESULT' || state === 'ROUND_SETTLE') {
@@ -784,7 +846,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private flash(ms: number): void {
-    const rect = this.add
+    this.flashOverlay?.destroy();
+    this.flashOverlay = this.add
       .rectangle(
         LOGICAL_WIDTH / 2,
         LOGICAL_HEIGHT / 2,
@@ -793,8 +856,12 @@ export class GameScene extends Phaser.Scene {
         0xffffff,
         0.25,
       )
-      .setScrollFactor(0);
-    this.time.delayedCall(ms, () => rect.destroy());
+      .setScrollFactor(0)
+      .setDepth(40);
+    this.time.delayedCall(ms, () => {
+      this.flashOverlay?.destroy();
+      this.flashOverlay = undefined;
+    });
   }
 
   private queue(delay: number, callback: () => void): void {
@@ -833,6 +900,32 @@ export class GameScene extends Phaser.Scene {
         },
         setSeed: (seed) => {
           this.session.setForcedSeed(seed);
+        },
+        setReducedMotion: (enabled) => {
+          this.session.setSettings({ reducedMotion: enabled });
+          this.bgNear.setScrollFactor(enabled ? PARALLAX_NEAR * 0.5 : PARALLAX_NEAR);
+        },
+        freezeVisual: () => {
+          this.cameras.main.resetFX();
+          this.flashOverlay?.destroy();
+          this.flashOverlay = undefined;
+          const state = this.sm.getState();
+          if (state === 'KICK_RESOLVE') {
+            this.tweens.killAll();
+            this.vfx.releaseAll();
+            this.player.anims.stop();
+            this.player.setFrame('player:kick:3');
+            this.player.setFlipX(true);
+            this.machine.setFrame(FRAME_KEYS.machineImpact);
+            this.holdText.setVisible(false);
+            this.tutorialText.setVisible(false);
+            this.cameras.main.stopFollow();
+            this.cameras.main.centerOn(MACHINE_X - 160, LOGICAL_HEIGHT / 2);
+          }
+          this.physics.world.pause();
+          this.anims.pauseAll();
+          this.tweens.pauseAll();
+          this.sys.pause();
         },
       };
     }

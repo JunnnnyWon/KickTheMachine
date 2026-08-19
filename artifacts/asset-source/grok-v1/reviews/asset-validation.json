@@ -1,0 +1,967 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "snack silhouettes may be too similar: snack-cola-can / snack-energy-can",
+    "snack silhouettes may be too similar: snack-cola-can / snack-icecream-cup",
+    "snack silhouettes may be too similar: snack-chips-bag / snack-cookie-box",
+    "snack silhouettes may be too similar: snack-chips-bag / snack-golden-chips",
+    "snack silhouettes may be too similar: snack-chips-bag / snack-mystery-snack",
+    "snack silhouettes may be too similar: snack-chips-bag / snack-jackpot-crate",
+    "snack silhouettes may be too similar: snack-cookie-box / snack-golden-chips",
+    "snack silhouettes may be too similar: snack-cookie-box / snack-mystery-snack",
+    "snack silhouettes may be too similar: snack-cookie-box / snack-jackpot-crate",
+    "snack silhouettes may be too similar: snack-energy-can / snack-icecream-cup",
+    "snack silhouettes may be too similar: snack-donut-box / snack-mystery-snack",
+    "snack silhouettes may be too similar: snack-donut-box / snack-jackpot-crate",
+    "snack silhouettes may be too similar: snack-golden-chips / snack-jackpot-crate",
+    "snack silhouettes may be too similar: snack-mystery-snack / snack-jackpot-crate"
+  ],
+  "assets": [
+    {
+      "asset_id": "player-idle-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 9270
+    },
+    {
+      "asset_id": "player-idle-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10182
+    },
+    {
+      "asset_id": "player-idle-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 9060
+    },
+    {
+      "asset_id": "player-idle-03",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 9115
+    },
+    {
+      "asset_id": "player-charge-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 14119
+    },
+    {
+      "asset_id": "player-charge-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12567
+    },
+    {
+      "asset_id": "player-charge-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12251
+    },
+    {
+      "asset_id": "player-charge-03",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 11488
+    },
+    {
+      "asset_id": "player-charge-04",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12818
+    },
+    {
+      "asset_id": "player-charge-05",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 11198
+    },
+    {
+      "asset_id": "player-kick-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12677
+    },
+    {
+      "asset_id": "player-kick-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 13567
+    },
+    {
+      "asset_id": "player-kick-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10899
+    },
+    {
+      "asset_id": "player-kick-03",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12254
+    },
+    {
+      "asset_id": "player-kick-04",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10882
+    },
+    {
+      "asset_id": "player-kick-05",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10299
+    },
+    {
+      "asset_id": "player-run-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12859
+    },
+    {
+      "asset_id": "player-run-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 14903
+    },
+    {
+      "asset_id": "player-run-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 13218
+    },
+    {
+      "asset_id": "player-run-03",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 13969
+    },
+    {
+      "asset_id": "player-run-04",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 13353
+    },
+    {
+      "asset_id": "player-run-05",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12602
+    },
+    {
+      "asset_id": "player-run-06",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12501
+    },
+    {
+      "asset_id": "player-run-07",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 13594
+    },
+    {
+      "asset_id": "player-jump-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 11002
+    },
+    {
+      "asset_id": "player-jump-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12296
+    },
+    {
+      "asset_id": "player-jump-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10756
+    },
+    {
+      "asset_id": "player-stumble-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12612
+    },
+    {
+      "asset_id": "player-stumble-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10909
+    },
+    {
+      "asset_id": "player-stumble-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 13339
+    },
+    {
+      "asset_id": "player-stumble-03",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 11817
+    },
+    {
+      "asset_id": "player-stumble-04",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 13370
+    },
+    {
+      "asset_id": "player-win-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 9792
+    },
+    {
+      "asset_id": "player-win-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10286
+    },
+    {
+      "asset_id": "player-win-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 8692
+    },
+    {
+      "asset_id": "player-win-03",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10388
+    },
+    {
+      "asset_id": "player-win-04",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 11472
+    },
+    {
+      "asset_id": "player-win-05",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10326
+    },
+    {
+      "asset_id": "player-caught-00",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10088
+    },
+    {
+      "asset_id": "player-caught-01",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 10997
+    },
+    {
+      "asset_id": "player-caught-02",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 9751
+    },
+    {
+      "asset_id": "player-caught-03",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 14806
+    },
+    {
+      "asset_id": "player-caught-04",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 12179
+    },
+    {
+      "asset_id": "player-caught-05",
+      "size": [
+        96,
+        128
+      ],
+      "mode": "RGBA",
+      "bytes": 14227
+    },
+    {
+      "asset_id": "player-bag-low",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 3021
+    },
+    {
+      "asset_id": "player-bag-mid",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 3167
+    },
+    {
+      "asset_id": "player-bag-full",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 3846
+    },
+    {
+      "asset_id": "machine-idle",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 37337
+    },
+    {
+      "asset_id": "machine-charging",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 47405
+    },
+    {
+      "asset_id": "machine-impact",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 50367
+    },
+    {
+      "asset_id": "machine-damaged",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 51042
+    },
+    {
+      "asset_id": "machine-empty",
+      "size": [
+        192,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 39603
+    },
+    {
+      "asset_id": "snack-gum-pack",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4192
+    },
+    {
+      "asset_id": "snack-cola-can",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 3064
+    },
+    {
+      "asset_id": "snack-chips-bag",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4789
+    },
+    {
+      "asset_id": "snack-choco-bar",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 2706
+    },
+    {
+      "asset_id": "snack-cookie-box",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4488
+    },
+    {
+      "asset_id": "snack-energy-can",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 2329
+    },
+    {
+      "asset_id": "snack-donut-box",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4850
+    },
+    {
+      "asset_id": "snack-icecream-cup",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 3512
+    },
+    {
+      "asset_id": "snack-golden-chips",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4480
+    },
+    {
+      "asset_id": "snack-mystery-snack",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4500
+    },
+    {
+      "asset_id": "snack-diamond-soda",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 3931
+    },
+    {
+      "asset_id": "snack-jackpot-crate",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4879
+    },
+    {
+      "asset_id": "obstacle-can-active",
+      "size": [
+        64,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4815
+    },
+    {
+      "asset_id": "obstacle-can-triggered",
+      "size": [
+        64,
+        48
+      ],
+      "mode": "RGBA",
+      "bytes": 4974
+    },
+    {
+      "asset_id": "obstacle-puddle-active",
+      "size": [
+        128,
+        32
+      ],
+      "mode": "RGBA",
+      "bytes": 4685
+    },
+    {
+      "asset_id": "obstacle-puddle-triggered",
+      "size": [
+        128,
+        32
+      ],
+      "mode": "RGBA",
+      "bytes": 3277
+    },
+    {
+      "asset_id": "obstacle-box-active",
+      "size": [
+        96,
+        80
+      ],
+      "mode": "RGBA",
+      "bytes": 6465
+    },
+    {
+      "asset_id": "obstacle-box-triggered",
+      "size": [
+        96,
+        80
+      ],
+      "mode": "RGBA",
+      "bytes": 11783
+    },
+    {
+      "asset_id": "obstacle-sign-active",
+      "size": [
+        80,
+        112
+      ],
+      "mode": "RGBA",
+      "bytes": 7858
+    },
+    {
+      "asset_id": "obstacle-sign-triggered",
+      "size": [
+        80,
+        112
+      ],
+      "mode": "RGBA",
+      "bytes": 5186
+    },
+    {
+      "asset_id": "obstacle-cart-active",
+      "size": [
+        128,
+        112
+      ],
+      "mode": "RGBA",
+      "bytes": 17114
+    },
+    {
+      "asset_id": "obstacle-cart-triggered",
+      "size": [
+        128,
+        112
+      ],
+      "mode": "RGBA",
+      "bytes": 18225
+    },
+    {
+      "asset_id": "shutter-far",
+      "size": [
+        256,
+        720
+      ],
+      "mode": "RGBA",
+      "bytes": 95584
+    },
+    {
+      "asset_id": "shutter-warning",
+      "size": [
+        256,
+        720
+      ],
+      "mode": "RGBA",
+      "bytes": 142211
+    },
+    {
+      "asset_id": "shutter-danger",
+      "size": [
+        256,
+        720
+      ],
+      "mode": "RGBA",
+      "bytes": 152233
+    },
+    {
+      "asset_id": "shutter-catch",
+      "size": [
+        256,
+        720
+      ],
+      "mode": "RGBA",
+      "bytes": 112697
+    },
+    {
+      "asset_id": "exit-idle",
+      "size": [
+        240,
+        320
+      ],
+      "mode": "RGBA",
+      "bytes": 63438
+    },
+    {
+      "asset_id": "exit-success",
+      "size": [
+        240,
+        320
+      ],
+      "mode": "RGBA",
+      "bytes": 53042
+    },
+    {
+      "asset_id": "background-far",
+      "size": [
+        2048,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 499079
+    },
+    {
+      "asset_id": "background-mid",
+      "size": [
+        2048,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 587022
+    },
+    {
+      "asset_id": "background-near",
+      "size": [
+        2048,
+        720
+      ],
+      "mode": "RGB",
+      "bytes": 1372226
+    },
+    {
+      "asset_id": "ui-sound-on",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 5709
+    },
+    {
+      "asset_id": "ui-sound-off",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 6046
+    },
+    {
+      "asset_id": "ui-motion-on",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 4595
+    },
+    {
+      "asset_id": "ui-motion-off",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 4414
+    },
+    {
+      "asset_id": "ui-pause",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 3595
+    },
+    {
+      "asset_id": "ui-value",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 6772
+    },
+    {
+      "asset_id": "ui-load",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 4706
+    },
+    {
+      "asset_id": "ui-shutter-safe",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 4241
+    },
+    {
+      "asset_id": "ui-shutter-warning",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 6309
+    },
+    {
+      "asset_id": "ui-shutter-danger",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 5834
+    },
+    {
+      "asset_id": "ui-shift",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 8156
+    },
+    {
+      "asset_id": "ui-reset-progress",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "bytes": 6173
+    },
+    {
+      "asset_id": "vfx-dust",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 43152
+    },
+    {
+      "asset_id": "vfx-spark",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 44614
+    },
+    {
+      "asset_id": "vfx-ring",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 56089
+    },
+    {
+      "asset_id": "vfx-star",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 63184
+    },
+    {
+      "asset_id": "vfx-crown",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 52534
+    },
+    {
+      "asset_id": "vfx-warning",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "bytes": 55477
+    },
+    {
+      "asset_id": "promo-keyart-16x9",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGBA",
+      "bytes": 1382203
+    },
+    {
+      "asset_id": "promo-thumbnail-1x1",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 970021
+    },
+    {
+      "asset_id": "promo-banner-2x1",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1145934
+    },
+    {
+      "asset_id": "promo-app-icon",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 153767
+    }
+  ]
+}

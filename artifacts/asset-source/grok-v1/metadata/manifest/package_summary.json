@@ -1,0 +1,19 @@
+{
+  "job_count": 109,
+  "output_count": 119,
+  "required_production_count": 98,
+  "groups": {
+    "master": 4,
+    "player": 44,
+    "player-support": 3,
+    "machine": 5,
+    "snack": 12,
+    "obstacle": 10,
+    "shutter": 4,
+    "exit": 2,
+    "background": 3,
+    "ui": 12,
+    "vfx": 6,
+    "marketing": 4
+  }
+}

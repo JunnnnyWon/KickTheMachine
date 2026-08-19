@@ -1,0 +1,84 @@
+{
+  "assetVersion": "grok-v1",
+  "sourceLockSha256": "beb1a32a99dd7a59e7a28ba57440c79735c9237409d68897f7431d744199f398",
+  "tools": {
+    "python": "3.12.11",
+    "pillow": "12.2.0",
+    "atlasBuilder": "d1fab1e949c9ce228b76a1e76c1d816261df56cbe8acc09c1aa90d1ae6c6bf06"
+  },
+  "outputs": [
+    {
+      "path": "public/assets/images/player/player-atlas.webp",
+      "sha256": "1ef081fb03736b7fbca674417dfd1f889091c0f0357f8c8d60c06039a064a6a4",
+      "bytes": 467264,
+      "width": 2048,
+      "height": 512,
+      "frames": 44
+    },
+    {
+      "path": "public/assets/images/player/player-atlas.json",
+      "sha256": "d1ae7e93d80575da1db759216e4e5a4bfdf207688316124d97bb652b39fb76ea",
+      "bytes": 17915
+    },
+    {
+      "path": "public/assets/images/world/world-atlas.webp",
+      "sha256": "ed9698c582bbe979548661db180b07be12058bd4490f7c2eda3ab2452e6e1fe1",
+      "bytes": 962890,
+      "width": 2048,
+      "height": 2048,
+      "frames": 33
+    },
+    {
+      "path": "public/assets/images/world/world-atlas.json",
+      "sha256": "77187f5af2bf0c8a209a862b4176b76bb0a0a7656b798fd58667ac3ea85f35d9",
+      "bytes": 13603
+    },
+    {
+      "path": "public/assets/images/ui/ui-atlas.webp",
+      "sha256": "4e9758f7f5c03a534f93dc1c06eaf7b251a64a2733b642cf3a1eb4a4c903bf95",
+      "bytes": 51178,
+      "width": 1024,
+      "height": 128,
+      "frames": 12
+    },
+    {
+      "path": "public/assets/images/ui/ui-atlas.json",
+      "sha256": "c3c9e2489a8391ec128e979205a5db97eba4b71998cf9fc0e9e258f13c43c798",
+      "bytes": 4977
+    },
+    {
+      "path": "public/assets/images/vfx/vfx-atlas.webp",
+      "sha256": "ef2c4abb478159a2e55e944bc77834ab41fdf3dce4314ede467ad2faf29f2c54",
+      "bytes": 280564,
+      "width": 2048,
+      "height": 512,
+      "frames": 6
+    },
+    {
+      "path": "public/assets/images/vfx/vfx-atlas.json",
+      "sha256": "431e46ce947bacfcc34def1d6d4e7c37d4722dc36cd7c0fcc3ba1031f4b94ba4",
+      "bytes": 2620
+    },
+    {
+      "path": "public/assets/images/background/bg-far.webp",
+      "sha256": "651f7b741e82d50083e818df331b70dbf3677c8982b5a7fc60dbb53a49575af3",
+      "bytes": 22110,
+      "width": 2048,
+      "height": 720
+    },
+    {
+      "path": "public/assets/images/background/bg-mid.webp",
+      "sha256": "8f8ecb512043baf10a299795a7e29719866dee5982fba50f67dcb3a2ea49c7df",
+      "bytes": 32526,
+      "width": 2048,
+      "height": 720
+    },
+    {
+      "path": "public/assets/images/background/bg-near.webp",
+      "sha256": "913f465e0fbf65da4f878800145d31ba73041417501a0ccb97d700659803d633",
+      "bytes": 121114,
+      "width": 2048,
+      "height": 720
+    }
+  ]
+}

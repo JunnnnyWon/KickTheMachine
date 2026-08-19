@@ -1,0 +1,23 @@
+JOB: MKT-04
+ASSET: promo-app-icon
+MODE: edit
+ASPECT RATIO: 1:1
+RESOLUTION: 1k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 07_OUTPUT_FOLDERS/selected/player-master.png
+- 07_OUTPUT_FOLDERS/selected/machine-master.png
+- 07_OUTPUT_FOLDERS/selected/environment-master.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create simple app icon mark: a red high-top sneaker striking the corner of a blue vending machine, yellow impact spark, thick navy outline, no text, centered emblem. Preserve the approved character, machine and environment designs. No HUD, no title, no text, no logos.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/promo-app-icon.png
+
+FINAL TARGET
+512×512px, anchor=center, atlas=none, Phaser key=none
+
+NOTES
+Add the title with a normal design tool or HTML/CSS, not inside the generated image.

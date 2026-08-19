@@ -40,6 +40,9 @@ for (const file of files) {
       if (w > 2048 || h > 2048) errors.push(`oversized ${rel} ${w}x${h}`);
     }
   }
+  if (rel.includes('promo') || rel.includes('marketing') || rel.includes('player-bag')) {
+    errors.push(`optional/marketing file in runtime ${rel}`);
+  }
 }
 
 let gzipTotal = 0;
@@ -56,6 +59,27 @@ for (const rel of [...manifest.images, ...manifest.audio]) {
 const boot = readFileSync(join(ROOT, 'src/scenes/BootScene.ts'), 'utf8');
 if (boot.includes('createAllPlaceholderTextures')) {
   errors.push('BootScene still creates all placeholders on the normal path');
+}
+
+const atlases = [
+  ['player', 44],
+  ['world', 33],
+  ['ui', 12],
+  ['vfx', 6],
+];
+for (const [name, count] of atlases) {
+  const jsonPath = join(ASSET_ROOT, 'images', name, `${name}-atlas.json`);
+  const atlas = JSON.parse(readFileSync(jsonPath, 'utf8'));
+  const keys = Object.keys(atlas.frames ?? {});
+  if (keys.length !== count) errors.push(`${name} atlas frames ${keys.length} != ${count}`);
+  for (const frame of Object.values(atlas.frames ?? {})) {
+    if (frame.rotated || frame.trimmed) errors.push(`${name} atlas has rotated/trimmed frame`);
+  }
+}
+
+const game = readFileSync(join(ROOT, 'src/scenes/GameScene.ts'), 'utf8');
+if (game.includes('animationcomplete')) {
+  errors.push('GameScene must not listen to animationcomplete');
 }
 
 if (errors.length > 0) {

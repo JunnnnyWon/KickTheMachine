@@ -21,10 +21,10 @@ One-sentence pitch: Hold-charge a convenience-store vending machine, grab snacks
 
 ## G1 approvals
 
-| Role          | Name                                                              | Date       | Decision                                                                            |
-| ------------- | ----------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------- |
-| Product owner | 원준                                                              | 2026-08-19 | Approve default vending-machine theme. Instruction: complete Spec2 in ticket order. |
-| Engineering   | Codex (this repo)                                                 | 2026-08-19 | Apply without renaming KickSystem / snack / shutter domain types.                   |
-| Art capacity  | Original raster generated in-repo (`scripts/generate-assets.mjs`) | 2026-08-19 | Required keys are produced as PNG atlases + MP3; no third-party packs.              |
+| Role          | Name                                                                         | Date       | Decision                                                                            |
+| ------------- | ---------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------- |
+| Product owner | 원준                                                                         | 2026-08-19 | Approve default vending-machine theme. Instruction: complete Spec2 in ticket order. |
+| Engineering   | Codex (this repo)                                                            | 2026-08-19 | Apply without renaming KickSystem / snack / shutter domain types.                   |
+| Art capacity  | Grok Imagine session 2026-08-19, frozen in `artifacts/asset-source/grok-v1/` | 2026-08-19 | Runtime WebP atlases. HUMAN visual approval PENDING.                                |
 
 No Roblox characters, UI, logos, or memes. English UI only. No BGM.

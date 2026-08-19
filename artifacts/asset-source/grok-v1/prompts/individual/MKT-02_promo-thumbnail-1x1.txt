@@ -1,0 +1,23 @@
+JOB: MKT-02
+ASSET: promo-thumbnail-1x1
+MODE: edit
+ASPECT RATIO: 1:1
+RESOLUTION: 2k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 07_OUTPUT_FOLDERS/selected/player-master.png
+- 07_OUTPUT_FOLDERS/selected/machine-master.png
+- 07_OUTPUT_FOLDERS/selected/environment-master.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create square thumbnail close composition: oversized sneaker striking the vending machine, snacks exploding toward camera, red shutter edge behind; one clear focal point, no title text. Preserve the approved character, machine and environment designs. No HUD, no title, no text, no logos.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/promo-thumbnail-1x1.png
+
+FINAL TARGET
+1024×1024px, anchor=center, atlas=none, Phaser key=none
+
+NOTES
+Add the title with a normal design tool or HTML/CSS, not inside the generated image.

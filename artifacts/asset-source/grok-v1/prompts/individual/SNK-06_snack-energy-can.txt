@@ -1,0 +1,21 @@
+JOB: SNK-06
+ASSET: snack-energy-can
+MODE: edit
+ASPECT RATIO: 1:1
+RESOLUTION: 1k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 04_REFERENCES/palette-style-reference.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Create one collectible snack icon: tall electric-blue slim can with a bold yellow lightning symbol, no words. Rarity RARE, include one clear small diamond emblem as a shape, not text. Strong silhouette and only two or three interior details so it remains distinct at 48x48 pixels. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/snack-energy-can.png
+
+FINAL TARGET
+48×48px, anchor=center, atlas=world, Phaser key=snack:energy-can
+
+NOTES
+No baked glow ring; rarity effects are handled by VFX/HUD.

@@ -1,0 +1,21 @@
+JOB: MCH-CHARGING
+ASSET: machine-charging
+MODE: edit
+ASPECT RATIO: 3:4
+RESOLUTION: 1k
+VARIANTS: 1
+
+UPLOAD REFERENCES
+- 07_OUTPUT_FOLDERS/selected/machine-master.png
+
+PROMPT
+2D cel-shaded arcade asset, bold navy outline, large simple shapes, flat top-left light. Palette #17365D #4F81BD #F2C811 #EF4444 #F8FAFC #1F2937. No text, number, logo, brand, signature, border, watermark, photo, 3D, pixel art, anime, Roblox proportions, gore or horror. Full subject, 10% margin, no crop or cast shadow. Exact approved retro vending machine: blue body, yellow trim, white product window, charcoal chute, one red lamp, rounded corners, no labels; fixed slight front-left view and proportions. State: same machine vibrating slightly, internal yellow light rising, red lamp glowing, no damage. Preserve exact approved machine geometry, camera angle and scale. Uniform chroma green #00FF00 background; no floor line, environment or extra object.
+
+SAVE SELECTED OUTPUT AS
+07_OUTPUT_FOLDERS/selected/machine-charging.png
+
+FINAL TARGET
+192×256px, anchor=bottom-center, atlas=world, Phaser key=machine:charging
+
+NOTES
+No snack burst particles baked into the machine asset.

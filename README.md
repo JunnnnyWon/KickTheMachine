@@ -26,23 +26,22 @@ npm run build
 npm run preview
 ```
 
-Requires Node.js 24.x.
+Requires Node.js 24.x. Asset atlases are rebuilt with Python 3 + Pillow (`npm run assets:normalize` / `assets:build`), not an npm dependency.
 
 ## Rollback
 
-Production static files live on `oracle-vm` at `/opt/kickthemachine/html`. To roll back to the v1.0.0 code-complete artifact:
+Production static files live on `oracle-vm` at `/opt/kickthemachine/html`.
 
-1. Check out `ktm-v1.0.0-code-complete`
-2. `npm ci && npm run build`
-3. Replace `/opt/kickthemachine/html` with that `dist/`
-4. Save data remains SaveDataV1; no migration
+- Roll back to **v1.1.0**: restore the archived `dist` from `/opt/kickthemachine/releases/` taken immediately before the v1.2.0 rsync (tag `v1.1.0` = `1b68592`). Save data remains SaveDataV1.
+- Roll back to **v1.0.0**: check out `ktm-v1.0.0-code-complete`, `npm ci && npm run build`, replace html.
 
 Keep a copy of the previous `dist/` before overwriting.
 
-## Phase 2 specs
+## Phase specs
 
-- `Spec2/KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC_v1.1_KR.md`
-- `Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md`
+- v1.0: `KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md`
+- v1.1: `Spec2/KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC_v1.1_KR.md`
+- v1.2: `Spec3/KICK_THE_MACHINE_POST_GROK_ASSET_INTEGRATION_SPEC_v1.2_KR.md`
 
 ## Stack
 

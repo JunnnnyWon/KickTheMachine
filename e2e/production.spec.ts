@@ -30,11 +30,11 @@ async function saveShot(page: Page, name: string): Promise<void> {
 async function playOneRound(page: Page): Promise<void> {
   await page.locator('canvas').waitFor({ timeout: 15000 });
   await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(800);
   await expect(page.locator('#error-overlay')).toBeHidden();
   await expect(page.locator('#rotate-overlay')).toBeHidden();
+  await page.waitForTimeout(400);
   await page.keyboard.press('Enter');
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1000);
   await page.keyboard.down('Space');
   await page.waitForTimeout(900);
   await page.keyboard.up('Space');
