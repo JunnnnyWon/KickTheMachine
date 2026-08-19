@@ -318,6 +318,6 @@
 ## KTM-047–048 — RC / release
 
 - **Purpose:** Tag `v1.2.0-rc.1` then `v1.2.0`, deploy, preserve `v1.1.0`.
-- **Codex implementation:** Version 1.2.0. Production has no `__KTM_TEST__`. RC screenshots copied from the 14 visual baselines (not human-approved). Rollback path: restore `/opt/kickthemachine/releases/` html taken before the v1.2.0 rsync. Tag `v1.1.0` stays on `1b68592`.
+- **Codex implementation:** Tagged `v1.2.0-rc.1` and `v1.2.0` at `34f6551` without moving `v1.1.0` (`1b68592`). Archived live html to `/opt/kickthemachine/releases/v1.1.0-20260819T041505Z`, rsynced `dist/` to `/opt/kickthemachine/html`. Caddy `connect-src` changed from `none` to `self` so Phaser XHR can load atlases. Live Chromium smoke: no `__KTM_TEST__`, PLAY→RESULT success, reload persistence coins unchanged, 0 asset 404. Cloudflare insights beacon is host telemetry, not game code.
 - **Human decisions:** Visual/commercial HUMAN APPROVAL still PENDING; G5 playtest still empty. Engineering deploy on owner instruction to finish Spec3.
-- **Test results:** same as KTM-044–046 plus live smoke after deploy.
+- **Test results:** same as KTM-044–046 plus live success/persistence smoke. Live shutter-fail not forced (short-charge run still escaped).

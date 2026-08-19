@@ -89,3 +89,7 @@ Record deviations from SHOULD items, extra dependencies, and balance changes her
 ## KTM-046
 
 - Visual freeze uses Scene pause plus a pinned kick frame, not `game.pause()`. `game.pause()` stopped rendering, so Playwright captured a random in-flight canvas (camera shake / VFX / tutorial HOLD text). Kick snapshot is still Codex-generated, not human-approved.
+
+## KTM-048
+
+- Live Caddy CSP on `kickthemachine.junnnny.kr` originally had `connect-src 'none'`. Phaser loads atlas JSON/WebP over XHR, so production looked like a black boot. Changed to `connect-src 'self'` in `/opt/edge-proxy/Caddyfile` (backup `Caddyfile.bak-ktm-csp-20260819T041800Z`) without allowing CDN hosts. Cloudflare insights still injects a beacon; that is host telemetry, not game code.

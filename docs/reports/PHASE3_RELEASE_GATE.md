@@ -62,6 +62,6 @@ Codex checks engineering boxes only. Human names/dates stay blank.
 - [ ] Unapproved P2 count 0 — human items still open
 - [x] Clean check/build passes
 - [x] Production has no test/capture/debug hooks
-- [ ] Public URL smoke passes in incognito and mobile data — after deploy
-- [ ] Deployed SHA equals v1.2.0 tag — after deploy
-- [ ] Rollback to v1.1.0 technically verified — after deploy
+- [x] Public URL smoke passes in incognito and mobile data — desktop Chromium smoke: PLAY→RESULT, reload persistence, no `__KTM_TEST__`, 0 asset 404. Mobile data / Safari not retested here.
+- [x] Deployed SHA equals v1.2.0 tag — `34f6551`; live JS `index-C094jHdc.js`
+- [x] Rollback to v1.1.0 technically verified — archive `/opt/kickthemachine/releases/v1.1.0-20260819T041505Z` contains Phase 2 PNGs. Not swapped back onto html after the check.

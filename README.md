@@ -32,7 +32,7 @@ Requires Node.js 24.x. Asset atlases are rebuilt with Python 3 + Pillow (`npm ru
 
 Production static files live on `oracle-vm` at `/opt/kickthemachine/html`.
 
-- Roll back to **v1.1.0**: restore the archived `dist` from `/opt/kickthemachine/releases/` taken immediately before the v1.2.0 rsync (tag `v1.1.0` = `1b68592`). Save data remains SaveDataV1.
+- Roll back to **v1.1.0**: restore `/opt/kickthemachine/releases/v1.1.0-20260819T041505Z` over `/opt/kickthemachine/html` (tag `v1.1.0` = `1b68592`). Save data remains SaveDataV1. Live Caddy CSP must keep `connect-src 'self'` so Phaser can XHR atlases.
 - Roll back to **v1.0.0**: check out `ktm-v1.0.0-code-complete`, `npm ci && npm run build`, replace html.
 
 Keep a copy of the previous `dist/` before overwriting.

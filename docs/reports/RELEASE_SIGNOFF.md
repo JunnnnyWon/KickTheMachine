@@ -3,7 +3,7 @@
 Version: 1.2.0 (Grok production art)
 Date: 2026-08-19
 
-Public URL target: `https://kickthemachine.junnnny.kr`. Rollback artifact: `/opt/kickthemachine/releases/` copy of html taken immediately before the v1.2.0 rsync. Git tag `v1.1.0` stays on `1b68592` and is not moved.
+Public URL `https://kickthemachine.junnnny.kr` serves **v1.2.0** (`34f6551`, `index-C094jHdc.js`). Rollback artifact: `/opt/kickthemachine/releases/v1.1.0-20260819T041505Z`. Git tag `v1.1.0` stays on `1b68592` and is not moved.
 
 ## Gates
 
