@@ -1,0 +1,31 @@
+{
+  "images": [
+    "images/player/player-atlas.png",
+    "images/player/player-atlas.json",
+    "images/world/world-atlas.png",
+    "images/world/world-atlas.json",
+    "images/ui/ui-atlas.png",
+    "images/ui/ui-atlas.json",
+    "images/vfx/vfx-atlas.png",
+    "images/vfx/vfx-atlas.json",
+    "images/background/bg-far.png",
+    "images/background/bg-mid.png",
+    "images/background/bg-near.png"
+  ],
+  "audio": [
+    "audio/charge-loop.mp3",
+    "audio/perfect-ding.mp3",
+    "audio/kick-hit.mp3",
+    "audio/alarm-loop.mp3",
+    "audio/jump.mp3",
+    "audio/collect-common.mp3",
+    "audio/collect-rare.mp3",
+    "audio/collect-epic.mp3",
+    "audio/collect-legendary.mp3",
+    "audio/stumble.mp3",
+    "audio/shutter-pulse.mp3",
+    "audio/success.mp3",
+    "audio/fail-slam.mp3",
+    "audio/ui-click.mp3"
+  ]
+}

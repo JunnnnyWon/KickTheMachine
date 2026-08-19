@@ -22,7 +22,7 @@ describe('KTM-004 scale and overlays', () => {
   });
 
   it('creates a placeholder spec when an asset key fails', () => {
-    const spec = specForKey('player');
+    const spec = specForKey('player-idle-0');
     expect(spec.width).toBe(96);
     expect(spec.height).toBe(128);
     expect(allPlaceholderSpecs().length).toBeGreaterThan(20);

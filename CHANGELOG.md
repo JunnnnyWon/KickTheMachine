@@ -1,6 +1,33 @@
 # Changelog
 
+## 1.1.0-rc.1 — Phase 2 technical candidate
+
+Engineering complete for KTM-020–028 and KTM-030–033 automation. **KTM-029 / G5 is blocked** (no five-person playtest; no fabricated T01–T05). Public URL is still the v1.0.0 dist. No `v1.1.0` tag and no production deploy until G5.
+
+### KTM-020–022
+
+- Locked the default vending-machine theme in `docs/THEME_LOCK.md`. User-facing copy lives in `src/config/copy.ts`; `src/config/theme.ts` maps atlas/audio keys.
+- `npm run generate:assets` writes PNG atlases + MP3 into `public/assets/`. `npm run audit:assets` passed (gzip assets ~23.8 kB). Boot no longer creates placeholders on the happy path.
+
+### KTM-023–026, 028
+
+- MENU shows tagline, BEST, WINS. RUN HUD is VALUE / LOAD / SHUTTER / SHIFT / COMBO. RESULT count-up 700ms, first input skips, second starts the next run; BEST/WINS/NEW BEST on the card.
+- VFX pool (40), shutter warn hysteresis 250ms, reduced-motion branches. File SFX with voice cap 12 and COMMON 60ms/3-voice limits. Run 0–2 onboarding profiles. Held Space after PLAY starts charge.
+
+### KTM-027, 031–032
+
+- `simulate:balance` 2000 seeds × 5 shifts × 3 profiles. MUST numbers unchanged; 1D policy model does not match §12.4 NORMAL bands (see `docs/BALANCE_CHANGELOG.md`). Soak 100 rounds, listeners 1→1. Visual MENU snapshot locked. JS gzip 340.72 kB.
+
+### KTM-029, 033
+
+- Playtest report is honestly empty. Release sign-off: G5 fail. Rollback remains checkout `ktm-v1.0.0-code-complete`.
+
 ## 1.0.0 — submission build
+
+### KTM-019
+
+- Tagged `ktm-v1.0.0-code-complete` at `4177b81` and branched `phase2/release-candidate`. Added `audit:baseline` and `docs/reports/PHASE2_BASELINE_REPORT.md`. No gameplay, balance, or asset changes.
+- Measured: JS gzip 337.79 kB, first PLAY median 393ms, 10 min soak 43 rounds / FPS avg 62.4, 0 runtime external requests, live `dist` sha256 match. P0/P1 none.
 
 ### QA
 

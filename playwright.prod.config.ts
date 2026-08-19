@@ -12,6 +12,9 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4174',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    launchOptions: {
+      args: ['--mute-audio'],
+    },
   },
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4174 --strictPort',
@@ -20,7 +23,13 @@ export default defineConfig({
     timeout: 60000,
   },
   projects: [
-    { name: 'chromium-prod', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium-prod',
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: { args: ['--mute-audio'] },
+      },
+    },
     { name: 'webkit-prod', use: { ...devices['Desktop Safari'] } },
   ],
 });

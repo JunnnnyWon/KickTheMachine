@@ -1,21 +1,15 @@
 import { LOGICAL_HEIGHT, PLAYER_SPRITE_HEIGHT, PLAYER_SPRITE_WIDTH } from '../data/constants.ts';
 import { OBSTACLES } from '../data/obstacles.ts';
 import { RARITY_STYLE, SNACKS } from '../data/snacks.ts';
-import { TEXTURE_KEYS } from '../data/strings.ts';
+import { snackTextureKey, obstacleTextureKey, TEXTURE_KEYS } from '../config/theme.ts';
+
+export { snackTextureKey, obstacleTextureKey };
 
 export interface PlaceholderSpec {
   key: string;
   width: number;
   height: number;
   color: number;
-}
-
-export function snackTextureKey(id: string): string {
-  return `snack_${id}`;
-}
-
-export function obstacleTextureKey(id: string): string {
-  return `obstacle_${id}`;
 }
 
 export function allPlaceholderSpecs(): PlaceholderSpec[] {

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { muteGameAudio } from './mute.ts';
 
 async function waitForHook(page: Page): Promise<void> {
   await page.locator('canvas').waitFor();
@@ -36,6 +37,9 @@ async function playIntoRun(page: Page): Promise<void> {
 }
 
 test.describe('KTM e2e', () => {
+  test.beforeEach(async ({ page }) => {
+    await muteGameAudio(page);
+  });
   test('E2E-001/002 keyboard hold release reaches RUN_ACTIVE', async ({ page }) => {
     test.setTimeout(30000);
     const errors: string[] = [];
@@ -94,6 +98,8 @@ test.describe('KTM e2e', () => {
     await page.evaluate(() => window.__KTM_TEST__?.forceEnd('SUCCESS'));
     await waitForState(page, 'RESULT');
     await page.keyboard.press('Enter');
+    await page.waitForTimeout(80);
+    await page.keyboard.press('Enter');
     await waitForState(page, 'READY');
   });
 
@@ -105,6 +111,8 @@ test.describe('KTM e2e', () => {
       await playIntoRun(page);
       await page.evaluate(() => window.__KTM_TEST__?.forceEnd('SUCCESS'));
       await waitForState(page, 'RESULT');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(80);
       await page.keyboard.press('Enter');
       await waitForState(page, 'READY');
     }
@@ -151,6 +159,34 @@ test.describe('KTM e2e', () => {
     const raw = await page.evaluate(() => window.localStorage.getItem('ktm.save.v1'));
     expect(raw).toBeTruthy();
     expect(raw ?? '').toContain('"soundEnabled":false');
+  });
+
+  test('E2E-017 pointercancel does not throw', async ({ page }) => {
+    await page.goto('/');
+    await waitForHook(page);
+    await playIntoRun(page);
+    await page.evaluate(() => {
+      document
+        .querySelector('canvas')
+        ?.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true }));
+    });
+    const state = await page.evaluate(() => window.__KTM_TEST__?.getSnapshot().state);
+    expect(['RUN_ACTIVE', 'PAUSED', 'KICK_RESOLVE']).toContain(state);
+  });
+
+  test('E2E-018 blocked storage still plays', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new Error('blocked');
+        },
+      });
+    });
+    await page.goto('/');
+    await waitForHook(page);
+    await playIntoRun(page);
+    const state = await page.evaluate(() => window.__KTM_TEST__?.getSnapshot().state);
+    expect(state).toBe('RUN_ACTIVE');
   });
 });
 

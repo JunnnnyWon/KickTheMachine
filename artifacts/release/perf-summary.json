@@ -1,0 +1,11 @@
+{
+  "gitSha": "4177b813618f6fd9ba4d7322c32434141a5a9998",
+  "baselineBundle": {
+    "fileCount": 3,
+    "bytes": 1257320,
+    "gzipBytes": 336876,
+    "jsGzipBytes": 336108,
+    "imageBytes": 0,
+    "audioBytes": 0
+  }
+}

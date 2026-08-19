@@ -1,0 +1,59 @@
+
+> kick-the-machine@1.0.0 test:e2e
+> playwright test
+
+
+Running 24 tests using 7 workers
+
+(node:82862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82863) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82866) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [chromium] › e2e/round.spec.ts:117:3 › KTM e2e › E2E-008 reload keeps coins (7.3s)
+  ✓   8 [chromium] › e2e/round.spec.ts:127:3 › KTM e2e › E2E-009 corrupt save still reaches menu (3.2s)
+  ✓   4 [chromium] › e2e/round.spec.ts:43:3 › KTM e2e › E2E-001/002 keyboard hold release reaches RUN_ACTIVE (11.8s)
+  ✓   5 [chromium] › e2e/round.spec.ts:56:3 › KTM e2e › E2E-003 pointer hold and tap (12.2s)
+  ✓   9 [chromium] › e2e/round.spec.ts:137:3 › KTM e2e › E2E-010 portrait shows rotate overlay (2.1s)
+  ✓  12 [chromium] › e2e/round.spec.ts:161:1 › E2E-013/016 production build has no test hook (4ms)
+  ✓   1 [chromium] › e2e/round.spec.ts:93:3 › KTM e2e › E2E-006 upgrade purchase persists into next round (12.8s)
+  ✓   7 [chromium] › e2e/round.spec.ts:74:3 › KTM e2e › E2E-004 success seed ends once (13.0s)
+  ✓   6 [chromium] › e2e/round.spec.ts:84:3 › KTM e2e › E2E-005 failure pays 20 percent (13.2s)
+(node:82943) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82945) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82946) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [chromium] › e2e/round.spec.ts:151:3 › KTM e2e › E2E-012 mute setting saves (3.5s)
+(node:83021) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [webkit] › e2e/round.spec.ts:56:3 › KTM e2e › E2E-003 pointer hold and tap (4.3s)
+  ✓  13 [webkit] › e2e/round.spec.ts:43:3 › KTM e2e › E2E-001/002 keyboard hold release reaches RUN_ACTIVE (5.0s)
+  ✓  10 [chromium] › e2e/round.spec.ts:143:3 › KTM e2e › E2E-011 blur pauses a run (7.9s)
+(node:83041) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  16 [webkit] › e2e/round.spec.ts:84:3 › KTM e2e › E2E-005 failure pays 20 percent (6.7s)
+  ✓  15 [webkit] › e2e/round.spec.ts:74:3 › KTM e2e › E2E-004 success seed ends once (7.0s)
+  ✓  19 [webkit] › e2e/round.spec.ts:117:3 › KTM e2e › E2E-008 reload keeps coins (2.6s)
+  ✓  21 [webkit] › e2e/round.spec.ts:137:3 › KTM e2e › E2E-010 portrait shows rotate overlay (1.2s)
+  ✓  24 [webkit] › e2e/round.spec.ts:161:1 › E2E-013/016 production build has no test hook (5ms)
+  ✓  20 [webkit] › e2e/round.spec.ts:127:3 › KTM e2e › E2E-009 corrupt save still reaches menu (2.3s)
+  ✓  17 [webkit] › e2e/round.spec.ts:93:3 › KTM e2e › E2E-006 upgrade purchase persists into next round (6.1s)
+  ✓  23 [webkit] › e2e/round.spec.ts:151:3 › KTM e2e › E2E-012 mute setting saves (1.8s)
+  ✓  22 [webkit] › e2e/round.spec.ts:143:3 › KTM e2e › E2E-011 blur pauses a run (4.4s)
+  ✓   2 [chromium] › e2e/round.spec.ts:104:3 › KTM e2e › E2E-007 ten rounds stay playable (49.2s)
+  ✓  18 [webkit] › e2e/round.spec.ts:104:3 › KTM e2e › E2E-007 ten rounds stay playable (37.3s)
+
+  24 passed (56.9s)

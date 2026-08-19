@@ -1,11 +1,11 @@
 import type { RoundState } from '../types/game.ts';
-import { UI_STRINGS } from '../data/strings.ts';
+import { COPY } from '../config/copy.ts';
 
 export class TutorialSystem {
   private collectCount = 0;
-  private chargeStartedAt: number | null = null;
   private runStartedAt: number | null = null;
-  private weightHintUntil = 0;
+  private shown = new Set<string>();
+  private current: { text: string; until: number } | null = null;
   completed: boolean;
 
   constructor(completed: boolean) {
@@ -15,14 +15,12 @@ export class TutorialSystem {
   reset(completed: boolean): void {
     this.completed = completed;
     this.collectCount = 0;
-    this.chargeStartedAt = null;
     this.runStartedAt = null;
-    this.weightHintUntil = 0;
+    this.shown.clear();
+    this.current = null;
   }
 
-  onCharge(nowMs: number): void {
-    this.chargeStartedAt = nowMs;
-  }
+  onCharge(_nowMs: number): void {}
 
   onRun(nowMs: number): void {
     this.runStartedAt = nowMs;
@@ -34,7 +32,11 @@ export class TutorialSystem {
 
   onCollect(nowMs: number): void {
     this.collectCount += 1;
-    if (this.collectCount === 3) this.weightHintUntil = nowMs + 1800;
+    if (this.collectCount === 3) this.pulse(COPY.weightHint, nowMs);
+  }
+
+  onWarning(nowMs: number): void {
+    this.pulse(COPY.greedHint, nowMs);
   }
 
   onResult(): boolean {
@@ -43,20 +45,19 @@ export class TutorialSystem {
     return true;
   }
 
-  text(state: RoundState, nowMs: number, inputUnlocked: boolean): string | null {
-    if (this.completed) return null;
-    if (state === 'READY') return UI_STRINGS.hold;
-    if (
-      state === 'CHARGING' &&
-      this.chargeStartedAt !== null &&
-      nowMs - this.chargeStartedAt >= 300
-    ) {
-      return UI_STRINGS.releaseInGreen;
+  text(state: RoundState, nowMs: number, inputUnlocked: boolean, rating?: string): string | null {
+    if (this.current && nowMs >= this.current.until) this.current = null;
+    if (state === 'READY') this.pulse(COPY.hold, nowMs);
+    if (state === 'CHARGING' && rating === 'PERFECT') this.pulse(COPY.release, nowMs);
+    if (state === 'RUN_ACTIVE' && inputUnlocked && this.collectCount === 0) {
+      this.pulse(COPY.jump, nowMs);
     }
-    if (state === 'RUN_ACTIVE' && inputUnlocked) {
-      if (nowMs < this.weightHintUntil) return UI_STRINGS.moreSnacks;
-      if (this.collectCount === 0) return UI_STRINGS.tapToJump;
-    }
-    return null;
+    return this.current?.text ?? null;
+  }
+
+  private pulse(text: string, nowMs: number): void {
+    if (this.shown.has(text)) return;
+    this.shown.add(text);
+    this.current = { text, until: nowMs + 1800 };
   }
 }

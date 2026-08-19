@@ -15,12 +15,15 @@ body {
   background: #111111;
   color: #f4f0e6;
   font-family: Georgia, 'Times New Roman', serif;
+  touch-action: none;
 }
 
 #game-root {
   width: 100%;
   height: 100%;
   display: block;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
 }
 
 #game-root canvas {
@@ -40,7 +43,8 @@ body {
   background: #111111;
   color: #f4f0e6;
   text-align: center;
-  padding: 32px;
+  padding: max(32px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left));
   font-size: 28px;
 }
 

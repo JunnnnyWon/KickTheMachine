@@ -21,8 +21,9 @@ export class ScoreWeightSystem {
   private bagFullLockUntil = 0;
   private seen = new Set<string>();
   private bagLevel = 0;
+  private bagFullDisabled = false;
 
-  reset(bagLevel: number): void {
+  reset(bagLevel: number, bagFullDisabled = false): void {
     this.collected = [];
     this.combo = 0;
     this.lastCollectMs = Number.NEGATIVE_INFINITY;
@@ -30,6 +31,7 @@ export class ScoreWeightSystem {
     this.bagFullLockUntil = 0;
     this.seen.clear();
     this.bagLevel = bagLevel;
+    this.bagFullDisabled = bagFullDisabled;
   }
 
   get records(): readonly CollectedSnackRecord[] {
@@ -75,7 +77,7 @@ export class ScoreWeightSystem {
     if (this.seen.has(input.instanceId)) return { result: 'ignored' };
     this.tickCombo(input.nowMs);
     const def = SNACK_BY_ID[input.snackId];
-    if (this.totalWeight() + def.weight > bagCapacity(this.bagLevel)) {
+    if (!this.bagFullDisabled && this.totalWeight() + def.weight > bagCapacity(this.bagLevel)) {
       if (input.nowMs < this.bagFullLockUntil) return { result: 'ignored' };
       this.bagFullCount += 1;
       this.bagFullLockUntil = input.nowMs + 800;

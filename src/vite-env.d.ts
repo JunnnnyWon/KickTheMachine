@@ -16,6 +16,14 @@ declare global {
         shutterGap: number;
         weight: number;
         coins: number;
+        soundEnabled: boolean;
+        listeners: number;
+        snackActive: number;
+        snackTotal: number;
+        obstacleActive: number;
+        obstacleTotal: number;
+        timers: number;
+        fps: number;
       }>;
       forceEnd(reason: 'SUCCESS' | 'SHUTTER'): void;
       grantCoins(amount: number): void;

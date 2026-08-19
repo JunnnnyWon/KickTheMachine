@@ -28,6 +28,14 @@ export class GameSession {
     return this.saves.getSnapshot();
   }
 
+  isMemoryFallback(): boolean {
+    return this.saves.isMemoryFallback();
+  }
+
+  consumeStorageToast(): boolean {
+    return this.saves.consumeStorageToast();
+  }
+
   getSettings(): SaveSettings {
     return this.getSave().settings;
   }

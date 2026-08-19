@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { COPY } from '../config/copy.ts';
 import { MACHINE_X } from '../data/constants.ts';
 import type { KickRating } from '../types/game.ts';
 
@@ -21,7 +22,7 @@ export class ChargeMeter {
       })
       .setOrigin(0.5);
     this.star = scene.add
-      .text(MACHINE_X - 160, 210, '★ PERFECT', {
+      .text(MACHINE_X - 160, 210, COPY.perfect, {
         fontFamily: 'Georgia, Times New Roman, serif',
         fontSize: '24px',
         color: '#f2c811',
@@ -48,7 +49,7 @@ export class ChargeMeter {
           : rating === 'GOOD'
             ? 0x7cb342
             : 0xf9a825;
-    this.label.setText(rating);
+    this.label.setText(rating === 'OVERCHARGE' ? COPY.overcharge : '');
     this.star.setVisible(rating === 'PERFECT');
   }
 }

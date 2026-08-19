@@ -9,11 +9,12 @@ import {
   HIT_STOP_MS,
   JUMP_VELOCITY,
   KICK_RESOLVE_MS,
-  KICK_SHAKE_INTENSITY,
-  KICK_SHAKE_MS,
   LOGICAL_HEIGHT,
   LOGICAL_WIDTH,
   MACHINE_X,
+  PARALLAX_FAR,
+  PARALLAX_MID,
+  PARALLAX_NEAR,
   PLAYER_START_X,
   ROUND_INTRO_MS,
   RUN_INPUT_LOCK_MS,
@@ -23,21 +24,27 @@ import {
   SHUTTER_START_X,
   WORLD_WIDTH,
 } from '../data/constants.ts';
-import { TEXTURE_KEYS, UI_STRINGS } from '../data/strings.ts';
+import { COPY } from '../config/copy.ts';
+import { obstacleTextureKey, snackTextureKey } from '../config/theme.ts';
 import { AudioJuiceSystem } from '../systems/AudioJuiceSystem.ts';
 import { CollisionResolver } from '../systems/CollisionResolver.ts';
 import { InputRouter, isJumpLocked } from '../systems/InputSystem.ts';
 import { JumpModel } from '../systems/JumpModel.ts';
 import { KickSystem } from '../systems/KickSystem.ts';
 import { generateLayout, type RoundLayout } from '../systems/PatternSpawner.ts';
+import {
+  applyOnboardingLayout,
+  onboardingRunIndex,
+  shutterSpeedScale,
+} from '../systems/Onboarding.ts';
 import { ScoreWeightSystem } from '../systems/ScoreWeightSystem.ts';
-import { ShutterSystem } from '../systems/ShutterSystem.ts';
+import { ShutterSystem, type WarnBand } from '../systems/ShutterSystem.ts';
 import { SpeedCache, bagCapacity } from '../systems/speed.ts';
 import { TutorialSystem } from '../systems/TutorialSystem.ts';
+import { VfxSystem } from '../systems/VfxSystem.ts';
 import { settleRound, UpgradeSystem } from '../systems/UpgradeSystem.ts';
 import { ChargeMeter } from '../ui/ChargeMeter.ts';
 import { Hud } from '../ui/Hud.ts';
-import { obstacleTextureKey, snackTextureKey } from '../ui/placeholderSpecs.ts';
 import { PauseOverlay } from '../ui/PauseOverlay.ts';
 import { ResultOverlay } from '../ui/ResultOverlay.ts';
 import type { GameEventMap } from '../types/events.ts';
@@ -49,7 +56,7 @@ import type {
   SnackId,
   UpgradeId,
 } from '../types/game.ts';
-import { createPlayer } from '../entities/Player.ts';
+import { createPlayer, syncPlayerAnim } from '../entities/Player.ts';
 import { createShutter } from '../entities/Shutter.ts';
 import { createVendingMachine } from '../entities/VendingMachine.ts';
 import { Pool } from '../utils/pool.ts';
@@ -92,9 +99,13 @@ export class GameScene extends Phaser.Scene {
   private tutorialText!: Phaser.GameObjects.Text;
   private pauseBtn!: Phaser.GameObjects.Rectangle;
   private muteBtn!: Phaser.GameObjects.Rectangle;
+  private vfx!: VfxSystem;
+  private lastWarn: WarnBand | null = null;
+  private lastSuccess = false;
   private heavyShown = false;
   private sensorsOn = false;
   private resumeArmed = false;
+  private spaceKey: Phaser.Input.Keyboard.Key | undefined;
 
   constructor() {
     super('GameScene');
@@ -106,6 +117,7 @@ export class GameScene extends Phaser.Scene {
     this.session = session;
     this.sm = new RoundStateMachine(this.bus, 'MENU', import.meta.env.PROD ? 'ignore' : 'throw');
     this.tutorial = new TutorialSystem(session.getSave().tutorial.completed);
+    this.audio.attach(this);
     this.audio.setEnabled(session.getSettings().soundEnabled);
     this.buildWorld();
     this.bindOnce();
@@ -127,6 +139,7 @@ export class GameScene extends Phaser.Scene {
     if (state === 'CHARGING') {
       const preview = this.kick.preview(now);
       this.chargeMeter.update(preview.normalized, preview.ratingPreview);
+      this.audio.setChargeLoop(true, 0.92 + preview.normalized * 0.35);
       this.bus.emit('CHARGE_UPDATED', preview);
       const auto = this.kick.autoReleaseIfNeeded(
         now,
@@ -145,7 +158,24 @@ export class GameScene extends Phaser.Scene {
       this.speed.setStumble(this.hits.stumbleMultiplier(now));
       const end = this.shutter.ending(this.player.x, EXIT_X);
       if (end) this.endRound(end);
-      this.refreshHud();
+      const warn = this.shutter.displayWarn(this.player.x, now);
+      this.refreshHud(warn);
+      if (warn === 'WARNING' && this.lastWarn !== 'WARNING') this.tutorial.onWarning(now);
+      const rank: Record<WarnBand, number> = { SAFE: 0, NOTICE: 1, WARNING: 2, DANGER: 3 };
+      if (this.lastWarn && rank[warn] > rank[this.lastWarn]) {
+        this.audio.play('shutter_pulse', now);
+      }
+      this.lastWarn = warn;
+      this.vfx.setWarning(warn, now, this.session.getSettings().reducedMotion);
+      const shutterFrame =
+        warn === 'DANGER'
+          ? 'shutter-danger'
+          : warn === 'WARNING'
+            ? 'shutter-warning'
+            : 'shutter-far';
+      this.shutterSprite.setFrame(shutterFrame);
+      this.audio.setAlarmLoop(true, warn === 'DANGER' ? 1.15 : 1);
+      this.syncAnim(state);
       if (
         this.shutter.stage(this.player.x) === 'CRITICAL' &&
         !this.session.getSettings().reducedMotion
@@ -154,9 +184,11 @@ export class GameScene extends Phaser.Scene {
       }
     }
     const unlocked = !isJumpLocked(now, this.runStartedAt, RUN_INPUT_LOCK_MS);
-    const tip = this.tutorial.text(state, now, unlocked);
+    const preview = state === 'CHARGING' ? this.kick.preview(now) : undefined;
+    const tip = this.tutorial.text(state, now, unlocked, preview?.ratingPreview);
     this.tutorialText.setText(tip ?? '');
     this.tutorialText.setVisible(Boolean(tip));
+    this.syncAnim(state);
   }
 
   endRound(reason: EndReason): boolean {
@@ -167,6 +199,7 @@ export class GameScene extends Phaser.Scene {
     const snap = this.session.getSnapshot();
     const kick = this.kick.result;
     const gap = this.shutter.gap(this.player.x);
+    const prevBest = this.session.getSave().stats.bestScore;
     const result = settleRound({
       reason,
       seed: snap?.seed ?? 0,
@@ -182,6 +215,7 @@ export class GameScene extends Phaser.Scene {
       shutterGapAtEnd: gap,
       hasWonOnce: this.session.getSave().stats.hasWonOnce,
     });
+    this.lastSuccess = result.success;
     this.session.applyResult(result);
     this.bus.emit('ROUND_ENDED', result);
     this.player.setVelocity(0, 0);
@@ -191,7 +225,14 @@ export class GameScene extends Phaser.Scene {
       const save = this.session.getSave();
       const showUpgradeHint = this.tutorial.onResult();
       if (showUpgradeHint) this.session.markTutorialComplete();
-      this.resultUi.show(result, save.upgrades, save.coins, showUpgradeHint);
+      this.resultUi.show(
+        result,
+        save.upgrades,
+        save.coins,
+        showUpgradeHint,
+        prevBest,
+        save.stats.wins,
+      );
     });
     return true;
   }
@@ -212,14 +253,15 @@ export class GameScene extends Phaser.Scene {
       if (event.repeat) return;
       this.handleDown('keyboard', 'key');
     });
+    this.spaceKey = this.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
     this.input.keyboard?.on('keyup-SPACE', () => this.handleUp('keyboard', 'key'));
     this.input.keyboard?.on('keydown-ENTER', (event: KeyboardEvent) => {
       if (event.repeat) return;
-      if (this.sm.getState() === 'RESULT') this.resultUi.forceAgain();
+      if (this.sm.getState() === 'RESULT') this.resultUi.consumePrimary();
       else this.handleDown('keyboard', 'key');
     });
     this.input.keyboard?.on('keydown-R', () => {
-      if (this.sm.getState() === 'RESULT') this.resultUi.forceAgain();
+      if (this.sm.getState() === 'RESULT') this.resultUi.consumePrimary();
     });
     this.input.keyboard?.on('keydown-P', () => {
       if (this.sm.getState() === 'PAUSED') this.requestResume();
@@ -260,7 +302,10 @@ export class GameScene extends Phaser.Scene {
     const state = this.sm.getState();
     const atMs = this.time.now;
     this.audio.unlock();
-    if (state === 'RESULT') return;
+    if (state === 'RESULT') {
+      this.resultUi.consumePrimary();
+      return;
+    }
     const ev = this.inputRouter.down(source, atMs, id);
     if (!ev) return;
     if (state === 'READY') {
@@ -295,20 +340,35 @@ export class GameScene extends Phaser.Scene {
       count: result.count,
       seed: this.session.getSnapshot()?.seed ?? 0,
     });
-    if (result.rating === 'PERFECT') this.audio.play('perfect_ding', atMs);
+    if (result.rating === 'PERFECT') {
+      this.audio.play('perfect_ding', atMs);
+      this.vfx.burst(
+        'ring',
+        this.machine.x,
+        this.machine.y - 120,
+        this.session.getSettings().reducedMotion,
+        160,
+      );
+    }
     this.audio.play('kick_hit', atMs);
+    this.vfx.burst('dust', this.machine.x, GROUND_Y, this.session.getSettings().reducedMotion, 180);
     const snap = this.session.getSnapshot();
+    const lifetime = this.session.getSave().stats.runs;
+    const onboard = onboardingRunIndex(lifetime);
     this.layout = generateLayout({
       seed: snap?.seed ?? 1,
       shift: snap?.shift ?? 1,
       luck: snap?.upgrades.luck ?? 0,
       count: result.count,
-      firstRound: (snap?.roundIndex ?? 0) === 0,
+      firstRound: lifetime === 0,
       perfect: result.rating === 'PERFECT',
     });
+    if (onboard !== null) applyOnboardingLayout(this.layout, onboard);
+    this.machine.setFrame(result.rating === 'PERFECT' ? 'machine-impact' : 'machine-charging');
     this.spawnLayout();
     if (!this.session.getSettings().reducedMotion) {
-      this.cameras.main.shake(KICK_SHAKE_MS, KICK_SHAKE_INTENSITY);
+      const perfect = result.rating === 'PERFECT';
+      this.cameras.main.shake(perfect ? 160 : 120, perfect ? 0.014 : 0.008);
       this.flash(HIT_STOP_MS);
     }
     this.queue(KICK_RESOLVE_MS, () => {
@@ -324,6 +384,8 @@ export class GameScene extends Phaser.Scene {
   private doJump(nowMs: number): void {
     this.player.setVelocityY(JUMP_VELOCITY);
     this.audio.play('jump', nowMs);
+    this.player.setScale(1, 0.88);
+    this.tweens.add({ targets: this.player, scaleY: 1, duration: 80 });
   }
 
   private onState(to: RoundState): void {
@@ -333,6 +395,10 @@ export class GameScene extends Phaser.Scene {
       this.cameras.main.stopFollow();
       this.cameras.main.centerOn(MACHINE_X - 160, LOGICAL_HEIGHT / 2);
       this.player.setVelocity(0, 0);
+      this.time.delayedCall(0, () => {
+        if (this.sm.getState() !== 'READY') return;
+        if (this.spaceKey?.isDown) this.handleDown('keyboard', 'key');
+      });
     }
     if (to === 'RUN_ACTIVE') {
       this.runStartedAt = this.time.now;
@@ -369,13 +435,23 @@ export class GameScene extends Phaser.Scene {
     this.layout = null;
     this.runStartedAt = null;
     this.heavyShown = false;
+    this.lastSuccess = false;
     this.sensorsOn = false;
     this.session.beginRound();
     const snap = this.session.getSnapshot();
-    this.scores.reset(snap?.upgrades.bag ?? 0);
+    this.scores.reset(
+      snap?.upgrades.bag ?? 0,
+      onboardingRunIndex(this.session.getSave().stats.runs) === 0,
+    );
     this.speed.reset(snap?.upgrades.shoes ?? 0, snap?.upgrades.bag ?? 0);
-    this.shutter.reset(SHUTTER_START_X, snap?.shift ?? 1);
+    this.shutter.reset(
+      SHUTTER_START_X,
+      snap?.shift ?? 1,
+      shutterSpeedScale(onboardingRunIndex(this.session.getSave().stats.runs)),
+    );
     this.tutorial.reset(this.session.getSave().tutorial.completed);
+    this.lastWarn = null;
+    this.vfx.releaseAll();
     this.player.setPosition(PLAYER_START_X, GROUND_Y);
     this.player.setVelocity(0, 0);
     this.shutterSprite.x = SHUTTER_START_X;
@@ -390,7 +466,7 @@ export class GameScene extends Phaser.Scene {
     if (!this.layout) return;
     for (const snack of this.layout.snacks) {
       const sprite = this.snackPool.acquire();
-      sprite.setTexture(snackTextureKey(snack.snackId));
+      sprite.setTexture('world-atlas', snackTextureKey(snack.snackId));
       sprite.setPosition(MACHINE_X, GROUND_Y - 80);
       sprite.setData('snackId', snack.snackId);
       sprite.setData('instanceId', snack.instanceId);
@@ -406,7 +482,7 @@ export class GameScene extends Phaser.Scene {
     }
     for (const obstacle of this.layout.obstacles) {
       const sprite = this.obstaclePool.acquire();
-      sprite.setTexture(obstacleTextureKey(obstacle.obstacleId));
+      sprite.setTexture('world-atlas', obstacleTextureKey(obstacle.obstacleId));
       sprite.setPosition(obstacle.worldX, GROUND_Y);
       sprite.setOrigin(0.5, 1);
       sprite.setData('obstacleId', obstacle.obstacleId);
@@ -427,7 +503,7 @@ export class GameScene extends Phaser.Scene {
     const result = this.scores.collect({ instanceId, snackId, nowMs: this.time.now });
     if (result.result === 'ignored') return;
     if (result.result === 'bag-full') {
-      this.hud.flash(UI_STRINGS.bagFull, this);
+      this.hud.flash(COPY.bagFull, this);
       this.tweens.add({ targets: sprite, x: sprite.x + 24, duration: 400, yoyo: true });
       return;
     }
@@ -437,7 +513,7 @@ export class GameScene extends Phaser.Scene {
       this.scores.totalWeight() / bagCapacity(this.session.getSnapshot()?.upgrades.bag ?? 0);
     if (load >= 0.85 && !this.heavyShown) {
       this.heavyShown = true;
-      this.hud.flash(UI_STRINGS.heavy, this);
+      this.hud.flash(COPY.heavy, this);
     }
     this.audio.play(
       result.record?.rarity === 'LEGENDARY'
@@ -448,6 +524,19 @@ export class GameScene extends Phaser.Scene {
             ? 'collect_rare'
             : 'collect_common',
       this.time.now,
+    );
+    this.vfx.burst(
+      result.record?.rarity === 'LEGENDARY'
+        ? 'crown'
+        : result.record?.rarity === 'EPIC'
+          ? 'star'
+          : result.record?.rarity === 'RARE'
+            ? 'ring'
+            : 'spark',
+      sprite.x,
+      sprite.y,
+      this.session.getSettings().reducedMotion,
+      result.record?.rarity === 'COMMON' ? 100 : 240,
     );
     this.snackPool.release(sprite as Phaser.Types.Physics.Arcade.SpriteWithDynamicBody);
     this.snackActors.delete(sprite);
@@ -473,7 +562,12 @@ export class GameScene extends Phaser.Scene {
     this.speed.setStumble(this.hits.stumbleMultiplier(this.time.now));
     this.audio.play('stumble', this.time.now);
     if (sprite.body) sprite.body.enable = false;
-    sprite.setVisible(false);
+    sprite.setFrame(obstacleTextureKey(sprite.getData('obstacleId') as ObstacleId, true));
+    this.player.setTint(0xef4444);
+    this.time.delayedCall(this.session.getSettings().reducedMotion ? 120 : 180, () =>
+      this.player.clearTint(),
+    );
+    this.vfx.burst('dust', sprite.x, sprite.y, this.session.getSettings().reducedMotion, 180);
     this.refreshHud();
   }
 
@@ -517,8 +611,7 @@ export class GameScene extends Phaser.Scene {
     return this.input.hitTestPointer(pointer).some((obj) => obj.getData('ui') === true);
   }
 
-  private refreshHud(): void {
-    const save = this.session.getSave();
+  private refreshHud(warn?: WarnBand): void {
     const snap = this.session.getSnapshot();
     this.hud.update(
       {
@@ -526,12 +619,9 @@ export class GameScene extends Phaser.Scene {
         weight: this.scores.totalWeight(),
         capacity: bagCapacity(snap?.upgrades.bag ?? 0),
         shift: snap?.shift ?? 1,
-        best: save.stats.bestScore,
         combo: this.scores.comboStreak,
         gap: this.shutter.gap(this.player.x),
-        stage: this.shutter.stage(this.player.x),
-        bagFull: false,
-        heavy: false,
+        warn: warn ?? this.shutter.displayWarn(this.player.x, this.time.now),
       },
       this.player.x,
       this.player.y,
@@ -539,17 +629,22 @@ export class GameScene extends Phaser.Scene {
   }
 
   private buildWorld(): void {
-    this.cameras.main.setBackgroundColor(0x241c16);
+    this.cameras.main.setBackgroundColor(0x17365d);
     this.cameras.main.setBounds(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT);
     this.add
-      .tileSprite(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT, TEXTURE_KEYS.bgFar)
+      .tileSprite(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT, 'bg-far')
       .setOrigin(0, 0)
-      .setScrollFactor(0.15);
+      .setScrollFactor(PARALLAX_FAR);
     this.add
-      .tileSprite(0, 80, WORLD_WIDTH, LOGICAL_HEIGHT - 80, TEXTURE_KEYS.bgMid)
+      .tileSprite(0, 80, WORLD_WIDTH, LOGICAL_HEIGHT - 80, 'bg-mid')
       .setOrigin(0, 0)
-      .setScrollFactor(0.35);
-    const ground = this.add.rectangle(WORLD_WIDTH / 2, GROUND_Y + 40, WORLD_WIDTH, 80, 0x3a2a1c);
+      .setScrollFactor(PARALLAX_MID);
+    this.add
+      .tileSprite(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT, 'bg-near')
+      .setOrigin(0, 0)
+      .setScrollFactor(PARALLAX_NEAR)
+      .setDepth(2);
+    const ground = this.add.rectangle(WORLD_WIDTH / 2, GROUND_Y + 40, WORLD_WIDTH, 80, 0x3d2c22);
     this.physics.add.existing(ground, true);
     this.machine = createVendingMachine(this);
     this.shutterSprite = createShutter(this);
@@ -558,7 +653,12 @@ export class GameScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT);
     this.snackPool = new Pool(
       () => {
-        const sprite = this.physics.add.sprite(-200, -200, snackTextureKey('gum_pack'));
+        const sprite = this.physics.add.sprite(
+          -200,
+          -200,
+          'world-atlas',
+          snackTextureKey('gum_pack'),
+        );
         sprite.body?.setAllowGravity(false);
         this.physics.add.overlap(
           this.player,
@@ -580,7 +680,12 @@ export class GameScene extends Phaser.Scene {
     );
     this.obstaclePool = new Pool(
       () => {
-        const sprite = this.physics.add.sprite(-200, -200, obstacleTextureKey('can'));
+        const sprite = this.physics.add.sprite(
+          -200,
+          -200,
+          'world-atlas',
+          obstacleTextureKey('can'),
+        );
         sprite.body?.setAllowGravity(false);
         this.physics.add.overlap(
           this.player,
@@ -606,8 +711,9 @@ export class GameScene extends Phaser.Scene {
       () => this.startNextRound(),
     );
     this.pauseUi = new PauseOverlay(this);
+    this.vfx = new VfxSystem(this);
     this.holdText = this.add
-      .text(MACHINE_X - 160, 180, UI_STRINGS.hold, {
+      .text(MACHINE_X - 160, 180, COPY.hold, {
         fontFamily: 'Georgia, Times New Roman, serif',
         fontSize: '40px',
         color: '#f4f0e6',
@@ -644,6 +750,28 @@ export class GameScene extends Phaser.Scene {
       else this.requestPause();
     });
     this.muteBtn.on('pointerup', () => this.toggleMute());
+  }
+
+  private syncAnim(state: RoundState): void {
+    const airborne = !(this.player.body?.blocked.down || this.player.body?.touching.down);
+    if (state === 'CHARGING') {
+      syncPlayerAnim(this.player, 'player:charge');
+      this.machine.setFrame('machine-charging');
+      return;
+    }
+    if (state === 'KICK_RESOLVE') {
+      syncPlayerAnim(this.player, 'player:kick');
+      return;
+    }
+    if (state === 'RUN_ACTIVE') {
+      syncPlayerAnim(this.player, airborne ? 'player:jump' : 'player:run');
+      return;
+    }
+    if (state === 'RESULT' || state === 'ROUND_SETTLE') {
+      syncPlayerAnim(this.player, this.lastSuccess ? 'player:win' : 'player:caught');
+      return;
+    }
+    syncPlayerAnim(this.player, 'player:idle');
   }
 
   private buyUpgrade(id: UpgradeId): boolean {
@@ -688,6 +816,14 @@ export class GameScene extends Phaser.Scene {
           shutterGap: this.shutter.gap(this.player.x),
           weight: this.scores.totalWeight(),
           coins: this.session.getSave().coins,
+          soundEnabled: this.session.getSettings().soundEnabled,
+          listeners: this.listenerCount(),
+          snackActive: this.snackPool.activeCount,
+          snackTotal: this.snackPool.totalCount,
+          obstacleActive: this.obstaclePool.activeCount,
+          obstacleTotal: this.obstaclePool.totalCount,
+          timers: this.timers.length,
+          fps: this.game.loop.actualFps,
         }),
         forceEnd: (reason) => {
           this.endRound(reason);

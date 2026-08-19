@@ -18,11 +18,31 @@ npm run dev
 npm run check
 npm run test:e2e
 npm run test:e2e:prod
+npm run audit:assets
+npm run simulate:balance -- --seeds 2000 --shifts 1,2,3,4,5
+npm run test:visual
+npm run test:soak
 npm run build
 npm run preview
 ```
 
 Requires Node.js 24.x.
+
+## Rollback
+
+Production static files live on `oracle-vm` at `/opt/kickthemachine/html`. To roll back to the v1.0.0 code-complete artifact:
+
+1. Check out `ktm-v1.0.0-code-complete`
+2. `npm ci && npm run build`
+3. Replace `/opt/kickthemachine/html` with that `dist/`
+4. Save data remains SaveDataV1; no migration
+
+Keep a copy of the previous `dist/` before overwriting.
+
+## Phase 2 specs
+
+- `Spec2/KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC_v1.1_KR.md`
+- `Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md`
 
 ## Stack
 

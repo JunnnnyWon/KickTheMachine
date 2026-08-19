@@ -2,9 +2,10 @@
 
 Read these files before changing gameplay code:
 
-1. [`KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md`](./KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md) — authoritative implementation contract (spec § filenames: `KICK_THE_MACHINE_DEVELOPMENT_SPEC.md`)
-2. [`KICK_THE_MACHINE_CODEX_TASKS.md`](./KICK_THE_MACHINE_CODEX_TASKS.md) — ticket order (spec § filenames: `CODEX_TASKS.md`)
-3. This file
+1. [`KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md`](./KICK_THE_MACHINE_Codex_Development_Spec_v1.0.md) — v1.0 implementation contract
+2. [`Spec2/KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC_v1.1_KR.md`](./Spec2/KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC_v1.1_KR.md) — Phase 2 contract
+3. [`KICK_THE_MACHINE_CODEX_TASKS.md`](./KICK_THE_MACHINE_CODEX_TASKS.md) and [`Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md`](./Spec2/KICK_THE_MACHINE_POST_MVP_TASKS_v1.1.md)
+4. This file
 
 Short aliases: [`KICK_THE_MACHINE_DEVELOPMENT_SPEC.md`](./KICK_THE_MACHINE_DEVELOPMENT_SPEC.md), [`CODEX_TASKS.md`](./CODEX_TASKS.md).
 

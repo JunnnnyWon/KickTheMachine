@@ -1,0 +1,49 @@
+
+> kick-the-machine@1.0.0 check
+> npm run typecheck && npm run format:check && npm run test && npm run build
+
+
+> kick-the-machine@1.0.0 typecheck
+> tsc --noEmit
+
+
+> kick-the-machine@1.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> kick-the-machine@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.10 /Users/junnnny/Desktop/KickTheMachine
+
+
+ Test Files  10 passed (10)
+      Tests  51 passed (51)
+   Start at  23:59:38
+   Duration  224ms (transform 477ms, setup 0ms, import 678ms, tests 101ms, environment 0ms)
+
+
+> kick-the-machine@1.0.0 build
+> npm run typecheck && vite build
+
+
+> kick-the-machine@1.0.0 typecheck
+> tsc --noEmit
+
+vite v8.2.1 building client environment for production...
+[2Ktransforming...✓ 51 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.61 kB │ gzip:   0.35 kB
+dist/assets/index-D6NFvpv0.css      0.73 kB │ gzip:   0.41 kB
+dist/assets/index-B1b13YPp.js   1,255.97 kB │ gzip: 337.79 kB
+
+✓ built in 551ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

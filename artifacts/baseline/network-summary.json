@@ -1,0 +1,419 @@
+{
+  "measuredAt": "2026-08-18T15:15:45.675Z",
+  "environment": "playwright chromium http://127.0.0.1:4176/",
+  "requestCount": 51,
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4176/",
+      "resourceType": "document"
+    },
+    {
+      "url": "http://127.0.0.1:4176/@vite/client",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/main.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/styles/main.css",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/app/GameSession.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/app/createGame.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/app/buildInfo.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/invariant.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/SaveSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/ErrorOverlay.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/RotateOverlay.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/shifts.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/hash.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/node_modules/.vite/deps/phaser.js?v=364cd711",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/constants.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/scenes/BootScene.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/scenes/GameScene.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/scenes/MenuScene.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/upgrades.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/math.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/strings.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/orientation.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/obstacles.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/patterns.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/snacks.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/collections.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/placeholders.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/TypedEventBus.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/RoundStateMachine.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/AudioJuiceSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/CollisionResolver.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/InputSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/JumpModel.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/KickSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/PatternSpawner.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/ScoreWeightSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/ShutterSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/speed.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/TutorialSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/UpgradeSystem.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/ChargeMeter.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/Hud.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/placeholderSpecs.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/PauseOverlay.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/ResultOverlay.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/entities/Player.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/entities/Shutter.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/entities/VendingMachine.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/pool.ts",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/node_modules/vite/dist/client/env.mjs",
+      "resourceType": "script"
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/SeededRng.ts",
+      "resourceType": "script"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:4176/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/main.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/styles/main.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/app/GameSession.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/app/createGame.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/SaveSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/app/buildInfo.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/shifts.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/ErrorOverlay.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/RotateOverlay.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/invariant.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/scenes/BootScene.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/hash.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/constants.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/math.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/upgrades.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/scenes/MenuScene.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/scenes/GameScene.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/strings.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/orientation.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/snacks.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/collections.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/obstacles.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/@vite/client",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/data/patterns.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/placeholders.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/TypedEventBus.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/RoundStateMachine.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/AudioJuiceSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/InputSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/JumpModel.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/CollisionResolver.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/ScoreWeightSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/speed.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/ShutterSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/KickSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/PatternSpawner.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/TutorialSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/systems/UpgradeSystem.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/ChargeMeter.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/Hud.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/placeholderSpecs.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/ResultOverlay.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/entities/Player.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/ui/PauseOverlay.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/utils/pool.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/entities/Shutter.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/entities/VendingMachine.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/src/core/SeededRng.ts",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/node_modules/vite/dist/client/env.mjs",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4176/node_modules/.vite/deps/phaser.js?v=364cd711",
+      "status": 200
+    }
+  ],
+  "external": [],
+  "failed": []
+}

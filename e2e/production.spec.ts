@@ -1,6 +1,7 @@
 import { expect, test, type Page, type Request, type Response } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
+import { muteGameAudio } from './mute.ts';
 
 const QA_DIR = join(process.cwd(), 'test-results', 'qa');
 
@@ -28,22 +29,26 @@ async function saveShot(page: Page, name: string): Promise<void> {
 
 async function playOneRound(page: Page): Promise<void> {
   await page.locator('canvas').waitFor({ timeout: 15000 });
-  await page.waitForTimeout(700);
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(800);
   await expect(page.locator('#error-overlay')).toBeHidden();
   await expect(page.locator('#rotate-overlay')).toBeHidden();
   await page.keyboard.press('Enter');
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(900);
   await page.keyboard.down('Space');
   await page.waitForTimeout(900);
   await page.keyboard.up('Space');
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(1200);
 }
 
 test.describe('production dist smoke', () => {
+  test.beforeEach(async ({ page }) => {
+    await muteGameAudio(page);
+  });
   test('E2E-013/014 PLAY through RESULT with no hook, 200 assets, no console errors', async ({
     page,
   }, testInfo) => {
-    test.setTimeout(45000);
+    test.setTimeout(60000);
     const { requests, responses } = collectNetwork(page);
     const errors = collectErrors(page);
 

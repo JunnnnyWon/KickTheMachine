@@ -1,0 +1,56 @@
+KTM-019 quality suite — measured 2026-08-18 / 2026-08-19 KST
+HEAD 4177b813618f6fd9ba4d7322c32434141a5a9998
+tag  ktm-v1.0.0-code-complete (exact)
+branch phase2/release-candidate
+node v24.14.0
+npm  11.9.0
+
+Direct dependencies
+  phaser 3.90.0
+dev
+  @playwright/test 1.62.1
+  prettier 3.9.6
+  typescript 7.0.2
+  vite 8.2.1
+  vitest 4.1.10
+
+npm ci
+  exit 0
+
+npm run check
+  typecheck: pass
+  prettier --check: pass
+  vitest: 10 files, 51 tests passed, 224ms
+  vite build: pass
+  JS 1,255.97 kB / gzip 337.79 kB (Vite reporter)
+  zlib gzipSync JS 336108 B; dist total gzip 336876 B (3 files)
+  Vite warning: chunk > 500 kB after minify (Phaser in one bundle)
+  log: artifacts/baseline/check-log.txt
+
+npm run test:e2e  (muted: Chromium --mute-audio + WebAudio suspend)
+  24 passed (56.9s)
+  chromium 12 + webkit 12
+  log: artifacts/baseline/e2e-log.txt
+
+npm run test:e2e:prod  (muted)
+  4 passed (21.0s)
+  chromium-prod 2 + webkit-prod 2
+  no window.__KTM_TEST__, no console errors, no HTTP >=400, no off-origin requests
+  log: artifacts/baseline/e2e-prod-log.txt
+
+npm run audit:baseline
+  first run: first PLAY pass; network test FAIL (harness TypeError request.url is not a function);
+            10-min soak PASS 10.2m; overall 2 passed / 1 failed; script exit 1
+  network re-run after harness fix:
+    npx playwright test -c playwright.baseline.config.ts -g "runtime network"
+    1 passed (2.9s)
+  soak + first-play artifacts kept from first run (not re-soaked)
+
+Live deploy https://kickthemachine.junnnny.kr
+  HTML 200, Cloudflare proxied
+  last-modified Tue, 18 Aug 2026 14:00:24 GMT
+  assets/index-B1b13YPp.js sha256
+    local  d83b62a16175025b0d9477552435004517435bfaefe3b9deb8098091d88245cb
+    vm     d83b62a16175025b0d9477552435004517435bfaefe3b9deb8098091d88245cb
+  index.html sha256 match
+  production JS contains __KTM_TEST__: 0

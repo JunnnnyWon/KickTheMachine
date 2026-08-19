@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH, RESUME_COUNTDOWN_MS } from '../data/constants.ts';
-import { UI_STRINGS } from '../data/strings.ts';
+import { COPY } from '../config/copy.ts';
 
 export class PauseOverlay {
   private readonly root: Phaser.GameObjects.Container;
@@ -14,7 +14,7 @@ export class PauseOverlay {
       .setDepth(25);
     const bg = scene.add.rectangle(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0x000000, 0.55);
     this.label = scene.add
-      .text(0, 0, UI_STRINGS.pause, {
+      .text(0, 0, COPY.pause, {
         fontFamily: 'Georgia, Times New Roman, serif',
         fontSize: '48px',
         color: '#f4f0e6',
@@ -26,7 +26,7 @@ export class PauseOverlay {
 
   showPaused(): void {
     this.clearTimers();
-    this.label.setText(UI_STRINGS.pause);
+    this.label.setText(COPY.pause);
     this.root.setVisible(true);
   }
 

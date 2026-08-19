@@ -38,3 +38,25 @@ Record deviations from SHOULD items, extra dependencies, and balance changes her
 ## KTM-018
 
 - Submission static `dist/` is produced by `npm run build`. A public URL was not deployed from this machine (hosting login/credentials are environment-only). Serve `dist/` with any static file server for incognito smoke tests.
+
+## KTM-019
+
+- Audit-only instrumentation: extra `__KTM_TEST__.getSnapshot` fields (FPS, pools, listeners) behind `__KTM_ENABLE_TEST_HOOKS__`. Production bundle hash unchanged vs tagged `dist`.
+- Playwright audio mute is test-only (`--mute-audio` + suspended `AudioContext`). Game default `soundEnabled` stays true.
+- Live `https://kickthemachine.junnnny.kr` sha256 matches local production `dist`. Placeholder art and Phase 2 copy drift are recorded, not fixed.
+
+## KTM-020
+
+- Default vending-machine theme locked. Product owner (원준) instructed Spec2 completion in ticket order on 2026-08-19.
+
+## KTM-021 / KTM-025
+
+- Asset generation uses Node built-ins plus local `ffmpeg` (not an npm package). Oscillator SFX remain load-failure fallback only.
+
+## KTM-027
+
+- MUST speed/shutter/value tables were not changed. The headless 1D policy simulator (no jump physics) misses Spec 12.4 NORMAL bands; fitting them would be a CR, not a feel tweak. Failure payout stays 20%.
+
+## KTM-029 / KTM-033
+
+- Codex must not fabricate playtest rows. G5 blocks tagging `v1.1.0` and replacing the live v1.0.0 dist.

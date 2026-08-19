@@ -1,0 +1,163 @@
+{
+  "rows": [
+    {
+      "shift": 1,
+      "profile": "CAUTIOUS",
+      "seeds": 2000,
+      "successRate": 1,
+      "avgCoins": 24.4375,
+      "avgTimeMs": 12358.72,
+      "avgCollected": 2.794,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 1,
+      "profile": "NORMAL",
+      "seeds": 2000,
+      "successRate": 1,
+      "avgCoins": 48.938,
+      "avgTimeMs": 12797.672,
+      "avgCollected": 5.4935,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 1,
+      "profile": "GREEDY",
+      "seeds": 2000,
+      "successRate": 0.999,
+      "avgCoins": 100.203,
+      "avgTimeMs": 13882.824,
+      "avgCollected": 10.917,
+      "greedyWinAvgCoins": 100.28678678678679
+    },
+    {
+      "shift": 2,
+      "profile": "CAUTIOUS",
+      "seeds": 2000,
+      "successRate": 1,
+      "avgCoins": 17.1155,
+      "avgTimeMs": 12247.928,
+      "avgCollected": 1.8725,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 2,
+      "profile": "NORMAL",
+      "seeds": 2000,
+      "successRate": 0.998,
+      "avgCoins": 40.7655,
+      "avgTimeMs": 12667.424,
+      "avgCollected": 4.442,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 2,
+      "profile": "GREEDY",
+      "seeds": 2000,
+      "successRate": 0.596,
+      "avgCoins": 62.3345,
+      "avgTimeMs": 13471.848,
+      "avgCollected": 10.278,
+      "greedyWinAvgCoins": 91.89177852348993
+    },
+    {
+      "shift": 3,
+      "profile": "CAUTIOUS",
+      "seeds": 2000,
+      "successRate": 0.9995,
+      "avgCoins": 14.2385,
+      "avgTimeMs": 12206.552,
+      "avgCollected": 1.611,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 3,
+      "profile": "NORMAL",
+      "seeds": 2000,
+      "successRate": 0.9695,
+      "avgCoins": 35.704,
+      "avgTimeMs": 12611.992,
+      "avgCollected": 4.3235,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 3,
+      "profile": "GREEDY",
+      "seeds": 2000,
+      "successRate": 0.0455,
+      "avgCoins": 23.085,
+      "avgTimeMs": 11401.344,
+      "avgCollected": 9.408,
+      "greedyWinAvgCoins": 81.63736263736264
+    },
+    {
+      "shift": 4,
+      "profile": "CAUTIOUS",
+      "seeds": 2000,
+      "successRate": 0.999,
+      "avgCoins": 9.296,
+      "avgTimeMs": 12147.656,
+      "avgCollected": 1.117,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 4,
+      "profile": "NORMAL",
+      "seeds": 2000,
+      "successRate": 0.808,
+      "avgCoins": 25.1075,
+      "avgTimeMs": 12381.68,
+      "avgCollected": 3.923,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 4,
+      "profile": "GREEDY",
+      "seeds": 2000,
+      "successRate": 0.002,
+      "avgCoins": 18.3495,
+      "avgTimeMs": 9743.296,
+      "avgCollected": 8.4595,
+      "greedyWinAvgCoins": 65.5
+    },
+    {
+      "shift": 5,
+      "profile": "CAUTIOUS",
+      "seeds": 2000,
+      "successRate": 0.5995,
+      "avgCoins": 3.54,
+      "avgTimeMs": 11895.344,
+      "avgCollected": 0.9905,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 5,
+      "profile": "NORMAL",
+      "seeds": 2000,
+      "successRate": 0.036,
+      "avgCoins": 5.803,
+      "avgTimeMs": 10744.112,
+      "avgCollected": 3.539,
+      "greedyWinAvgCoins": 0
+    },
+    {
+      "shift": 5,
+      "profile": "GREEDY",
+      "seeds": 2000,
+      "successRate": 0,
+      "avgCoins": 16.0275,
+      "avgTimeMs": 8011.384,
+      "avgCollected": 7.2905,
+      "greedyWinAvgCoins": 0
+    }
+  ],
+  "seedCount": 2000,
+  "checks": [
+    "Shift 1 NORMAL 1.000 outside 0.65-0.85",
+    "Shift 2 NORMAL 0.998 outside 0.55-0.75",
+    "Shift 3 NORMAL 0.970 outside 0.45-0.65",
+    "Shift 4 NORMAL 0.808 outside 0.3-0.5",
+    "Shift 5 NORMAL 0.036 outside 0.2-0.4"
+  ],
+  "p95": 13184
+}

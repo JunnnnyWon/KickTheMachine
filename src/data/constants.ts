@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 export const LOGICAL_WIDTH = 1280;
 export const LOGICAL_HEIGHT = 720;
@@ -52,7 +52,7 @@ export const RESUME_COUNTDOWN_MS = 3000;
 export const CAMERA_FOLLOW_SCREEN_X = 420;
 export const PARALLAX_FAR = 0.15;
 export const PARALLAX_MID = 0.35;
-export const PARALLAX_NEAR = 0.65;
+export const PARALLAX_NEAR = 0.6;
 export const KICK_SHAKE_INTENSITY = 0.008;
 export const KICK_SHAKE_MS = 180;
 export const SHUTTER_SHAKE_INTENSITY = 0.003;

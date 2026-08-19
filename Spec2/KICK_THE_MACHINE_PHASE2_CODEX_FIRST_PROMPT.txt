@@ -1,0 +1,22 @@
+저장소에서 다음 문서를 먼저 읽어라.
+
+1. KICK_THE_MACHINE_DEVELOPMENT_SPEC.md
+2. KICK_THE_MACHINE_POST_MVP_DEVELOPMENT_SPEC.md
+3. CODEX_TASKS.md
+4. KICK_THE_MACHINE_POST_MVP_TASKS.md
+5. AGENTS.md
+
+KTM-001~018은 완료된 것으로 보고되었지만 그대로 신뢰하지 말고,
+이번 요청에서는 KTM-019만 수행하라. KTM-020 이후 기능은 건드리지 마라.
+
+KTM-019에서 해야 할 일:
+- 현재 Git 상태와 배포 기준 커밋 확인
+- 기존 전체 품질 명령 재실행
+- 코드 완료 태그와 Phase 2 브랜치 준비
+- 번들·에셋·첫 PLAY·네트워크·FPS·pool·listener·placeholder 실제 측정
+- PHASE2_BASELINE_REPORT.md와 baseline artifacts 생성
+- 발견한 명세 불일치와 재현 절차 기록
+
+발견한 문제를 이 티켓에서 임의로 수정하지 말고 보고하라.
+완료 응답에는 변경 파일, 실행 명령과 실제 결과, 측정 수치,
+발견한 P0~P3 문제, 다음 티켓 착수 가능 여부를 포함하라.

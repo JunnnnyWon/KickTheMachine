@@ -1,0 +1,5 @@
+프로젝트 루트의 AGENTS.md, KICK_THE_MACHINE_DEVELOPMENT_SPEC.md, CODEX_TASKS.md를 모두 읽어라.
+먼저 저장소 구조와 현재 상태를 검사하고 KTM-001만 수행하라.
+명세의 MUST 수치와 범위를 변경하지 말고, 새 dependency를 임의로 추가하지 마라.
+완료 후 변경 파일, 실행 명령과 정확한 결과, 미해결 위험을 지정된 형식으로 보고하고 CODEX_LOG.md와 CHANGELOG.md를 갱신하라.
+다음 티켓은 시작하지 마라.

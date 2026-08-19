@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
-import type { GameSession } from '../app/GameSession.ts';
+import { COPY } from '../config/copy.ts';
 import { APP_VERSION, LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../data/constants.ts';
-import { UI_STRINGS } from '../data/strings.ts';
+import type { GameSession } from '../app/GameSession.ts';
 
 export class MenuScene extends Phaser.Scene {
   private session!: GameSession;
@@ -13,28 +13,39 @@ export class MenuScene extends Phaser.Scene {
 
   create(): void {
     const session = this.game.registry.get('session') as GameSession | undefined;
-    if (!session) {
-      throw new Error('GameSession missing from registry');
-    }
+    if (!session) throw new Error('GameSession missing from registry');
     this.session = session;
-    this.cameras.main.setBackgroundColor(0x1a1410);
+    this.cameras.main.setBackgroundColor(0x1f2937);
     this.add
-      .text(LOGICAL_WIDTH / 2, 150, UI_STRINGS.title, {
+      .text(LOGICAL_WIDTH / 2, 120, COPY.title, {
         fontFamily: 'Georgia, Times New Roman, serif',
         fontSize: '52px',
-        color: '#f4f0e6',
+        color: '#f8fafc',
       })
       .setOrigin(0.5);
-
     this.add
-      .text(LOGICAL_WIDTH / 2, 210, 'HOLD. KICK. RUN.', {
+      .text(LOGICAL_WIDTH / 2, 180, COPY.tagline, {
         fontFamily: 'Georgia, Times New Roman, serif',
         fontSize: '22px',
-        color: '#c9b89a',
+        color: '#f2c811',
       })
       .setOrigin(0.5);
 
-    this.makeButton(LOGICAL_WIDTH / 2, 360, 280, 80, UI_STRINGS.play, () => this.startPlay());
+    const stats = this.session.getSave().stats;
+    this.add
+      .text(
+        LOGICAL_WIDTH / 2,
+        240,
+        `${COPY.best} ${stats.bestScore}    ${COPY.wins} ${stats.wins}`,
+        {
+          fontFamily: 'Georgia, Times New Roman, serif',
+          fontSize: '22px',
+          color: '#f8fafc',
+        },
+      )
+      .setOrigin(0.5);
+
+    this.makeButton(LOGICAL_WIDTH / 2, 360, 320, 96, COPY.play, () => this.startPlay(), 28);
 
     const settings = this.session.getSettings();
     this.makeButton(
@@ -42,7 +53,7 @@ export class MenuScene extends Phaser.Scene {
       520,
       220,
       64,
-      `${UI_STRINGS.sound}: ${settings.soundEnabled ? 'ON' : 'OFF'}`,
+      `${COPY.sound}: ${settings.soundEnabled ? COPY.on : COPY.off}`,
       () => {
         this.session.setSettings({ soundEnabled: !this.session.getSettings().soundEnabled });
         this.scene.restart();
@@ -53,7 +64,7 @@ export class MenuScene extends Phaser.Scene {
       520,
       280,
       64,
-      `${UI_STRINGS.reducedMotion}: ${settings.reducedMotion ? 'ON' : 'OFF'}`,
+      `${COPY.reducedMotion}: ${settings.reducedMotion ? COPY.on : COPY.off}`,
       () => {
         this.session.setSettings({ reducedMotion: !this.session.getSettings().reducedMotion });
         this.scene.restart();
@@ -62,16 +73,26 @@ export class MenuScene extends Phaser.Scene {
     this.makeButton(
       1000,
       520,
-      220,
+      240,
       64,
-      this.session.isResetArmed() ? 'CONFIRM RESET' : UI_STRINGS.reset,
+      this.session.isResetArmed() ? COPY.resetConfirm : COPY.reset,
       () => this.handleReset(),
     );
+
+    if (this.session.consumeStorageToast()) {
+      this.add
+        .text(LOGICAL_WIDTH / 2, 600, COPY.storageFallback, {
+          fontFamily: 'Georgia, Times New Roman, serif',
+          fontSize: '20px',
+          color: '#f2c811',
+        })
+        .setOrigin(0.5);
+    }
 
     this.add
       .text(LOGICAL_WIDTH / 2, LOGICAL_HEIGHT - 36, `v${APP_VERSION}`, {
         fontSize: '20px',
-        color: '#a09080',
+        color: '#9ca3af',
       })
       .setOrigin(0.5);
 
@@ -108,14 +129,16 @@ export class MenuScene extends Phaser.Scene {
     height: number,
     label: string,
     onClick: () => void,
+    fontSize = 22,
   ): void {
     const bg = this.add
-      .rectangle(x, y, width, height, 0xc45c26)
-      .setInteractive({ useHandCursor: true });
+      .rectangle(x, y, width, height, 0x4f81bd)
+      .setInteractive({ useHandCursor: true })
+      .setData('ui', true);
     this.add
       .text(x, y, label, {
         fontFamily: 'Georgia, Times New Roman, serif',
-        fontSize: '22px',
+        fontSize: `${fontSize}px`,
         color: '#111111',
       })
       .setOrigin(0.5);

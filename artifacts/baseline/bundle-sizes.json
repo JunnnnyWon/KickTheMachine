@@ -1,0 +1,109 @@
+{
+  "measuredAt": "2026-08-18T15:05:09.278Z",
+  "gitSha": "4177b813618f6fd9ba4d7322c32434141a5a9998",
+  "tag": "ktm-v1.0.0-code-complete",
+  "node": "v24.14.0",
+  "inventory": {
+    "files": [
+      {
+        "path": "assets/index-B1b13YPp.js",
+        "bytes": 1255970,
+        "gzipBytes": 336108,
+        "kind": "js"
+      },
+      {
+        "path": "assets/index-D6NFvpv0.css",
+        "bytes": 733,
+        "gzipBytes": 410,
+        "kind": "css"
+      },
+      {
+        "path": "index.html",
+        "bytes": 617,
+        "gzipBytes": 358,
+        "kind": "html"
+      }
+    ],
+    "totals": {
+      "fileCount": 3,
+      "bytes": 1257320,
+      "gzipBytes": 336876,
+      "jsGzipBytes": 336108,
+      "imageBytes": 0,
+      "audioBytes": 0
+    }
+  },
+  "productionContainsTestHook": false,
+  "placeholderScan": [
+    {
+      "file": "src/scenes/BootScene.ts",
+      "line": 3,
+      "text": "createAllPlaceholderTextures,"
+    },
+    {
+      "file": "src/scenes/BootScene.ts",
+      "line": 4,
+      "text": "createPlaceholderForFailedAsset,"
+    },
+    {
+      "file": "src/scenes/BootScene.ts",
+      "line": 22,
+      "text": "createPlaceholderForFailedAsset(this, key);"
+    },
+    {
+      "file": "src/scenes/BootScene.ts",
+      "line": 24,
+      "text": "createAllPlaceholderTextures(this);"
+    },
+    {
+      "file": "src/scenes/GameScene.ts",
+      "line": 40,
+      "text": "import { obstacleTextureKey, snackTextureKey } from '../ui/placeholderSpecs.ts';"
+    },
+    {
+      "file": "src/tests/unit/bootMenu.test.ts",
+      "line": 6,
+      "text": "import { allPlaceholderSpecs, specForKey } from '../../ui/placeholderSpecs.ts';"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 2,
+      "text": "import { allPlaceholderSpecs, specForKey, type PlaceholderSpec } from './placeholderSpecs.ts';"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 9,
+      "text": "} from './placeholderSpecs.ts';"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 10,
+      "text": "export type { PlaceholderSpec } from './placeholderSpecs.ts';"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 12,
+      "text": "export function createPlaceholderTexture(scene: Phaser.Scene, spec: PlaceholderSpec): void {"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 23,
+      "text": "export function createAllPlaceholderTextures(scene: Phaser.Scene): void {"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 25,
+      "text": "createPlaceholderTexture(scene, spec);"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 29,
+      "text": "export function createPlaceholderForFailedAsset(scene: Phaser.Scene, key: string): void {"
+    },
+    {
+      "file": "src/ui/placeholders.ts",
+      "line": 30,
+      "text": "createPlaceholderTexture(scene, specForKey(key));"
+    }
+  ]
+}

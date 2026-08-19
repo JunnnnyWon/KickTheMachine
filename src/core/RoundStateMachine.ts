@@ -34,12 +34,16 @@ export class RoundStateMachine {
   private resumeState: RoundState | null = null;
   private ended = false;
   private endReason: EndReason | null = null;
+  private readonly bus: TypedEventBus<GameEventMap>;
+  private readonly invalid: 'throw' | 'ignore';
 
   constructor(
-    private readonly bus: TypedEventBus<GameEventMap>,
+    bus: TypedEventBus<GameEventMap>,
     initial: RoundState = 'MENU',
-    private readonly invalid: 'throw' | 'ignore' = 'throw',
+    invalid: 'throw' | 'ignore' = 'throw',
   ) {
+    this.bus = bus;
+    this.invalid = invalid;
     this.state = initial;
   }
 

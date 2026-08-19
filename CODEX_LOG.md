@@ -151,3 +151,123 @@
 - **Human decisions:** Screenshots stay under gitignored `test-results/qa`.
 - **Issues found:** None blocking. Placeholders are procedural blocks; result overlay timing needs 1200ms after settle before capture.
 - **Test results:** `npm run test` 51 passed; `npm run test:e2e` 24 passed (~1.0m); `npm run test:e2e:prod` 4 passed. Visual: menu PLAY, RUN_ACTIVE TAP TO JUMP, ESCAPED 2×2 upgrades (58 × 1.15 + first-win 25 = 91).
+
+## KTM-019 — Code-complete baseline audit and freeze
+
+- **Purpose:** Tag `ktm-v1.0.0-code-complete`, branch `phase2/release-candidate`, re-run the quality suite, measure bundle/PLAY/network/FPS/pools, write `PHASE2_BASELINE_REPORT.md`. Do not fix gameplay.
+- **Codex implementation:** `npm run audit:baseline` (`scripts/audit-baseline.mjs` + `e2e/baseline-runtime.spec.ts`). Dev-only snapshot fields for FPS/pools/listeners. Playwright mute for this machine (`--mute-audio` + WebAudio suspend). Report + `artifacts/baseline/*`.
+- **Human decisions:** Live site `https://kickthemachine.junnnny.kr` matches local `dist` sha256. Spec1/Spec2 folder move stayed in stash, not on this branch.
+- **Issues found:** P0/P1 none. P2: all 28 texture keys are procedural placeholders; no particle/VFX. P3: Phase 2 appendix B copy drift, MENU/RESULT missing BEST/WINS, empty `scripts/balance-sim.ts`, Vite chunk warning.
+- **Test results:** `npm ci` ok; `npm run check` 51 tests + gzip JS 337.79 kB; e2e 24 passed (56.9s); prod 4 passed (21.0s). First PLAY median 393ms. Soak 10.2 min, 43 rounds, listeners 1→1, snack max 9/24, obstacle max 8/16, FPS avg 62.40 / 1% low 57.89, errors []. Network: 0 external. Live JS sha256 match, no `__KTM_TEST__`. KTM-020 may start.
+
+## KTM-020 — Theme lock, copy, theme manifest
+
+- **Purpose:** Lock one theme, move copy to `src/config/copy.ts`, typed `ThemeManifest`.
+- **Codex implementation:** `docs/THEME_LOCK.md` default vending-machine theme. `COPY` + `THEME` / `THEME_ASSETS` / `PLAYER_ANIMS`. Domain class names unchanged.
+- **Human decisions:** 원준 2026-08-19 approved completing Spec2 in ticket order with the default theme.
+- **Issues found:** None.
+- **Test results:** copy/theme unit tests included in 58 passing tests.
+
+## KTM-021 — Asset manifest, audit, loader
+
+- **Purpose:** Final asset layout, `audit:assets`, loud missing-key failure in dev, fallback counters in prod.
+- **Codex implementation:** `scripts/audit-assets.mjs`, `src/systems/AssetLoader.ts`, `ASSET_LICENSES.md`. Dev throws on loaderror.
+- **Human decisions:** No new npm asset-pipeline dependency.
+- **Issues found:** None after atlas integration.
+- **Test results:** `npm run audit:assets` ok; gzip assets ~23764 B, 26 files.
+
+## KTM-022 — Production art integration
+
+- **Purpose:** Player/world/UI/VFX atlases, 12 snacks, 5 obstacles, 3 backgrounds; no happy-path placeholders.
+- **Codex implementation:** `scripts/generate-assets.mjs` PNG+JSON atlases. Boot loads atlases only. Parallax near 0.6.
+- **Human decisions:** Original generated raster, not third-party packs.
+- **Issues found:** Art is readable block silhouettes, not illustrated characters.
+- **Test results:** audit:assets placeholder-path check (BootScene) passed.
+
+## KTM-023 — Final MENU / HUD / RESULT / copy
+
+- **Purpose:** Appendix B copy, MENU records, HUD limit, RESULT count-up/skip/lock.
+- **Codex implementation:** BEST/WINS on MENU and RESULT. Count-up 700ms; `consumePrimary()` skip then run-again. Storage toast. Charge meter uses COPY for PERFECT/TOO MUCH.
+- **Human decisions:** Extra copy keys (`shift`, `bagFull`, `on`/`off`) stay in `copy.ts`.
+- **Issues found:** None blocking.
+- **Test results:** E2E-006/007 two-Enter RESULT flow passed.
+
+## KTM-024 — VFX, shutter warning, reduced motion
+
+- **Purpose:** Event-driven VFX, 250ms warn hysteresis, reduced-motion branches.
+- **Codex implementation:** `VfxSystem` pool 40; `displayWarn` SAFE/NOTICE/WARNING/DANGER; HUD labels from warn band; physics `shutterStage` unchanged.
+- **Human decisions:** Kick flash remains 60ms overlay, not `timeScale` (KTM-014).
+- **Issues found:** None.
+- **Test results:** hysteresis unit test passed.
+
+## KTM-025 — Final SFX and mix
+
+- **Purpose:** Licensed/original files, voice/rate limits, no BGM.
+- **Codex implementation:** 14 MP3s from ffmpeg; Phaser file playback + osc fallback; COMMON 60ms and 3-voice cap; total voices 12; loops pause/resume without duplicate; alarm rate on DANGER.
+- **Human decisions:** ffmpeg is a local binary, not an npm dependency.
+- **Issues found:** Safari unlock not retested on a physical device this session.
+- **Test results:** E2E-012 mute save; production play with files loaded.
+
+## KTM-026 — Input feel and Run 0–2 onboarding
+
+- **Purpose:** Lifetime Run 0/1/2 profiles, one-shot tips, no tutorial scene.
+- **Codex implementation:** `Onboarding.ts` (≤1 / ≤2 obstacles, shutter ×0.88, bag-full off on run 0; ground snacks run 1; rare guarantee run 2). `TutorialSystem` 1.8s one-shots. Held Space after PLAY starts charge.
+- **Human decisions:** None.
+- **Issues found:** None.
+- **Test results:** onboarding + bag-full-disabled unit tests; e2e keyboard/pointer.
+
+## KTM-027 — Balance simulator
+
+- **Purpose:** 2000 seeds × shifts × CAUTIOUS/NORMAL/GREEDY using real formulas.
+- **Codex implementation:** `scripts/simulate-balance.ts` via Node strip-types. RoundStateMachine constructor rewritten so strip-types can load `pickEndReason`. Outputs `artifacts/balance/*`.
+- **Human decisions:** MUST numbers not changed. 1D policy model (no jump physics) does not hit §12.4 NORMAL bands; no CR to retune shutter/speed.
+- **Issues found:** Shift 1–4 NORMAL success too high; Shift 5 too low in this model.
+- **Test results:** command completed; see `docs/BALANCE_CHANGELOG.md`.
+
+## KTM-028 — BEST/WINS and result restart
+
+- **Purpose:** Records from SaveDataV1; skip vs run-again mutually exclusive.
+- **Codex implementation:** RESULT uses pre-settlement best for NEW BEST; WINS after `applyResult`. Upgrade vs run-again still one lock.
+- **Human decisions:** No save version bump.
+- **Issues found:** None.
+- **Test results:** E2E-006/007.
+
+## KTM-029 — Human playtest
+
+- **Purpose:** Five non-team playtesters, issue register, validated fixes.
+- **Codex implementation:** `docs/reports/PLAYTEST_REPORT.md` and `PLAYTEST_ISSUES.md` with empty sample. No fabricated T01–T05.
+- **Human decisions:** Blocked until 원준 runs the protocol.
+- **Issues found:** G5 cannot pass.
+- **Test results:** n/a.
+
+## KTM-030 — Mobile, a11y, orientation
+
+- **Purpose:** Safe area, visualViewport, 64px targets, keyboard loop, pointercancel, storage block.
+- **Codex implementation:** `viewport-fit=cover` + safe-area padding; visualViewport resize; E2E-017/018. Pause/mute 64×64. Reduced motion + mute remain MENU toggles.
+- **Human decisions:** No iPhone/Android device farm this session.
+- **Issues found:** Device matrix not run.
+- **Test results:** E2E-010/017/018 Chromium+WebKit passed.
+
+## KTM-031 — Performance
+
+- **Purpose:** Budgets, soak, no debug in prod.
+- **Codex implementation:** `docs/reports/PHASE2_PERF_REPORT.md`. Soak 100 rounds. Prod JS has no `__KTM_TEST__`.
+- **Human decisions:** Phaser stays one chunk (Vite warning >500 kB raw; gzip 340.72 kB < 1.5 MB).
+- **Issues found:** None vs hard JS/asset gzip caps.
+- **Test results:** soak 100 / 287604ms / listeners 1→1; `test:e2e:prod` 4 passed.
+
+## KTM-032 — RC QA
+
+- **Purpose:** Golden seeds, visual snapshot, full regression, RELEASE_SIGNOFF draft.
+- **Codex implementation:** `tests/fixtures/golden-seeds.json` (25). `e2e/visual.spec.ts` MENU baseline. Sign-off draft with G5 fail.
+- **Human decisions:** Snapshot auto-created once; later diffs need approval.
+- **Issues found:** G4 sim bands, G5 playtest.
+- **Test results:** unit 58; e2e 28; prod 4; visual 1; soak 100.
+
+## KTM-033 — Release / deploy / handoff
+
+- **Purpose:** Public deploy, tag `v1.1.0`, rollback dry-run.
+- **Codex implementation:** README rollback, `npm run report:release`. **Not tagged, not deployed.** Live site remains v1.0.0 until G5.
+- **Human decisions:** Do not overwrite `kickthemachine.junnnny.kr` without playtest.
+- **Issues found:** G5 blocker.
+- **Test results:** local `dist/` build only.
