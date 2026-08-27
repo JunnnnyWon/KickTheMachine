@@ -7,16 +7,21 @@ import {
   EXIT_X,
   GROUND_Y,
   HIT_STOP_MS,
+  PLAYER_DASH_COOLDOWN_MS,
+  PLAYER_DASH_MS,
+  PLAYER_DASH_SPEED_MULTIPLIER,
+  PLAYER_SLIDE_BODY_HEIGHT,
+  OVERHEAD_OBSTACLE_CLEARANCE,
   JUMP_VELOCITY,
   KICK_RESOLVE_MS,
   LOGICAL_HEIGHT,
+  PLAYER_FOOT_PADDING,
   LOGICAL_WIDTH,
   MACHINE_X,
   PARALLAX_FAR,
   PARALLAX_MID,
   PARALLAX_NEAR,
   PLAYER_START_X,
-  ROUND_INTRO_MS,
   RUN_INPUT_LOCK_MS,
   SETTLE_MAX_MS,
   SHUTTER_SHAKE_INTENSITY,
@@ -25,6 +30,7 @@ import {
   WORLD_WIDTH,
 } from '../data/constants.ts';
 import { COPY } from '../config/copy.ts';
+import { OBSTACLE_BY_ID } from '../data/obstacles.ts';
 import { obstacleTextureKey, snackTextureKey } from '../config/theme.ts';
 import { AudioJuiceSystem } from '../systems/AudioJuiceSystem.ts';
 import { CollisionResolver } from '../systems/CollisionResolver.ts';
@@ -58,6 +64,7 @@ import type {
 } from '../types/game.ts';
 import { createPlayer, syncPlayerAnim } from '../entities/Player.ts';
 import { createShutter } from '../entities/Shutter.ts';
+import { createExitGate } from '../entities/ExitGate.ts';
 import { createVendingMachine } from '../entities/VendingMachine.ts';
 import { Pool } from '../utils/pool.ts';
 
@@ -83,8 +90,10 @@ export class GameScene extends Phaser.Scene {
   private unsubscribers: Array<() => void> = [];
   private timers: Phaser.Time.TimerEvent[] = [];
   private player!: Phaser.Physics.Arcade.Sprite;
+  private playerCrouch!: Phaser.GameObjects.Sprite;
   private machine!: Phaser.GameObjects.Image;
   private shutterSprite!: Phaser.GameObjects.Image;
+  private exitGate!: Phaser.GameObjects.Image;
   private snackPool!: Pool<Phaser.Types.Physics.Arcade.SpriteWithDynamicBody>;
   private obstaclePool!: Pool<Phaser.Types.Physics.Arcade.SpriteWithDynamicBody>;
   private snackActors = new Map<Phaser.Physics.Arcade.Sprite, Actor>();
@@ -106,12 +115,19 @@ export class GameScene extends Phaser.Scene {
   private sensorsOn = false;
   private resumeArmed = false;
   private spaceKey: Phaser.Input.Keyboard.Key | undefined;
+  private dashUntil = 0;
+  private dashCooldownUntil = 0;
+  private sliding = false;
+  private selectedRound: 1 | 2 | 3 | 4 | 5 = 1;
 
   constructor() {
     super('GameScene');
   }
 
-  create(): void {
+  create(data?: { round?: number }): void {
+    const round = data?.round;
+    this.selectedRound =
+      round === 1 || round === 2 || round === 3 || round === 4 || round === 5 ? round : 1;
     const session = this.game.registry.get('session') as GameSession | undefined;
     if (!session) throw new Error('GameSession missing from registry');
     this.session = session;
@@ -152,12 +168,22 @@ export class GameScene extends Phaser.Scene {
       const grounded = body.blocked.down || body.touching.down;
       if (this.jump.setGrounded(grounded, now)) this.doJump(now);
       this.player.setVelocityX(-this.speed.value);
+      this.syncCrouchVisibility();
+      this.updateCrouchVisuals();
+      if (this.dashUntil > now)
+        this.player.setVelocityX(-this.speed.value * PLAYER_DASH_SPEED_MULTIPLIER);
+      if (this.sliding) {
+        body.velocity.y = 0;
+      }
       this.shutter.advance(delta, true);
       this.shutterSprite.x = this.shutter.positionX;
       this.scores.tickCombo(now);
       this.speed.setStumble(this.hits.stumbleMultiplier(now));
       const end = this.shutter.ending(this.player.x, EXIT_X);
-      if (end) this.endRound(end);
+      if (end) {
+        this.endRound(end);
+        return;
+      }
       const warn = this.shutter.displayWarn(this.player.x, now);
       this.refreshHud(warn);
       if (warn === 'WARNING' && this.lastWarn !== 'WARNING') this.tutorial.onWarning(now);
@@ -194,6 +220,8 @@ export class GameScene extends Phaser.Scene {
   endRound(reason: EndReason): boolean {
     if (!this.sm.endRound(reason)) return false;
     this.sensorsOn = false;
+    this.exitGate.setFrame(reason === 'SUCCESS' ? 'exit-open' : 'exit-idle');
+    this.exitGate.setVisible(reason === 'SUCCESS');
     this.clearTimers();
     this.audio.stopLoops();
     const snap = this.session.getSnapshot();
@@ -241,10 +269,9 @@ export class GameScene extends Phaser.Scene {
     if (this.sm.getState() !== 'RESULT' && this.sm.getState() !== 'ROUND_SETTLE') {
       if (this.sm.getState() !== 'ROUND_INTRO') return;
     }
-    if (this.sm.getState() === 'ROUND_SETTLE') this.sm.enterResult();
     this.resultUi.hide();
-    this.sm.resetRound();
-    this.beginIntro();
+    const nextRound = Math.min(5, this.selectedRound + 1);
+    this.scene.start('RoundSelectScene', { round: nextRound, unlockedRound: nextRound });
   }
 
   private bindOnce(): void {
@@ -255,6 +282,16 @@ export class GameScene extends Phaser.Scene {
     });
     this.spaceKey = this.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
     this.input.keyboard?.on('keyup-SPACE', () => this.handleUp('keyboard', 'key'));
+    this.input.keyboard?.on('keydown-DOWN', () => this.setSliding(true));
+    this.input.keyboard?.on('keyup-DOWN', () => this.setSliding(false));
+    this.input.keyboard?.on('keydown-S', () => this.setSliding(true));
+    this.input.keyboard?.on('keyup-S', () => this.setSliding(false));
+    this.input.keyboard?.on('keydown-A', (event: KeyboardEvent) => {
+      if (!event.repeat) this.dropSnack();
+    });
+    this.input.keyboard?.on('keydown-D', (event: KeyboardEvent) => {
+      if (!event.repeat) this.tryDash();
+    });
     this.input.keyboard?.on('keydown-ENTER', (event: KeyboardEvent) => {
       if (event.repeat) return;
       if (this.sm.getState() === 'RESULT') this.resultUi.consumePrimary();
@@ -362,6 +399,7 @@ export class GameScene extends Phaser.Scene {
       count: result.count,
       firstRound: lifetime === 0,
       perfect: result.rating === 'PERFECT',
+      round: this.selectedRound,
     });
     if (onboard !== null) applyOnboardingLayout(this.layout, onboard);
     this.machine.setFrame(result.rating === 'PERFECT' ? 'machine-impact' : 'machine-charging');
@@ -381,6 +419,90 @@ export class GameScene extends Phaser.Scene {
     if (this.jump.requestJump(nowMs)) this.doJump(nowMs);
   }
 
+  private setSliding(active: boolean): void {
+    if (this.sm.getState() !== 'RUN_ACTIVE' || active === this.sliding) return;
+    if (active && !(this.player.body?.blocked.down || this.player.body?.touching.down)) return;
+    this.sliding = active;
+    const body = this.player.body;
+    if (!body) return;
+    body.setSize(42, active ? PLAYER_SLIDE_BODY_HEIGHT : 93);
+    // The artwork has 16px of transparent floor padding, so both bodies end
+    // at the actual foot line (112px), rather than the frame bottom (128px).
+    body.setOffset(27, active ? 112 - PLAYER_SLIDE_BODY_HEIGHT : 112 - 93);
+    body.updateFromGameObject();
+    // Let Arcade derive the body position from the sprite origin. Writing the
+    // body's world Y directly makes Phaser move the sprite during the next
+    // sync, which looks like a hop when crouch is released.
+    this.player.setVelocityY(0);
+    this.tweens.killTweensOf(this.player);
+    this.tweens.killTweensOf(this.playerCrouch);
+    this.syncCrouchVisibility();
+    this.player.setScale(1, 1);
+    this.playerCrouch.setScale(1, 1);
+    if (active) {
+      this.updateCrouchVisuals();
+      this.tweens.add({
+        targets: this.playerCrouch,
+        scaleX: 1,
+        scaleY: 1,
+        duration: 120,
+        ease: 'Quad.easeOut',
+      });
+    }
+  }
+
+  private syncCrouchVisibility(): void {
+    const crouching = this.sliding;
+    // Keep the physics sprite alive for collisions, but remove it completely
+    // from the render list while crouching. The dedicated crouch sprite is
+    // drawn above it, preventing a second head from being composited at the
+    // same origin.
+    this.player
+      .setVisible(!crouching)
+      .setAlpha(crouching ? 0 : 1)
+      .setDepth(crouching ? -1 : 1);
+    this.playerCrouch
+      .setVisible(crouching)
+      .setAlpha(crouching ? 1 : 0)
+      .setDepth(crouching ? 4 : -1);
+  }
+
+  private updateCrouchVisuals(): void {
+    if (!this.sliding) return;
+    // The crouch atlas is normalized to the bottom row of its 128px frame,
+    // unlike the normal atlas which has 16px of transparent floor padding.
+    // Its bottom-origin sprite must therefore sit directly on GROUND_Y.
+    // Phaser's bottom-origin frame maps the final pixel row one pixel above
+    // the origin, so use +1 to match the normal atlas foot line at GROUND_Y.
+    this.playerCrouch.setPosition(this.player.x, GROUND_Y + 1);
+  }
+
+  private tryDash(): void {
+    const now = this.time.now;
+    if (this.sm.getState() !== 'RUN_ACTIVE' || now < this.dashCooldownUntil) return;
+    this.dashUntil = now + PLAYER_DASH_MS;
+    this.dashCooldownUntil = now + PLAYER_DASH_COOLDOWN_MS;
+    this.audio.play('jump', now);
+    this.player.setTint(0xf2c811);
+    this.time.delayedCall(PLAYER_DASH_MS, () => this.player.clearTint());
+  }
+
+  private dropSnack(): void {
+    if (this.sm.getState() !== 'RUN_ACTIVE') return;
+    const dropped = this.scores.dropLast(1);
+    if (!dropped.length) return;
+    this.speed.setLoad(this.scores.totalWeight());
+    this.hud.flash(COPY.dropped, this);
+    this.vfx.burst(
+      'dust',
+      this.player.x - 30,
+      this.player.y - 24,
+      this.session.getSettings().reducedMotion,
+      100,
+    );
+    this.refreshHud();
+  }
+
   private doJump(nowMs: number): void {
     this.player.setVelocityY(JUMP_VELOCITY);
     this.audio.play('jump', nowMs);
@@ -393,7 +515,9 @@ export class GameScene extends Phaser.Scene {
     this.chargeMeter.setVisible(to === 'CHARGING' || to === 'READY');
     if (to === 'READY') {
       this.cameras.main.stopFollow();
-      this.cameras.main.centerOn(MACHINE_X - 160, LOGICAL_HEIGHT / 2);
+      // Keep the player and vending machine in the same initial frame. The
+      // run camera only starts following after the kick is released.
+      this.cameras.main.centerOn((PLAYER_START_X + MACHINE_X) / 2, LOGICAL_HEIGHT / 2);
       this.player.setVelocity(0, 0);
       this.time.delayedCall(0, () => {
         if (this.sm.getState() !== 'READY') return;
@@ -403,6 +527,8 @@ export class GameScene extends Phaser.Scene {
     if (to === 'RUN_ACTIVE') {
       this.runStartedAt = this.time.now;
       this.sensorsOn = true;
+      this.exitGate.setFrame('exit-idle');
+      this.exitGate.setVisible(true);
       this.tutorial.onRun(this.time.now);
       this.cameras.main.startFollow(this.player, true, 1, 1);
       this.cameras.main.setFollowOffset(LOGICAL_WIDTH / 2 - CAMERA_FOLLOW_SCREEN_X, 0);
@@ -436,6 +562,9 @@ export class GameScene extends Phaser.Scene {
     this.runStartedAt = null;
     this.heavyShown = false;
     this.lastSuccess = false;
+    this.dashUntil = 0;
+    this.dashCooldownUntil = 0;
+    this.setSliding(false);
     this.sensorsOn = false;
     this.session.beginRound();
     const snap = this.session.getSnapshot();
@@ -452,14 +581,21 @@ export class GameScene extends Phaser.Scene {
     this.tutorial.reset(this.session.getSave().tutorial.completed);
     this.lastWarn = null;
     this.vfx.releaseAll();
-    this.player.setPosition(PLAYER_START_X, GROUND_Y);
+    this.player.setPosition(PLAYER_START_X, GROUND_Y + PLAYER_FOOT_PADDING);
     this.player.setVelocity(0, 0);
+    this.setSliding(false);
     this.shutterSprite.x = SHUTTER_START_X;
     this.machine.setPosition(MACHINE_X, GROUND_Y);
-    if (this.sm.getState() === 'MENU') this.sm.transition('ROUND_INTRO');
-    this.queue(ROUND_INTRO_MS, () => {
-      if (this.sm.getState() === 'ROUND_INTRO') this.sm.transition('READY');
-    });
+    this.exitGate.setFrame('exit-idle');
+    // The gate belongs to the result/return scene. Do not show it during
+    // round setup, where it previously caused a misleading camera jump.
+    this.exitGate.setVisible(false);
+    this.cameras.main.stopFollow();
+    this.cameras.main.centerOn((PLAYER_START_X + MACHINE_X) / 2, LOGICAL_HEIGHT / 2);
+    if (this.sm.getState() === 'MENU') {
+      this.sm.transition('ROUND_INTRO');
+      this.sm.transition('READY');
+    }
   }
 
   private spawnLayout(): void {
@@ -470,6 +606,8 @@ export class GameScene extends Phaser.Scene {
       sprite.setPosition(MACHINE_X, GROUND_Y - 80);
       sprite.setData('snackId', snack.snackId);
       sprite.setData('instanceId', snack.instanceId);
+      // Keep collectibles above the near-parallax layer.
+      sprite.setDepth(5);
       if (sprite.body) sprite.body.enable = false;
       this.snackActors.set(sprite, { sprite, instanceId: snack.instanceId });
       this.tweens.add({
@@ -483,11 +621,31 @@ export class GameScene extends Phaser.Scene {
     for (const obstacle of this.layout.obstacles) {
       const sprite = this.obstaclePool.acquire();
       sprite.setTexture('world-atlas', obstacleTextureKey(obstacle.obstacleId));
-      sprite.setPosition(obstacle.worldX, GROUND_Y);
+      // Overhead obstacles float above the feet: standing collides with them,
+      // while the shorter crouch body passes underneath.
       sprite.setOrigin(0.5, 1);
+      sprite.setPosition(
+        obstacle.worldX,
+        obstacle.overhead ? GROUND_Y - OVERHEAD_OBSTACLE_CLEARANCE : GROUND_Y,
+      );
+      sprite.setScrollFactor(1, 1);
       sprite.setData('obstacleId', obstacle.obstacleId);
+      sprite.setData('overhead', obstacle.overhead);
       sprite.setData('instanceId', obstacle.instanceId);
-      if (sprite.body) sprite.body.enable = false;
+      // Keep obstacles above every parallax layer and the crouch render.
+      sprite.setDepth(8);
+      if (sprite.body) {
+        const def = OBSTACLE_BY_ID[obstacle.obstacleId];
+        if (def) {
+          sprite.body.setSize(def.sensorWidth, def.sensorHeight);
+          sprite.body.setOffset(
+            (sprite.width - def.sensorWidth) / 2,
+            sprite.height - def.sensorHeight,
+          );
+        }
+        sprite.body.updateFromGameObject();
+        sprite.body.enable = false;
+      }
       this.obstacleActors.set(sprite, { sprite, instanceId: obstacle.instanceId });
     }
   }
@@ -549,6 +707,8 @@ export class GameScene extends Phaser.Scene {
   ): void {
     if (!this.sensorsOn) return;
     const sprite = obj as Phaser.Physics.Arcade.Sprite;
+    if (sprite.getData('overhead') === true && this.sliding) return;
+    if (this.dashUntil > this.time.now) return;
     const airborne = !(this.player.body?.blocked.down || this.player.body?.touching.down);
     const hit = this.hits.resolve({
       instanceId: sprite.getData('instanceId') as string,
@@ -622,6 +782,8 @@ export class GameScene extends Phaser.Scene {
         combo: this.scores.comboStreak,
         gap: this.shutter.gap(this.player.x),
         warn: warn ?? this.shutter.displayWarn(this.player.x, this.time.now),
+        distance: Math.max(0, this.player.x - EXIT_X),
+        routeLength: PLAYER_START_X - EXIT_X,
       },
       this.player.x,
       this.player.y,
@@ -647,8 +809,16 @@ export class GameScene extends Phaser.Scene {
     const ground = this.add.rectangle(WORLD_WIDTH / 2, GROUND_Y + 40, WORLD_WIDTH, 80, 0x3d2c22);
     this.physics.add.existing(ground, true);
     this.machine = createVendingMachine(this);
+    this.exitGate = createExitGate(this);
+    this.exitGate.setVisible(false);
     this.shutterSprite = createShutter(this);
     this.player = createPlayer(this);
+    this.playerCrouch = this.add
+      .sprite(this.player.x, this.player.y, 'player-crouch-atlas', this.player.frame.name)
+      .setOrigin(0.5, 1)
+      .setVisible(false);
+    this.player.setData('crouchSprite', this.playerCrouch);
+    this.events.on(Phaser.Scenes.Events.POST_UPDATE, this.updateCrouchVisuals, this);
     this.physics.add.collider(this.player, ground);
     this.physics.world.setBounds(0, 0, WORLD_WIDTH, LOGICAL_HEIGHT);
     this.snackPool = new Pool(
@@ -753,6 +923,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private syncAnim(state: RoundState): void {
+    this.syncCrouchVisibility();
     const airborne = !(this.player.body?.blocked.down || this.player.body?.touching.down);
     if (state === 'CHARGING') {
       syncPlayerAnim(this.player, 'player:charge');
@@ -769,6 +940,8 @@ export class GameScene extends Phaser.Scene {
     }
     if (state === 'RESULT' || state === 'ROUND_SETTLE') {
       syncPlayerAnim(this.player, this.lastSuccess ? 'player:win' : 'player:caught');
+      this.exitGate.setFrame('exit-open');
+      this.exitGate.setVisible(this.lastSuccess);
       return;
     }
     syncPlayerAnim(this.player, 'player:idle');
@@ -824,6 +997,7 @@ export class GameScene extends Phaser.Scene {
           obstacleTotal: this.obstaclePool.totalCount,
           timers: this.timers.length,
           fps: this.game.loop.actualFps,
+          round: this.selectedRound,
         }),
         forceEnd: (reason) => {
           this.endRound(reason);

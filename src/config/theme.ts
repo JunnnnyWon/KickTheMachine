@@ -6,6 +6,7 @@ export const PALETTE = ['#17365D', '#4F81BD', '#F2C811', '#EF4444', '#F8FAFC', '
 
 export const TEXTURE_KEYS = {
   playerAtlas: 'player-atlas',
+  playerCrouchAtlas: 'player-crouch-atlas',
   worldAtlas: 'world-atlas',
   uiAtlas: 'ui-atlas',
   vfxAtlas: 'vfx-atlas',
@@ -34,6 +35,7 @@ export const PLAYER_ANIMS = [
 
 export type ThemeAssetKey =
   | 'player-atlas'
+  | 'player-crouch-atlas'
   | 'world-atlas'
   | 'ui-atlas'
   | 'vfx-atlas'
@@ -53,7 +55,8 @@ const obstacleAssets = Object.fromEntries(
 ) as Record<`obstacle:${(typeof OBSTACLES)[number]['id']}`, string>;
 
 export const THEME_ASSETS = {
-  'player-atlas': 'assets/images/player/player-atlas.png',
+  'player-atlas': 'assets/images/player/player-atlas-clean.png',
+  'player-crouch-atlas': 'assets/images/player/player-crouch-atlas.png',
   'world-atlas': 'assets/images/world/world-atlas.png',
   'ui-atlas': 'assets/images/ui/ui-atlas.png',
   'vfx-atlas': 'assets/images/vfx/vfx-atlas.png',

@@ -24,6 +24,7 @@ declare global {
         obstacleTotal: number;
         timers: number;
         fps: number;
+        round: 1 | 2 | 3 | 4 | 5;
       }>;
       forceEnd(reason: 'SUCCESS' | 'SHUTTER'): void;
       grantCoins(amount: number): void;

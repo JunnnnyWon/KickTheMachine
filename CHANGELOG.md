@@ -1,5 +1,26 @@
 # Changelog
 
+## Working tree
+
+- Added sequential round unlocking: a fresh session exposes only Round 1; completing a round opens the next round in the center, while locked rounds are dark red and non-interactive.
+- Result navigation now opens the next round by default: Round 1 leads to Round 2, through Round 5, which remains selected after the final round.
+- Reworked shutter artwork so the approaching wall uses orange, yellow, and red warning colors instead of the navy collision-looking fill and dark border.
+- Fixed Round Select reload crashes by resetting cached round-button references whenever the scene is recreated.
+- Added a standard double jump: one grounded/coyote jump plus one additional mid-air jump, reset on landing; a third input remains buffered for landing.
+- Restored the destination gate during the run and switch it to the open frame immediately on success; raised its depth so it remains visible above world obstacles.
+- Changed post-run restart flow so RUN AGAIN and post-purchase continuation return to Round Select instead of starting a new run immediately.
+- Normalized the cleaned player atlas to a common y=112 foot line and aligned the crouch atlas to it, so standing and crouching share one grounded baseline while the crouch pose compresses upward.
+- Corrected crouch visual grounding: the normalized crouch atlas reaches the frame bottom, so its bottom-origin sprite now sits on GROUND_Y instead of inheriting the normal sprite's 16px transparent padding.
+- Normalized every crouch-atlas frame to a shared opaque foot baseline, eliminating the one-frame foot drop caused by inconsistent source alpha bounds.
+- Round entry now opens directly on the player and vending-machine kick preparation view with the charge meter visible; the exit gate stays hidden until a successful result.
+- Fixed late-run obstacle visibility by grounding every obstacle texture at `GROUND_Y`, keeping full world scroll (`scrollFactor 1`) and preserving a higher world-object depth.
+- Restored visible snacks and obstacles by placing world pickups above the `bg-near` depth layer; their pooled physics and overlap behavior remain unchanged.
+- Prevented duplicate head rendering during crouch by removing the physics sprite from the render path and isolating the dedicated crouch sprite at its own depth.
+- Rebuilt the crouch atlas from a single composited frame per animation frame: the head remains connected to the compressed lower body, and the feet share the normal ground baseline. Removed the unused split head/torso/legs crouch render layers so no stale pixels can remain visible.
+- Fixed charge/alarm loop cleanup to stop and destroy sounds at round end, preventing stacked audio instances.
+- Improved HUD contrast and added remaining-distance/run-progress display.
+- Added functional descriptions to permanent upgrade cards.
+
 ## 1.1.0-rc.1 — Phase 2 technical candidate
 
 Engineering complete for KTM-020–028 and KTM-030–033 automation. **KTM-029 / G5 is blocked** (no five-person playtest; no fabricated T01–T05). Public URL is still the v1.0.0 dist. No `v1.1.0` tag and no production deploy until G5.
@@ -105,3 +126,43 @@ Engineering complete for KTM-020–028 and KTM-030–033 automation. **KTM-029 /
 ### KTM-001
 
 - Scaffolded Vite + TypeScript with pinned Phaser 3.90.0 and quality-gate scripts.
+- Player hitbox now matches the full character frame; added a slide-only overhead cart obstacle and restored compact upgrade-card proportions.
+
+# Unreleased
+
+- Added progressive round-based obstacle layouts and guaranteed an overhead cart crouch obstacle in every round, including the onboarding layouts.
+- Distributed obstacles across the full route. Later rounds cover more segments and retain more complex obstacle combinations.
+- Removed the first-run onboarding obstacle reduction; all generated obstacles now remain visible in every round.
+- Added varied overhead sign and box obstacles that can be avoided by crouching.
+- Lowered overhead obstacles into the standing hitbox while keeping clearance above the crouch hitbox, and synchronized pooled obstacle sensor sizes.
+
+- Removed the redundant atlas crop from player and crouch sprites so both use the same unshifted 96x128 frame coordinates and stable foot baseline.
+
+- Anchored the crouch visual to the fixed artwork foot line instead of the physics sprite position, preventing a visible dip during collider correction.
+
+- Fixed the crouch-start frame where the feet briefly dipped below the ground by syncing the resized body immediately and refreshing crouch visuals after physics completes.
+
+- Matched the player and crouch pose to the actual sprite foot pixels, accounting for the atlas's 16px transparent bottom padding so the feet sit on the ground.
+
+- Aligned normal and crouch collision-body bottoms to the same frame baseline, preventing the player from sinking below the ground when crouch is released.
+
+- Removed direct Arcade Body position writes during crouch, preventing Phaser's sprite/body resynchronization from producing a release hop.
+
+- Fixed the player appearing to jump when releasing crouch by keeping the feet anchored to the ground while restoring the full collision body.
+
+- Adjusted crouch layer crops and overlap offsets to lower the head, restore the missing middle torso pixels, and keep the folded body connected.
+- Repositioned crouch layers as a grounded stack, eliminating overlapping head/body regions that made the normal head appear to remain behind the crouched pose.
+- Sized crouch layers to their crop rectangles instead of retaining the full 96x128 source frame, preventing hidden source areas from affecting the folded pose.
+- Reapplied crouch layer crop rectangles after every animation frame change so the head layer cannot expand back to the full source frame.
+- Fully suppressed the source player frame during crouch with visibility and alpha guards, preventing the original head from showing through after animation frame updates.
+- Fixed crouch rendering so the original full-frame player sprite stays hidden for the entire crouch state and cannot show through the folded layers.
+- Reworked crouch rendering into head, torso/arms, and legs layers so the pose folds at the joints instead of uniformly shrinking the full character.
+- Applied player-atlas-clean.png, a cleaned copy of the player atlas with connected navy frame-border pixels made transparent. The original atlas remains unchanged.
+- Added Round 1-5 selection between the main menu and gameplay.
+- Tightened the player hitbox and kept crouch visuals independent from physics body sizing.
+- Right-aligned the distance HUD with a 32px screen margin.
+- Fixed crouch ground handling, removed the player atlas frame border, and corrected round carousel edge visibility and motion.
+- Kept the active round centered, separated crouch head/body visuals, and hid the exit gate during gameplay.
+- Refined round carousel transitions so the selected round remains centered and neighboring rounds rotate into place.
+- Fixed carousel direction mapping so a right move resolves to previous on the left, selected next in the center, and following next on the right.
+- Restored the exit gate during gameplay, removed the detached head overlay, and changed crouch to a foot-anchored squash transition.

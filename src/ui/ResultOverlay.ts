@@ -18,6 +18,12 @@ export class ResultOverlay {
   private best = 0;
   private wins = 0;
   private isNewBest = false;
+  private readonly upgradeDescriptions: Record<UpgradeId, string> = {
+    kick: 'Kick power: increases value gained from the machine.',
+    shoes: 'Shoes: increases automatic running speed.',
+    luck: 'Luck: increases the chance of rare snacks.',
+    bag: 'Bag: increases maximum carried weight.',
+  };
 
   constructor(scene: Phaser.Scene, onBuy: (id: UpgradeId) => boolean, onAgain: () => void) {
     this.scene = scene;
@@ -126,10 +132,19 @@ export class ResultOverlay {
         })
         .setOrigin(0.5);
       const price = this.scene.add
-        .text(x, y + 20, maxed ? 'MAX' : `${cost} COINS`, {
+        .text(x, y + 22, maxed ? 'MAX' : `${cost} COINS`, {
           fontFamily: 'Georgia, Times New Roman, serif',
           fontSize: '20px',
           color: '#111111',
+        })
+        .setOrigin(0.5);
+      const description = this.scene.add
+        .text(x, y + 8, this.upgradeDescriptions[upgrade.id], {
+          fontFamily: 'Arial, sans-serif',
+          fontSize: '14px',
+          color: '#111111',
+          wordWrap: { width: 320 },
+          align: 'center',
         })
         .setOrigin(0.5);
       if (tutorial && rec === upgrade.id) {
@@ -144,7 +159,7 @@ export class ResultOverlay {
         card.setData('ui', true);
         card.on('pointerup', () => this.buy(upgrade.id));
       }
-      this.root.add([card, label, price]);
+      this.root.add([card, label, description, price]);
     });
     const again = this.scene.add.rectangle(0, 250, 280, 64, 0xf8fafc);
     const againText = this.scene.add

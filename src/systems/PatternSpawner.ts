@@ -9,6 +9,8 @@ import type {
 import {
   CLEAR_EXTRA_SLOT_SPACING,
   EXIT_X,
+  GROUND_Y,
+  OVERHEAD_OBSTACLE_CLEARANCE,
   PATTERN_RETRY_LIMIT,
   PLAYER_START_X,
   SEGMENT_COUNT,
@@ -38,6 +40,7 @@ export interface PlacedObstacle {
   obstacleId: keyof typeof OBSTACLE_BY_ID;
   worldX: number;
   worldY: number;
+  overhead: boolean;
 }
 
 export interface RoundLayout {
@@ -73,6 +76,65 @@ function canFollow(prev: PatternId, next: PatternId): boolean {
   return true;
 }
 
+function includeCrouchPattern(patterns: PatternId[], allowed: readonly PatternId[]): boolean {
+  if (patterns.some((id) => id === 'P11_LOW_CART')) return true;
+  if (!allowed.includes('P11_LOW_CART')) return false;
+  for (let i = 1; i < patterns.length; i += 1) {
+    const prev = patterns[i - 1];
+    const current = patterns[i];
+    const next = patterns[i + 1];
+    if (
+      prev &&
+      current &&
+      PATTERN_BY_ID[current].obstacles.length === 1 &&
+      canFollow(prev, 'P11_LOW_CART') &&
+      (next === undefined || canFollow('P11_LOW_CART', next))
+    ) {
+      patterns[i] = 'P11_LOW_CART';
+      return true;
+    }
+  }
+  return false;
+}
+
+function spreadObstaclePatterns(patterns: PatternId[], shift: ShiftLevel): boolean {
+  const requiredSegments = Math.min(6, shift + 3);
+  const obstacleSegments = () =>
+    patterns.reduce(
+      (count, id, index) =>
+        index < SEGMENT_COUNT - 1 && PATTERN_BY_ID[id].obstacles.length > 0 ? count + 1 : count,
+      0,
+    );
+  const follows = (candidate: PatternId, index: number): boolean => {
+    const prev = patterns[index - 1];
+    const next = patterns[index + 1];
+    return (prev === undefined || canFollow(prev, candidate)) &&
+      (next === undefined || canFollow(candidate, next));
+  };
+
+  while (obstacleSegments() < requiredSegments) {
+    const clearIndex = patterns.findIndex(
+      (id, index) => index < SEGMENT_COUNT - 1 && PATTERN_BY_ID[id].obstacles.length === 0,
+    );
+    if (clearIndex < 1) return false;
+    const sourceIndex = patterns.findIndex(
+      (id, index) => index > clearIndex && index < SEGMENT_COUNT - 1 && PATTERN_BY_ID[id].obstacles.length > 0,
+    );
+    if (sourceIndex < 0) return false;
+    const clear = patterns[clearIndex];
+    const source = patterns[sourceIndex];
+    if (!clear || !source) return false;
+    patterns[clearIndex] = source;
+    patterns[sourceIndex] = clear;
+    if (!follows(patterns[clearIndex], clearIndex) || !follows(patterns[sourceIndex], sourceIndex)) {
+      patterns[clearIndex] = clear;
+      patterns[sourceIndex] = source;
+      return false;
+    }
+  }
+  return true;
+}
+
 function trySelect(rng: SeededRng, shift: ShiftLevel): PatternId[] | null {
   const allowed = allowedPatterns(shift);
   const firstPool = allowed.filter((id) => PATTERN_BY_ID[id].firstSegmentAllowed);
@@ -87,6 +149,8 @@ function trySelect(rng: SeededRng, shift: ShiftLevel): PatternId[] | null {
     result.push(pick);
   }
   if (!result.some((id) => PATTERN_BY_ID[id].difficulty <= 1)) return null;
+  if (!includeCrouchPattern(result, allowed)) return null;
+  if (!spreadObstaclePatterns(result, shift)) return null;
   const target = getShift(shift).targetObstacles;
   if (Math.abs(obstacleCount(result) - target) > 1) return null;
   return result;
@@ -116,6 +180,8 @@ function repairFallback(patterns: PatternId[], shift: ShiftLevel): PatternId[] {
     });
     if (replacement) patterns[i] = replacement;
   }
+  includeCrouchPattern(patterns, allowed);
+  spreadObstaclePatterns(patterns, shift);
   return patterns;
 }
 
@@ -255,10 +321,12 @@ export function generateLayout(input: {
   count: number;
   firstRound: boolean;
   perfect: boolean;
+  round?: ShiftLevel;
 }): RoundLayout {
   const rng = new SeededRng(input.seed);
-  const selected = selectPatterns(rng, input.shift);
-  const remaining = rarityCaps(input.shift, input.luck);
+  const layoutShift = Math.max(input.shift, input.round ?? input.shift) as ShiftLevel;
+  const selected = selectPatterns(rng, layoutShift);
+  const remaining = rarityCaps(layoutShift, input.luck);
   const rarities: Rarity[] = [];
   for (let i = 0; i < input.count; i += 1) {
     const rarity = rollRarity(rng, input.luck, remaining);
@@ -315,7 +383,11 @@ export function generateLayout(input: {
         instanceId: `o${input.seed}-${i}-${j}`,
         obstacleId: obstacle.id,
         worldX: right - obstacle.d,
-        worldY: 610 - def.sensorHeight / 2,
+        worldY:
+          GROUND_Y -
+          (obstacle.overhead ? OVERHEAD_OBSTACLE_CLEARANCE : 0) -
+          def.sensorHeight / 2,
+        overhead: obstacle.overhead === true,
       });
     }
   }

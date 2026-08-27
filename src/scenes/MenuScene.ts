@@ -119,7 +119,7 @@ export class MenuScene extends Phaser.Scene {
   private startPlay(): void {
     if (this.playArmed) return;
     this.playArmed = true;
-    this.scene.start('GameScene');
+    this.scene.start('RoundSelectScene');
   }
 
   private makeButton(

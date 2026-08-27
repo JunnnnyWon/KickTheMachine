@@ -162,13 +162,16 @@ function drawShutter(state) {
     state === 'catch'
       ? C.red
       : state === 'danger'
-        ? C.orange
+        ? [0xf9, 0x70, 0x32, 255]
         : state === 'warning'
           ? C.gold
-          : C.navy;
+          : C.orange;
   fillRect(img, 8, 0, 64, 720, color);
-  for (let y = 0; y < 720; y += 24) fillRect(img, 8, y, 64, 2, C.ink);
-  strokeRect(img, 8, 0, 64, 720, C.ink, 3);
+  for (let y = 0; y < 720; y += 24) {
+    fillRect(img, 8, y, 64, 3, state === 'warning' ? C.orange : C.red);
+  }
+  fillRect(img, 8, 0, 5, 720, C.gold);
+  fillRect(img, 67, 0, 5, 720, C.gold);
   return img;
 }
 

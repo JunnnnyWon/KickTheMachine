@@ -49,7 +49,10 @@ export type PatternId =
   | 'P07_BOX_PUDDLE'
   | 'P08_HIGH_VALUE_ARC'
   | 'P09_PUDDLE_CART'
-  | 'P10_GOLDEN_GATE';
+  | 'P10_GOLDEN_GATE'
+  | 'P11_LOW_CART'
+  | 'P12_OVERHEAD_SIGN'
+  | 'P13_OVERHEAD_BOX';
 
 export interface UpgradeLevels {
   kick: UpgradeLevel;
@@ -116,6 +119,7 @@ export interface ObstacleDefinition {
 export interface PatternObstacleSpec {
   id: ObstacleId;
   d: number;
+  overhead?: boolean;
 }
 
 export interface PatternSnackSlot {

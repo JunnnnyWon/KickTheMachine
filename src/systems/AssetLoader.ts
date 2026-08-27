@@ -14,6 +14,11 @@ export function queueThemeAssets(scene: Phaser.Scene, stats: AssetLoadStats): vo
     'assets/images/player/player-atlas.json',
   );
   scene.load.atlas(
+    'player-crouch-atlas',
+    THEME_ASSETS['player-crouch-atlas'],
+    'assets/images/player/player-crouch-atlas.json',
+  );
+  scene.load.atlas(
     'world-atlas',
     THEME_ASSETS['world-atlas'],
     'assets/images/world/world-atlas.json',

@@ -40,6 +40,8 @@ export const COPY = {
   runs: 'RUNS',
   on: 'ON',
   off: 'OFF',
+  dropped: 'DROPPED',
+  dashReady: 'DASH READY',
 } as const;
 
 export type UiCopyKey = keyof typeof COPY;

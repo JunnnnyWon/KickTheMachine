@@ -1,5 +1,35 @@
 # CODEX_LOG
 
+## Working tree — crouch render correction
+
+- Added sequential round unlock data to RoundSelectScene; initial entry unlocks only Round 1, and result navigation unlocks/selects the next round while blocking further movement and entry into locked rounds.
+- Verification pending after this change.
+- Passed the completed round into RoundSelectScene and defaulted the selection to the next round, clamped to Round 5.
+- Verification pending after this change.
+- Recolored the shutter atlas to a visible warning wall palette and removed the navy/ink border treatment that made the collision area look like a debug rectangle.
+- Verification pending after this change. Image generation updated the world atlas; the full asset command still reports the existing ffmpeg charge-loop failure.
+- Reset RoundSelectScene node state on recreation so reload/navigation cannot call setRadius on destroyed Phaser circles.
+- Verification pending after this change.
+- Extended JumpModel to permit one mid-air jump per airborne cycle while preserving coyote time and landing input buffering; added unit coverage for second/third jump behavior.
+- Verification pending after this change.
+- Restored the closed exit gate when RUN_ACTIVE begins and open it immediately on SUCCESS; moved it above world-object render layers.
+- Verification pending after this change.
+- Changed the result restart callback to return to RoundSelectScene, allowing the next round to be selected after every completed run.
+- Verification pending after this change.
+- Normalized all populated standing frames to alpha-bottom y=112 and aligned the crouch visual at GROUND_Y + 1 for Phaser's bottom-origin pixel mapping; both poses now share the same world-space foot line.
+- Verification pending after this change.
+- Fixed the remaining crouch foot sink by separating visual and physics baselines: the normalized crouch sprite is anchored at GROUND_Y, while the physics sprite retains GROUND_Y + PLAYER_FOOT_PADDING.
+- Verification pending after this change.
+- Rebuilt the crouch atlas with per-frame alpha-bound normalization; all populated frames now end on row 127.
+- Removed the round-entry gate/camera intro: selecting a round immediately transitions to READY, centers the player and vending machine together, and leaves the kick gauge visible.
+- Verification pending after this change.
+- Corrected obstacle placement: obstacle layout `worldY` is a sensor-center value, so visuals now use the ground baseline while collision logic remains unchanged.
+- Fixed obstacle/collectible visibility: `bg-near` is depth 2, so pooled world objects now use depth 5.
+- Added explicit render-depth isolation: the collision sprite remains active for physics but is hidden/depth-sent behind the scene while crouching; only `playerCrouch` is visible.
+- Rebuilt `player-crouch-atlas.png` with one contiguous lower-body pass overlapping the native-size head; the destination ends at the frame bottom (`y=128`).
+- Removed the unused split crouch layer references from `GameScene` and `Player`; crouch mode now renders only the dedicated atlas sprite while the physics sprite is hidden.
+- Verification: `npm run typecheck`, `npm run test` (58 passed), and `npm run build` passed.
+
 ## KTM-001 — Project scaffold and quality gates
 
 - **Purpose:** Create the Vite TypeScript project, pinned versions, quality scripts, documentation skeleton, and spec directory layout.
@@ -271,3 +301,71 @@
 - **Human decisions:** Do not overwrite `kickthemachine.junnnny.kr` without playtest.
 - **Issues found:** G5 blocker.
 - **Test results:** local `dist/` build only.
+
+## Current gameplay follow-up
+
+- Audio loops now stop and destroy their Phaser sound instances when deactivated; round-end update exits immediately.
+- HUD now reports remaining distance and run completion percentage with stronger contrast.
+- Result upgrade cards now explain Kick Power, Shoes, Luck, and Bag effects.
+- Validation: `npm run typecheck`, `npm run test` (58 passed), and `npm run build` passed. Repository-wide `npm run format:check` still reports pre-existing formatting drift across many files.
+
+## Gameplay follow-up
+
+- Player physics now follows the full 96x128 player frame; slide keeps the lower 52px body for crouch clearance.
+- Result upgrade cards use the compact 360x140 layout again so the image/UI proportion is not oversized.
+- Added the `P11_LOW_CART` overhead cart pattern. It is positioned above the ground and is intended to be passed by holding `S` or `ArrowDown`.
+- Validation: typecheck, 58 unit tests, and production build passed.
+
+# 2026-08-24
+
+- Implemented character body hitbox alignment, right-aligned distance HUD, and the Round 1-5 selection scene.
+- Updated gameplay E2E entry helpers for the Menu -> RoundSelect -> Game flow.
+- Fixed crouch falling, atlas border visibility, and round carousel movement at rounds 1 and 5.
+- Kept the yellow active round centered and refined crouch composition and intro visibility.
+- Refined carousel role swapping for left/current/right round buttons during movement.
+- Fixed round carousel transitions so the active round changes only at the centered slot; boundary neighbors remain hidden.
+- Fixed exit-gate visibility, connected the player body by rendering one full frame, and made crouch visibly compress toward the grounded feet. Validation: typecheck, 58 unit tests, and build passed.
+
+# 2026-08-26
+
+- Round-specific layout difficulty now uses the selected round as a floor for pattern selection, while preserving shift speed and progression rules. The overhead cart crouch pattern is available from Round 1 and is guaranteed in every generated layout.
+- Validation: `npm run typecheck`, `npm run test -- --run` (60 passed), and `npm run build` passed.
+
+- Redistributed obstacle patterns across the route instead of allowing them to cluster near the start. The minimum covered segments now increases from 4 in Round 1 to 6 in Round 5, while the existing seeded layout and obstacle-count rules remain intact.
+- Validation: `npm run typecheck`, `npm run test -- --run` (61 passed), multi-seed distribution check, and build pending.
+- Removed the onboarding obstacle caps so the complete obstacle layout is shown from the first Round 1 run onward.
+- Added overhead sign and box patterns. Overhead obstacles are positioned above the ground so standing collides while crouching passes beneath them.
+- Validation: `npm run typecheck`, `npm run test -- --run` (61 passed), and `npm run build` passed.
+- Lowered overhead obstacle bottoms from 86px to 60px above the ground. Standing players now overlap them while the 52px crouch body passes below; pooled sensor dimensions are refreshed per obstacle type.
+
+- Removed the 1px inset crop from both normal and crouch player sprites. The cleaned atlas already has transparent borders, and cropping changed the frame coordinate system so crouch feet could render below the shared baseline for one frame.
+- Validation: `npm run typecheck`, `npm run test -- --run` (58 passed), and `npm run build` passed.
+
+- Kept the dedicated crouch sprite fixed to `GROUND_Y + PLAYER_FOOT_PADDING` instead of following the physics sprite during body-size correction, removing the visible one-frame foot dip.
+- Validation: `npm run typecheck`, `npm run test -- --run` (58 passed), and `npm run build` passed.
+
+- Fixed a one-frame foot dip when crouch starts by immediately resynchronizing the resized Arcade Body and updating the crouch sprite after the physics `POST_UPDATE` phase.
+- Validation: `npm run typecheck`, `npm run test -- --run` (58 passed), and `npm run build` passed.
+
+- Corrected the ground baseline using the atlas inspection: player pixels end at y=112 with 16px transparent bottom padding. Added `PLAYER_FOOT_PADDING`, placed the sprite at `GROUND_Y + 16`, aligned both normal/crouch bodies to the y=112 foot line, and made crouch rendering follow the player's actual Y.
+- Validation: `npm run typecheck`, `npm run test -- --run` (58 passed), and `npm run build` passed.
+
+- Fixed crouch release sinking by aligning the normal 42x93 body offset to 35px so its bottom matches the crouch body's 76px offset plus 52px height at the shared 128px frame baseline.
+- Validation: `npm run typecheck`, `npm run test -- --run` (58 passed), and `npm run build` passed.
+
+- Removed direct `body.y` writes during crouch maintenance and transition; Phaser now derives the body position from the bottom-origin sprite, preventing a one-frame hop when the full body is restored.
+- Validation: `npm run typecheck`, `npm run test -- --run` (58 passed), and `npm run build` passed.
+
+- Fixed crouch release popping by anchoring the physics body's bottom and player sprite to `GROUND_Y` whenever the crouch body height changes, and clearing vertical velocity during the transition.
+- Validation: `npm run typecheck`, `npm run test -- --run` (58 passed), and `npm run build` passed.
+
+- Expanded the crouch torso and leg crops and added controlled overlap between layers so the head sits closer to the body and the torso no longer appears cut in half.
+- Rebuilt crouch layer placement from the feet upward using the scaled leg and torso heights, preventing the head layer from overlapping the body stack.
+- Matched crouch layer display sizes to their cropped regions (head 56x34, torso 60x49, legs 52x36) so the layers no longer retain the full source-frame geometry.
+- Reapplied fixed head, torso, and leg crops after each atlas frame update to prevent a layer from rendering the full player frame.
+- Added alpha and per-animation synchronization guards so the original atlas frame cannot remain visible behind the crouch layers.
+- Kept crouch layer visibility synchronized every gameplay frame, preventing the full player frame from showing through or clipping the crouched pose.
+- Reworked crouch rendering into cropped head, torso/arms, and legs layers. The head keeps its scale, the torso and legs fold toward the grounded feet, and the full-frame sprite is hidden only while crouching.
+- Cleaned the player atlas frame borders by making only connected navy pixels at each 96x128 frame edge transparent.
+- Kept player-atlas.png unchanged and switched the theme loader to player-atlas-clean.png.
+- Visual check confirmed the navy frame lines are removed while character pixels and status markers remain.

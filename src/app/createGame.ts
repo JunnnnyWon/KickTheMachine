@@ -4,6 +4,7 @@ import { GRAVITY_Y, LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../data/constants.ts';
 import { BootScene } from '../scenes/BootScene.ts';
 import { GameScene } from '../scenes/GameScene.ts';
 import { MenuScene } from '../scenes/MenuScene.ts';
+import { RoundSelectScene } from '../scenes/RoundSelectScene.ts';
 
 export function createGame(parent: string | HTMLElement, session: GameSession): Phaser.Game {
   const game = new Phaser.Game({
@@ -39,7 +40,7 @@ export function createGame(parent: string | HTMLElement, session: GameSession): 
       disableWebAudio: false,
       noAudio: false,
     },
-    scene: [BootScene, MenuScene, GameScene],
+    scene: [BootScene, MenuScene, RoundSelectScene, GameScene],
   });
   game.registry.set('session', session);
   return game;

@@ -1,31 +1,27 @@
 import Phaser from 'phaser';
-import {
-  GROUND_Y,
-  PLAYER_BODY_HEIGHT,
-  PLAYER_BODY_WIDTH,
-  PLAYER_SPRITE_HEIGHT,
-  PLAYER_SPRITE_WIDTH,
-  PLAYER_START_X,
-} from '../data/constants.ts';
+import { GROUND_Y, PLAYER_FOOT_PADDING, PLAYER_START_X } from '../data/constants.ts';
 
 export function createPlayer(scene: Phaser.Scene): Phaser.Physics.Arcade.Sprite {
   const sprite = scene.physics.add.sprite(
     PLAYER_START_X,
-    GROUND_Y,
+    GROUND_Y + PLAYER_FOOT_PADDING,
     'player-atlas',
     'player-idle-0',
   );
   sprite.setOrigin(0.5, 1);
-  sprite.body?.setSize(PLAYER_BODY_WIDTH, PLAYER_BODY_HEIGHT);
-  sprite.body?.setOffset(
-    (PLAYER_SPRITE_WIDTH - PLAYER_BODY_WIDTH) / 2,
-    PLAYER_SPRITE_HEIGHT - PLAYER_BODY_HEIGHT,
-  );
+  sprite.body?.setSize(42, 93);
+  sprite.body?.setOffset(27, 112 - 93);
+  sprite.setCollideWorldBounds(true);
+  if (sprite.body) {
+    sprite.body.debugShowBody = false;
+    sprite.body.debugShowVelocity = false;
+  }
   sprite.play('player:idle');
   return sprite;
 }
 
 export function syncPlayerAnim(sprite: Phaser.Physics.Arcade.Sprite, key: string): void {
-  if (sprite.anims.currentAnim?.key === key) return;
-  sprite.play(key, true);
+  if (sprite.anims.currentAnim?.key !== key) sprite.play(key, true);
+  const crouch = sprite.getData('crouchSprite') as Phaser.GameObjects.Sprite | undefined;
+  crouch?.setFrame(sprite.frame.name);
 }

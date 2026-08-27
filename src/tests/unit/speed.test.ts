@@ -43,14 +43,25 @@ describe('UT-008 bag level', () => {
 });
 
 describe('jump model', () => {
-  it('blocks double jump and consumes a single buffer', () => {
+  it('allows one air jump, blocks a third jump, and resets on landing', () => {
     const jump = new JumpModel();
     expect(jump.requestJump(0)).toBe(true);
-    expect(jump.requestJump(10)).toBe(false);
-    expect(jump.setGrounded(false, 20)).toBe(false);
+    expect(jump.setGrounded(false, 10)).toBe(false);
+    expect(jump.requestJump(20)).toBe(true);
     expect(jump.requestJump(30)).toBe(false);
-    expect(jump.setGrounded(true, 140)).toBe(true);
+    jump.clearBuffers();
+    expect(jump.setGrounded(true, 140)).toBe(false);
     expect(jump.requestJump(150)).toBe(true);
-    expect(jump.requestJump(160)).toBe(false);
+    expect(jump.setGrounded(false, 155)).toBe(false);
+    expect(jump.requestJump(160)).toBe(true);
+    expect(jump.requestJump(170)).toBe(false);
+  });
+
+  it('preserves coyote time as the first jump', () => {
+    const jump = new JumpModel();
+    expect(jump.setGrounded(false, 20)).toBe(false);
+    expect(jump.requestJump(80)).toBe(true);
+    expect(jump.requestJump(90)).toBe(true);
+    expect(jump.requestJump(100)).toBe(false);
   });
 });
