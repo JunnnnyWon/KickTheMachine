@@ -28,6 +28,19 @@ async function waitForState(page: Page, state: string): Promise<void> {
   );
 }
 
+async function clickUntilHook(page: Page, x: number, y: number): Promise<void> {
+  // Phaser can finish booting a few frames after the canvas is attached.  A
+  // single early pointerdown is otherwise lost, which made WebKit report a
+  // spurious timeout.  Retry the real pointer gesture until the runtime hook
+  // exists; this does not call a test-only mutator.
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    await page.mouse.click(x, y);
+    if (await page.evaluate(() => Boolean(window.__KTM_TEST__))) return;
+    await page.waitForTimeout(150);
+  }
+  await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+}
+
 async function playIntoRun(page: Page): Promise<void> {
   await waitForState(page, 'READY');
   await page.keyboard.down('Space');
@@ -67,8 +80,7 @@ test.describe('KTM e2e', () => {
     const box = await page.locator('canvas').boundingBox();
     expect(box).toBeTruthy();
     if (!box) return;
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.5);
-    await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
+    await clickUntilHook(page, box.x + box.width / 2, box.y + box.height * 0.5);
     await waitForState(page, 'READY');
     await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.6);
     await page.mouse.down();

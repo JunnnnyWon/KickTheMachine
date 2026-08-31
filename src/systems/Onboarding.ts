@@ -9,11 +9,7 @@ export function onboardingRunIndex(lifetimeRuns: number): 0 | 1 | 2 | null {
 }
 
 export function applyOnboardingLayout(layout: RoundLayout, run: 0 | 1 | 2): RoundLayout {
-  if (run === 0) {
-    layout.obstacles = layout.obstacles.slice(0, 1);
-  }
   if (run === 1) {
-    layout.obstacles = layout.obstacles.slice(0, 2);
     layout.snacks = layout.snacks.map((snack, index) =>
       index < 4 ? { ...snack, band: 'ground' as const } : snack,
     );

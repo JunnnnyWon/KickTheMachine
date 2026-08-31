@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { PARTICLE_POOL_MAX } from '../data/constants.ts';
-import { vfxFrameKey } from '../config/theme.ts';
+import { VISUAL_THEME, vfxFrameKey } from '../config/theme.ts';
 import { Pool } from '../utils/pool.ts';
 
 export class VfxSystem {
@@ -10,7 +10,10 @@ export class VfxSystem {
 
   constructor(private readonly scene: Phaser.Scene) {
     this.pool = new Pool(
-      () => scene.add.image(-200, -200, 'vfx-atlas', vfxFrameKey('dust')).setDepth(12),
+      () =>
+        scene.add
+          .image(-200, -200, 'vfx-atlas', vfxFrameKey('dust'))
+          .setDepth(VISUAL_THEME.depth.vfx),
       PARTICLE_POOL_MAX,
       (item) => item.setActive(true).setVisible(true),
       (item) => item.setActive(false).setVisible(false),
@@ -35,7 +38,10 @@ export class VfxSystem {
       sprite.setTexture('vfx-atlas', vfxFrameKey(kind));
       sprite.setPosition(x + i * 8, y);
       sprite.setAlpha(1);
-      sprite.setScale(reduced ? 0.8 : 1);
+      const baseScale = VISUAL_THEME.vfxScale[kind];
+      // Scale is part of the visual/collision readability contract. Reduced
+      // motion changes count and duration, never the authored footprint.
+      sprite.setScale(baseScale);
       this.scene.tweens.add({
         targets: sprite,
         alpha: 0,

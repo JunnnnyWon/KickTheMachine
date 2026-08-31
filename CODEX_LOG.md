@@ -1,5 +1,20 @@
 # CODEX_LOG
 
+## Working tree — origin/dev/Kcw gameplay port
+
+- **Purpose:** Apply `origin/dev/Kcw` (`fe38a03`) gameplay onto the local
+  Art V2 working tree without replacing published WebP atlases.
+- **Codex implementation:** RoundSelectScene, ExitGate, crouch atlas, double
+  jump, dash, overhead patterns P11–P13, round-floor layout, HUD distance,
+  result descriptions. ObstacleJudge gained overhead/slide/dash samples so
+  Arcade overlap was not reintroduced.
+- **Human decisions:** Keep Art V2 theme/webp; skip Kcw PNG atlas overwrite
+  and `player-atlas-clean.png`.
+- **Issues found:** Kcw diverged from v1.1.0; local v1.2.0/Art V2 files were
+  merged by hand. `dev/Kcw` is still unmerged on origin/main.
+- **Test results:** `npm run typecheck`, `npm run test` (76 passed), and
+  `npm run format:check` passed.
+
 ## KTM-001 — Project scaffold and quality gates
 
 - **Purpose:** Create the Vite TypeScript project, pinned versions, quality scripts, documentation skeleton, and spec directory layout.
@@ -321,3 +336,128 @@
 - **Codex implementation:** Tagged `v1.2.0-rc.1` and `v1.2.0` at `34f6551` without moving `v1.1.0` (`1b68592`). Archived live html to `/opt/kickthemachine/releases/v1.1.0-20260819T041505Z`, rsynced `dist/` to `/opt/kickthemachine/html`. Caddy `connect-src` changed from `none` to `self` so Phaser XHR can load atlases. Live Chromium smoke: no `__KTM_TEST__`, PLAY→RESULT success, reload persistence coins unchanged, 0 asset 404. Cloudflare insights beacon is host telemetry, not game code.
 - **Human decisions:** Visual/commercial HUMAN APPROVAL still PENDING; G5 playtest still empty. Engineering deploy on owner instruction to finish Spec3.
 - **Test results:** same as KTM-044–046 plus live success/persistence smoke. Live shutter-fail not forced (short-charge run still escaped).
+
+## KTM-049 — Art V2 contract and baseline
+
+- **Purpose:** Replace the v1.2 visual contract while preserving gameplay and
+  the v1.1.0/v1.2.0/grok-v1 rollback references.
+- **Codex implementation:** Created `CR-ART-001`, the Spec4 Art V2 spec/tasks,
+  `ART_DIRECTION_V2.md`, branch `codex/art-v2-rebuild`, and a 14-snapshot /
+  seven-atlas baseline under `artifacts/baseline/art-v2/`.
+- **Human decisions:** Art direction and commercial-use approval remain
+  **PENDING**; no approver name or tag was added.
+- **Test results:** baseline hashes recorded; gameplay regression command is
+  retained for the final RC gate.
+
+## KTM-050 — Versioned Art V2 pipeline
+
+- **Purpose:** Isolate source and staging builds and make publishing explicit.
+- **Codex implementation:** Added `--asset-version`, `--build-root`, and
+  `--publish` to intake, lock, normalize, and atlas scripts. Manifest rows now
+  carry normalize mode, state family, registration reference, provider/model,
+  prompt/input/output hashes, attempt, and qa status. Default Art V2 build is
+  staging-only; `assets:publish` is explicit.
+- **Human decisions:** Generated-image terms remain **PENDING**.
+- **Test results:** intake 98/98; duplicate IDs/jobs/keys 0; validate errors 0;
+  repeat hashes recorded in the source lock and baseline.
+
+## KTM-051–053 — Visual masters and pilots
+
+- **Purpose:** Establish one visual language, player motion continuity, and
+  three-layer background behavior before runtime integration.
+- **Codex implementation:** Banli masters and targeted edits are frozen under
+  `artifacts/asset-source/art-v2/masters/`; the Banli near retry is selected
+  after the initial HTTP 502 and preserved imagegen fallback. Near contains
+  only ceiling lights/floor reflection and all backgrounds preserve their
+  channel/registration contract.
+- **Human decisions:** Master/contact-sheet/onion-skin approval is **PENDING**.
+- **Test results:** selected source generation is deterministic; no placeholder
+  was used.
+
+## KTM-054–057 — Runtime asset replacement and UI integration
+
+- **Purpose:** Replace all 98 required runtime images without changing game
+  rules, physics constants, save schema, or input contracts.
+- **Codex implementation:** Generated player 44, world 33, UI 12, VFX 6,
+  background 3; corrected parallax depth/alpha, obstacle sensor registration,
+  fixed 52×96 player body, VFX scales, duplicate HOLD cue, and code-based UI
+  theme. Runtime cache version is `art-v2`; app version is `1.3.0`.
+- **Human decisions:** Commercial and visual approval remain **PENDING**.
+- **Test results:** `npm run check` passed; asset validate/audit passed; 14
+  visual baselines regenerated for review.
+
+## KTM-058–059 — Local RC verification
+
+- **Purpose:** Verify staging/publish/rollback paths and submit the local RC.
+- **Codex implementation:** Updated intake/blocker/visual approval reports and
+  kept publish and rollback commands explicit. No Git tag or external deploy.
+- **Human decisions:** Final human visual review, device QA, and commercial
+  confirmation are open blockers.
+- **Test results:** `npm run check` (62 unit), asset intake/normalize/build /
+  validate (0 errors, 0 warnings), `audit:assets`, 14 visual snapshots, 30 E2E,
+  4 production E2E, and 100-round soak (`370205ms`, listeners `1→1`) passed.
+
+## KTM-060 — R1 rejection and R2 isolation
+
+- **Purpose:** Reject the non-continuous R1 motion candidate while preserving a
+  rollback reference and preventing accidental publication of unapproved art.
+- **Codex implementation:** Frozen R1 source/build/runtime hashes in
+  `docs/reports/ART_V2_R1_REJECTION.md`; created isolated R2 source/build roots,
+  metadata-only 105-row manifest, dev-only staging preview, approval-gated
+  publish, and the packaging-only master contact sheet. R2 has no selected
+  runtime frame and no placeholder path.
+- **Human decisions:** R1 is **REJECTED**. R2 master, commercial, and device
+  approvals remain **PENDING**; app stays `1.3.0` and public assets are not
+  republished.
+- **Test results:** R2 intake reports 98 required files missing by design;
+  normalize/build/validate/publish refuse to proceed without provider outputs
+  and human approval.
+
+## KTM-061 — CR-PLAY-001 deterministic centre-line judge
+
+- **Purpose:** Remove the full-AABB timing failure without changing speed,
+  shutter, score, spawn, save, body-size, or jump constants.
+- **Codex implementation:** Added centre-line crossing interpolation,
+  puddle-airborne handling, one-shot `CollisionResolver` dispatch, optional
+  debug sensor/centre-line overlay, and test-only player/velocity/hit/outcome/
+  transition diagnostics. Added a fixed-step route solver that accounts for
+  the 150 ms input lock and landing separation; no probabilistic obstacle
+  avoidance remains in the balance simulator.
+- **Human decisions:** Automated playability is **VERIFIED**; human route and
+  physical-device approval remain **PENDING**.
+- **Test results:** 11 authored patterns × 3 speeds and 25 golden seeds × 3
+  speeds pass (`108/108`); Shift 2 seed 23 puddle/cart natural keyboard route
+  passes in Chromium and WebKit (8 repeats each) with `obstacleHits=0`.
+
+## KTM-062–065 — Banli R2 pilots and runtime corrections
+
+- **Purpose:** Re-establish the visual direction before any 98-frame bulk
+  generation and fix the runtime defects that can be validated independently.
+- **Codex implementation:** Banli-first world-board options A/B/C, corrected
+  player and vending masters, environment/UI/VFX pilots, prompt/input/output
+  hashes, provenance ledger, and 14 unique run/kick pose-spec hashes. Added fixed VFX scales, Result badge
+  containment, pointer boot retry, inline favicon, R2 staging selection, and
+  fail-fast Art V2 asset loading.
+- **Human decisions:** Banli world/player candidates failed strict QA. The
+  prescribed imagegen world/player/environment drafts plus targeted corrections
+  were run; corrected world and three-strip environment candidates remain
+  **PENDING HUMAN REVIEW**, while the player master is **BLOCKED_QUALITY** after
+  both providers exhausted their allowed attempts. No run/kick frame or required
+  runtime frame is selected.
+- **Test results:** Natural keyboard, mouse, and mobile-touch success/failure
+  routes pass in Chromium/WebKit; production E2E has no test hook and no asset
+  request errors; 14 visual snapshots pass without baseline refresh.
+
+## KTM-066–067 — Approval gate and local RC
+
+- **Status:** NOT COMPLETE. A ten-round natural-input soak (no `forceEnd`,
+  `grantCoins`, or runtime `setSeed`) passed once in the dedicated Chromium
+  playability config; approval, publish, `1.3.1` local RC, Git tag, and public
+  deployment remain blocked until human visual/device/commercial sign-off.
+- **Engineering verification:** `npm run check` passes 71 tests and the
+  production build; the discrete playability matrix is `108/108`; full
+  Chromium/WebKit E2E is `44/44`; Shift 2 seed 23 is `8/8` per engine; R1
+  staging validates with 0 errors/warnings; R2 correctly blocks all 98 missing
+  provider outputs and refuses publish. A later browser repeat was prevented
+  before app startup by the managed sandbox (`listen EPERM` and Chromium Mach
+  rendezvous `Permission denied`) and is not represented as a product pass.

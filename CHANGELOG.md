@@ -1,5 +1,77 @@
 # Changelog
 
+## Working tree — origin/dev/Kcw gameplay port
+
+- Ported Kcw round select (1–5, sequential unlock), double jump, crouch/slide,
+  dash, snack drop, overhead obstacle patterns, HUD remaining-distance, and
+  result-card upgrade descriptions onto the local Art V2 working tree.
+- Kept Art V2 WebP atlases, colon Phaser frame keys, VISUAL_THEME, and the
+  CR-PLAY-001 centre-line obstacle judge. Overhead hazards are judged at the
+  same centre line: crouch passes, standing hits; dash skips the sample.
+- Added `player-crouch-atlas` as a dedicated PNG atlas. Did not take Kcw's
+  PNG world/player atlas JSON (Windows absolute `meta.image` paths).
+
+## 1.3.0 — Art V2 local RC
+
+Engineering implementation for KTM-049–059 is on `codex/art-v2-rebuild`.
+Runtime asset IDs, Phaser keys, gameplay rules, physics, input, and save schema
+remain unchanged. **Human visual approval and generated-image commercial-use
+confirmation are still PENDING.** No Git tag or public deployment was created.
+
+## KTM-060–067 — Art V2 R2 and actual-playability correction (blocked RC)
+
+- Rejected and hash-froze the R1 candidate; isolated R2 under
+  `artifacts/asset-source/art-v2-r2/` and `artifacts/asset-build/art-v2-r2/`.
+  Required runtime rows remain unselected until the master and motion gates
+  receive human approval. Publish and production staging are approval-gated;
+  version remains `1.3.0`.
+- Added Banli-first world-board options, corrected master pilots, exact prompt /
+  input / raw-output / normalized-output provenance, and a review contact sheet.
+  The eight run and six kick phases now have unique locked pose-spec hashes;
+  no local pose/state synthesis or placeholder replacement is allowed.
+- Strict pilot review rejected every Banli world board and both Banli player
+  attempts. The required imagegen fallback produced one corrected world-board
+  review candidate, but both imagegen player attempts still missed the 4–4.5
+  head contract; player generation is therefore `BLOCKED_QUALITY`.
+- Replaced obstacle full-AABB overlap with the CR-PLAY-001 centre-line
+  clearance judge and a discrete 60 Hz route solver. The Shift 2 seed 23
+  puddle/cart regression now clears with real jumps without a hit; speed,
+  shutter, score, spawn, save, and jump constants remain unchanged.
+- Added natural-input E2E coverage for keyboard, mouse, and mobile touch,
+  Chromium/WebKit success and shutter failure, plus a dedicated ten-round
+  natural-input soak. Result recommendation badges stay inside their cards;
+  menu pointer boot retries and inline favicon remove the prior race/404.
+- Engineering gates pass for typecheck/build, unit, visual, production E2E,
+  natural route checks, and asset-budget audit. HUMAN visual, commercial,
+  iPhone Safari, Android Chrome, publish, `1.3.1` local RC, and final release
+  approval remain **PENDING**.
+- Final local engineering evidence includes 71 unit tests, full Chromium/WebKit
+  E2E `44/44`, Shift 2 seed 23 at `8/8` per engine, deterministic route analysis
+  `108/108`, and a 10-round natural-input soak with listeners `1→1`. Subsequent
+  browser reruns were blocked before app startup by the managed sandbox's local
+  socket/Mach-service restrictions; they are not counted as passes.
+
+### KTM-049–053
+
+- Added `CR-ART-001`, the v1.3 Art V2 spec/tasks, and the locked palette,
+  registration, depth, and negative-prompt rules in `docs/ART_DIRECTION_V2.md`.
+- Preserved `v1.1.0`, `v1.2.0`, and `grok-v1`; froze the Art V2 snapshot/atlas
+  baseline under `artifacts/baseline/art-v2/`.
+- Generated Banli style/player/world/UI/VFX masters. A near-layer Banli request
+  returned HTTP 502; the recorded imagegen fallback was retained, then a
+  technical Banli retry succeeded and is the selected near source.
+
+### KTM-054–059
+
+- Built 98/98 deterministic selected PNGs, provenance prompt records, input /
+  output hashes, staging atlases, and `art-v2` cache-busted runtime assets.
+- Fixed simultaneous far/mid/near depth, obstacle sensor registration, fixed
+  player body scale, VFX display scales, duplicate charge cue, and code-based
+  Menu/HUD/Charge/Pause/Result/Rotate/Error styling.
+- Automated intake/normalize/build/validate/audit, 14 visual snapshots, unit,
+  build, and E2E gates are recorded as engineering results; final human review
+  remains open in `docs/reports/VISUAL_APPROVAL.md` and `ASSET_BLOCKERS.md`.
+
 ## 1.2.0 — Grok production art
 
 Engineering complete for KTM-034–046. Runtime art is Grok Imagine output packed as lossless WebP atlases. Gameplay, physics, and save schema are unchanged vs `v1.1.0`. **HUMAN APPROVAL is still PENDING** (contact sheets, commercial-use terms, visual snapshot sign-off). Codex did not stamp approver names.

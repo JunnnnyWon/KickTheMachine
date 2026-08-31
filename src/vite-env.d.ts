@@ -22,8 +22,19 @@ declare global {
         snackTotal: number;
         obstacleActive: number;
         obstacleTotal: number;
+        playerY: number;
+        velocityY: number;
+        obstacleHits: number;
+        lastObstacleOutcome: 'PENDING' | 'AVOIDED' | 'HIT';
+        resultReason: 'SUCCESS' | 'SHUTTER' | 'TIMEOUT' | 'INTERNAL_ERROR' | null;
+        transitionLog: ReadonlyArray<{
+          from: string;
+          to: string;
+          atMs: number;
+        }>;
         timers: number;
         fps: number;
+        round: number;
       }>;
       forceEnd(reason: 'SUCCESS' | 'SHUTTER'): void;
       grantCoins(amount: number): void;

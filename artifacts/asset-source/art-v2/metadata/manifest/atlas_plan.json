@@ -1,0 +1,38 @@
+{
+  "player": {
+    "output_image": "public/assets/images/player/player-atlas.webp",
+    "output_json": "public/assets/images/player/player-atlas.json",
+    "max_size": [
+      2048,
+      2048
+    ],
+    "padding": 2
+  },
+  "world": {
+    "output_image": "public/assets/images/world/world-atlas.webp",
+    "output_json": "public/assets/images/world/world-atlas.json",
+    "max_size": [
+      2048,
+      2048
+    ],
+    "padding": 2
+  },
+  "ui": {
+    "output_image": "public/assets/images/ui/ui-atlas.webp",
+    "output_json": "public/assets/images/ui/ui-atlas.json",
+    "max_size": [
+      1024,
+      1024
+    ],
+    "padding": 2
+  },
+  "vfx": {
+    "output_image": "public/assets/images/vfx/vfx-atlas.webp",
+    "output_json": "public/assets/images/vfx/vfx-atlas.json",
+    "max_size": [
+      2048,
+      2048
+    ],
+    "padding": 4
+  }
+}

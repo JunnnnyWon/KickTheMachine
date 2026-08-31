@@ -24,7 +24,7 @@ describe('KTM-020 copy and theme', () => {
 });
 
 describe('KTM-026 onboarding', () => {
-  it('caps obstacles on run 0 and 1', () => {
+  it('keeps the complete obstacle layout during onboarding', () => {
     const layout = generateLayout({
       seed: 99,
       shift: 1,
@@ -35,10 +35,10 @@ describe('KTM-026 onboarding', () => {
     });
     expect(
       applyOnboardingLayout({ ...layout, obstacles: [...layout.obstacles] }, 0).obstacles.length,
-    ).toBeLessThanOrEqual(1);
+    ).toBe(layout.obstacles.length);
     expect(
       applyOnboardingLayout({ ...layout, obstacles: [...layout.obstacles] }, 1).obstacles.length,
-    ).toBeLessThanOrEqual(2);
+    ).toBe(layout.obstacles.length);
     expect(onboardingRunIndex(3)).toBeNull();
   });
 

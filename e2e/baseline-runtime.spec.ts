@@ -65,6 +65,8 @@ async function waitForHook(page: Page): Promise<void> {
   await page.locator('canvas').waitFor();
   await page.waitForTimeout(400);
   await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter');
   await page.waitForFunction(() => Boolean(window.__KTM_TEST__), { timeout: 15000 });
 }
 

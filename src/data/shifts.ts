@@ -33,8 +33,8 @@ export const SHIFTS = [
       'P00_CLEAR',
       'P03_PUDDLE_ARC',
       'P05_CART_JUMP',
+      'P11_LOW_CART',
       'P01_SINGLE_CAN',
-      'P02_SINGLE_BOX',
     ],
   },
   {
@@ -88,7 +88,7 @@ export const SHIFTS = [
       'P03_PUDDLE_ARC',
       'P09_PUDDLE_CART',
       'P08_HIGH_VALUE_ARC',
-      'P05_CART_JUMP',
+      'P11_LOW_CART',
     ],
   },
 ] as const satisfies readonly ShiftDefinition[];

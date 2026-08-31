@@ -1058,8 +1058,8 @@
     }
   },
   "meta": {
-    "app": "KTM Grok Asset Pipeline",
-    "version": "1.2.0",
+    "app": "KTM Art Asset Pipeline",
+    "version": "art-v2",
     "image": "player-atlas.webp",
     "format": "RGBA8888",
     "size": {

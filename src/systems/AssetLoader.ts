@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { THEME_ASSETS, withAssetVersion } from '../config/theme.ts';
+import { ASSET_VERSION, THEME_ASSETS, withAssetVersion } from '../config/theme.ts';
 import { createPlaceholderForFailedAsset } from '../ui/placeholders.ts';
 
 export class AssetLoadStats {
@@ -12,6 +12,11 @@ export function queueThemeAssets(scene: Phaser.Scene, stats: AssetLoadStats): vo
     'player-atlas',
     THEME_ASSETS['player-atlas'],
     withAssetVersion('assets/images/player/player-atlas.json'),
+  );
+  scene.load.atlas(
+    'player-crouch-atlas',
+    THEME_ASSETS['player-crouch-atlas'],
+    withAssetVersion('assets/images/player/player-crouch-atlas.json'),
   );
   scene.load.atlas(
     'world-atlas',
@@ -56,6 +61,12 @@ export function queueThemeAssets(scene: Phaser.Scene, stats: AssetLoadStats): vo
 }
 
 export function applyAssetFallbacks(scene: Phaser.Scene, stats: AssetLoadStats): void {
+  if (stats.failedKeys.length > 0 && ASSET_VERSION.startsWith('art-v2')) {
+    // Art V2 gates require a real provider output for every required frame;
+    // silently drawing a placeholder would make a non-shippable staging build
+    // look playable and would invalidate visual QA.
+    throw new Error(`Required Art V2 assets failed: ${stats.failedKeys.join(', ')}`);
+  }
   for (const key of stats.failedKeys) {
     createPlaceholderForFailedAsset(scene, key);
   }

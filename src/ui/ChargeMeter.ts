@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { COPY } from '../config/copy.ts';
+import { VISUAL_THEME } from '../config/theme.ts';
 import { MACHINE_X } from '../data/constants.ts';
 import type { KickRating } from '../types/game.ts';
 
@@ -11,21 +12,23 @@ export class ChargeMeter {
 
   constructor(scene: Phaser.Scene) {
     this.back = scene.add
-      .rectangle(MACHINE_X - 160, 280, 280, 28, 0x222222)
-      .setStrokeStyle(2, 0xf4f0e6);
-    this.fill = scene.add.rectangle(MACHINE_X - 300, 280, 4, 20, 0x4caf50).setOrigin(0, 0.5);
+      .rectangle(MACHINE_X - 160, 280, 300, 34, 0x141b2d, 0.94)
+      .setStrokeStyle(3, 0xffd447);
+    this.fill = scene.add.rectangle(MACHINE_X - 300, 280, 4, 22, 0x2f6bff).setOrigin(0, 0.5);
     this.label = scene.add
       .text(MACHINE_X - 160, 246, '', {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.display,
         fontSize: '22px',
-        color: '#f4f0e6',
+        color: VISUAL_THEME.palette.warmCream,
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     this.star = scene.add
       .text(MACHINE_X - 160, 210, COPY.perfect, {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.display,
         fontSize: '24px',
-        color: '#f2c811',
+        color: VISUAL_THEME.palette.safetyYellow,
+        fontStyle: 'bold',
       })
       .setOrigin(0.5)
       .setVisible(false);
@@ -43,12 +46,12 @@ export class ChargeMeter {
     this.fill.width = Math.max(4, 272 * Math.min(1, normalized));
     this.fill.fillColor =
       rating === 'PERFECT'
-        ? 0x2e7d32
+        ? 0x4de2c5
         : rating === 'OVERCHARGE'
-          ? 0x6a1b9a
+          ? 0xff5a5f
           : rating === 'GOOD'
-            ? 0x7cb342
-            : 0xf9a825;
+            ? 0x2f6bff
+            : 0xffd447;
     this.label.setText(rating === 'OVERCHARGE' ? COPY.overcharge : '');
     this.star.setVisible(rating === 'PERFECT');
   }

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -58,6 +59,12 @@ def sheet_for(items: list[tuple[dict, Path]], out: Path, cols: int = 6) -> None:
 
 
 def main() -> None:
+    # paths.py consumes these flags before import; argparse keeps the command
+    # self-documenting and rejects accidental positional inputs cleanly.
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--asset-version")
+    ap.add_argument("--build-root")
+    ap.parse_args()
     rows = list(csv.DictReader(MANIFEST_CSV.open(encoding="utf-8-sig")))
     groups: dict[str, list[tuple[dict, Path]]] = {}
     player_states: dict[str, list[tuple[dict, Path]]] = {}

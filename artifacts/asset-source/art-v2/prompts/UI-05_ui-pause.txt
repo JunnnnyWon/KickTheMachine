@@ -1,0 +1,11 @@
+provider: banli
+model: gpt-image-2
+attempt: 1
+
+Use case: stylized-concept
+Asset type: KICK THE MACHINE! Art V2 runtime ui asset
+Primary request: Derive the ui-pause UI glyph from the approved glyph family; state color only, no text baked in.
+Style/medium: action-comic 2D illustration, crisp ink outline, restrained cel shading
+Color palette: Ink Navy #141B2D, Cobalt #2F6BFF, Safety Yellow #FFD447, Coral #FF5A5F, Mint #4DE2C5, Warm Cream #FFF3D6
+Constraints: no readable text, logos, prices, product names, watermarks; preserve the approved identity; keep the exact runtime canvas and registration contract.
+Source masters (relative): style-board-banli-draft.png, ui-vfx-board-banli.png

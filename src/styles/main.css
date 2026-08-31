@@ -1,5 +1,11 @@
 :root {
   color-scheme: dark;
+  --ink-navy: #141b2d;
+  --cobalt: #2f6bff;
+  --safety-yellow: #ffd447;
+  --coral: #ff5a5f;
+  --mint: #4de2c5;
+  --warm-cream: #fff3d6;
 }
 
 * {
@@ -12,9 +18,9 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #111111;
-  color: #f4f0e6;
-  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--ink-navy);
+  color: var(--warm-cream);
+  font-family: 'Avenir Next', 'Trebuchet MS', Arial, sans-serif;
   touch-action: none;
 }
 
@@ -40,8 +46,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: #111111;
-  color: #f4f0e6;
+  background: var(--ink-navy);
+  color: var(--warm-cream);
   text-align: center;
   padding: max(32px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-right))
     max(32px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left));
@@ -53,13 +59,41 @@ body {
   display: none;
 }
 
+#rotate-overlay::before {
+  content: '↔';
+  color: var(--safety-yellow);
+  font-size: 72px;
+  font-weight: 900;
+}
+
+.ktm-error-panel {
+  background: var(--ink-navy);
+  border: 6px solid var(--coral);
+  outline: 2px solid var(--safety-yellow);
+  outline-offset: -18px;
+}
+
+.ktm-error-panel h2 {
+  margin: 0;
+  color: var(--coral);
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  font-size: 42px;
+  letter-spacing: 0.04em;
+}
+
+.ktm-error-panel p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--warm-cream);
+}
+
 #error-overlay button {
   min-width: 160px;
   min-height: 64px;
   font-size: 22px;
-  background: #c45c26;
-  color: #111111;
-  border: 3px solid #111111;
+  background: var(--safety-yellow);
+  color: var(--ink-navy);
+  border: 3px solid var(--cobalt);
   cursor: pointer;
 }
 

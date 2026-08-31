@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { COPY } from '../config/copy.ts';
-import { FRAME_KEYS } from '../config/theme.ts';
+import { FRAME_KEYS, VISUAL_THEME } from '../config/theme.ts';
 import { APP_VERSION, LOGICAL_HEIGHT, LOGICAL_WIDTH } from '../data/constants.ts';
 import type { GameSession } from '../app/GameSession.ts';
 
@@ -16,19 +16,25 @@ export class MenuScene extends Phaser.Scene {
     const session = this.game.registry.get('session') as GameSession | undefined;
     if (!session) throw new Error('GameSession missing from registry');
     this.session = session;
-    this.cameras.main.setBackgroundColor(0x1f2937);
+    this.cameras.main.setBackgroundColor(0x141b2d);
+    this.add
+      .rectangle(LOGICAL_WIDTH / 2, 360, 1100, 560, 0x182540, 0.92)
+      .setStrokeStyle(3, 0x2f6bff);
+    this.add.rectangle(92, 92, 12, 520, 0xffd447, 0.9);
+    this.add.rectangle(LOGICAL_WIDTH - 92, 92, 12, 520, 0x4de2c5, 0.9);
     this.add
       .text(LOGICAL_WIDTH / 2, 120, COPY.title, {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.display,
         fontSize: '52px',
-        color: '#f8fafc',
+        color: VISUAL_THEME.palette.warmCream,
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     this.add
       .text(LOGICAL_WIDTH / 2, 180, COPY.tagline, {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.body,
         fontSize: '22px',
-        color: '#f2c811',
+        color: VISUAL_THEME.palette.safetyYellow,
       })
       .setOrigin(0.5);
 
@@ -39,9 +45,10 @@ export class MenuScene extends Phaser.Scene {
         240,
         `${COPY.best} ${stats.bestScore}    ${COPY.wins} ${stats.wins}`,
         {
-          fontFamily: 'Georgia, Times New Roman, serif',
+          fontFamily: VISUAL_THEME.fonts.body,
           fontSize: '22px',
-          color: '#f8fafc',
+          color: VISUAL_THEME.palette.warmCream,
+          fontStyle: 'bold',
         },
       )
       .setOrigin(0.5);
@@ -137,7 +144,7 @@ export class MenuScene extends Phaser.Scene {
   private startPlay(): void {
     if (this.playArmed) return;
     this.playArmed = true;
-    this.scene.start('GameScene');
+    this.scene.start('RoundSelectScene');
   }
 
   private makeButton(
@@ -150,14 +157,16 @@ export class MenuScene extends Phaser.Scene {
     fontSize = 22,
   ): void {
     const bg = this.add
-      .rectangle(x, y, width, height, 0x4f81bd)
+      .rectangle(x, y, width, height, 0x2f6bff)
+      .setStrokeStyle(3, 0xffd447)
       .setInteractive({ useHandCursor: true })
       .setData('ui', true);
     this.add
       .text(x, y, label, {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.body,
         fontSize: `${fontSize}px`,
-        color: '#111111',
+        color: '#141b2d',
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     bg.on('pointerup', onClick);

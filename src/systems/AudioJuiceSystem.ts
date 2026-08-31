@@ -85,6 +85,7 @@ export class AudioJuiceSystem {
   setChargeLoop(active: boolean, pitch = 1): void {
     if (!active) {
       this.charge?.stop();
+      this.charge?.destroy();
       this.charge = undefined;
       return;
     }
@@ -108,6 +109,7 @@ export class AudioJuiceSystem {
   setAlarmLoop(active: boolean, pitch = 1): void {
     if (!active) {
       this.alarm?.stop();
+      this.alarm?.destroy();
       this.alarm = undefined;
       return;
     }

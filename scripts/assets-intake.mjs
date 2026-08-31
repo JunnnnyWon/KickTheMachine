@@ -3,12 +3,37 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { extname, join, relative } from 'node:path';
 
 const ROOT = process.cwd();
-const SOURCE = join(ROOT, 'artifacts/asset-source/grok-v1');
+function flagValue(flag, fallback) {
+  const index = process.argv.indexOf(flag);
+  if (index >= 0 && process.argv[index + 1]) return process.argv[index + 1];
+  const inline = process.argv.find((value) => value.startsWith(`${flag}=`));
+  return inline ? inline.slice(flag.length + 1) : fallback;
+}
+const ASSET_VERSION = process.env.KTM_ASSET_VERSION ?? flagValue('--asset-version', 'art-v2');
+const BUILD_ROOT =
+  process.env.KTM_ASSET_BUILD_ROOT ?? flagValue('--build-root', 'artifacts/asset-build');
+const SOURCE = join(ROOT, 'artifacts/asset-source', ASSET_VERSION);
 const CSV = join(SOURCE, 'metadata/manifest/asset_manifest.csv');
 const SELECTED = join(SOURCE, 'selected');
-const OUT_JSON = join(ROOT, 'artifacts/asset-build/intake-summary.json');
+const OUT_JSON = join(ROOT, BUILD_ROOT, 'intake-summary.json');
 const REPORT = join(ROOT, 'docs/reports/ASSET_INTAKE_REPORT.md');
 const BLOCKERS = join(ROOT, 'docs/reports/ASSET_BLOCKERS.md');
+const isArtV2 = ASSET_VERSION.startsWith('art-v2');
+const isArtV2R2 = ASSET_VERSION === 'art-v2-r2';
+const ticket = isArtV2R2 ? 'KTM-060 / KTM-062-064' : isArtV2 ? 'KTM-050 / KTM-054' : 'KTM-034';
+const generatedAt = isArtV2 ? '2026-08-21' : '2026-08-19';
+const baselineTag = isArtV2 ? 'v1.2.0' : 'v1.1.0';
+const baselineCommit = isArtV2
+  ? '34f655123de27312f4f7664b24c67dc85bac942c'
+  : '1b685928d73d37ae0ba6d487e3a1c90d44e65517';
+const generatorLabel = isArtV2R2
+  ? 'Banli gpt-image-2 first; imagegen fallback only after the recorded R2 retry gate'
+  : isArtV2
+    ? 'Banli gpt-image-2 first; built-in imagegen only for the recorded near-layer fallback'
+    : 'xAI Grok Imagine (image_gen / image_edit)';
+const licenseLabel = isArtV2
+  ? 'generated-banli-gpt-image-2-or-imagegen; commercial confirmation PENDING'
+  : 'generated-xai-grok-imagine';
 
 function parseCsv(text) {
   const lines = text
@@ -113,17 +138,30 @@ for (const row of rows) {
     atlas: row.atlas,
     width: Number(row.final_width),
     height: Number(row.final_height),
-    sourceFile: `artifacts/asset-source/grok-v1/selected/${file}`,
+    sourceFile: `artifacts/asset-source/${ASSET_VERSION}/selected/${file}`,
     present,
     sourceSha256: present ? sha256(join(SELECTED, file)) : null,
     sourceSize: present ? pngSize(join(SELECTED, file)) : null,
-    model: 'xAI Grok Imagine (image_gen / image_edit)',
-    generatedAt: '2026-08-19',
-    promptRecord: `artifacts/asset-source/grok-v1/prompts/individual/${job}_${id}.txt`,
-    licenseBasis: 'generated-xai-grok-imagine; commercial confirmation PENDING',
+    model: isArtV2
+      ? row.provider === 'imagegen'
+        ? 'built-in imagegen / gpt-image-2'
+        : 'Banli gpt-image-2'
+      : 'xAI Grok Imagine (image_gen / image_edit)',
+    generatedAt,
+    promptRecord: `artifacts/asset-source/${ASSET_VERSION}/prompts/${job}_${id}.txt`,
+    licenseBasis: licenseLabel,
     humanApprovedBy: 'PENDING',
     humanApprovedAt: '',
-    qaStatus: 'PENDING',
+    qaStatus: row.qaStatus || row.qa_status || 'PENDING',
+    provider: row.provider || 'PENDING',
+    attempt: Number(row.attempt || 0),
+    inputHashes: row.inputHashes || '[]',
+    operation: row.operation || 'pending',
+    rawOutputHash: row.rawOutputHash || '',
+    normalizedOutputHash: row.normalizedOutputHash || '',
+    poseSpecHash: row.poseSpecHash || '',
+    derivation: row.derivation || 'none',
+    failureReason: row.failureReason || '',
   };
   if (!present) {
     if (entry.required) missingRequired.push(entry);
@@ -154,26 +192,35 @@ const sampledNoWatermark = [
   'obstacle-box-active',
   'background-far',
   'ui-load',
-  'promo-app-icon',
+  ...(isArtV2 ? [] : ['promo-app-icon']),
 ];
+if (isArtV2R2) sampledNoWatermark.length = 0;
 warnings.push(
-  'OCR unavailable; watermark/brand/readable-text status for unsampled files is UNKNOWN pending human contact-sheet review.',
+  isArtV2R2
+    ? 'R2 has no selected runtime frames yet; all 98 required rows remain blocked pending master and motion approval.'
+    : 'OCR unavailable; watermark/brand/readable-text status for unsampled files is UNKNOWN pending human contact-sheet review.',
 );
+if (!isArtV2) {
+  warnings.push(
+    'ui-load.png matches ui-icon-master (backpack glyph), not a distinct LOAD meter icon. Present and mapped; visual QA PENDING.',
+  );
+}
 warnings.push(
-  'ui-load.png matches ui-icon-master (backpack glyph), not a distinct LOAD meter icon. Present and mapped; visual QA PENDING.',
-);
-warnings.push(
-  'Commercial use of xAI Grok Imagine outputs is PENDING human confirmation of current xAI terms. Provenance is recorded, not stamped approved.',
+  isArtV2
+    ? 'Commercial use of Banli/imagegen outputs is PENDING human confirmation of applicable terms. Provenance is recorded, not stamped approved.'
+    : 'Commercial use of xAI Grok Imagine outputs is PENDING human confirmation of current xAI terms. Provenance is recorded, not stamped approved.',
 );
 
-mkdirSync(join(ROOT, 'artifacts/asset-build'), { recursive: true });
+mkdirSync(join(ROOT, BUILD_ROOT), { recursive: true });
 mkdirSync(join(ROOT, 'docs/reports'), { recursive: true });
 
 const summary = {
-  ticket: 'KTM-034',
-  sourceRoot: 'artifacts/asset-source/grok-v1',
-  baselineCommit: '1b685928d73d37ae0ba6d487e3a1c90d44e65517',
-  baselineTag: 'v1.1.0',
+  assetVersion: ASSET_VERSION,
+  buildRoot: BUILD_ROOT,
+  ticket,
+  sourceRoot: `artifacts/asset-source/${ASSET_VERSION}`,
+  baselineCommit,
+  baselineTag,
   manifestRows: rows.length,
   required: required.length,
   optional: optional.length,
@@ -191,32 +238,56 @@ const summary = {
 
 writeFileSync(OUT_JSON, `${JSON.stringify(summary, null, 2)}\n`);
 
+const r2PilotBlockers = isArtV2R2
+  ? `
+## Pilot/master blockers
+
+- Banli and imagegen were prompted for 2048×1152 world boards, but every raw world-board provider output is 1672×941. Local resize is packaging-only; accepting an upscale requires human direction.
+- All three Banli world boards failed QA. The corrected imagegen world-board and three-strip environment fallbacks are review candidates and remain HUMAN REVIEW PENDING.
+- Banli and imagegen player-master draft/correction attempts all failed the adult 4–4.5-head proportion contract. Player master status is BLOCKED_QUALITY and run/kick generation is forbidden.
+- Banli environment correction hit the technical retry limit; the corrected imagegen three-strip fallback remains HUMAN REVIEW PENDING. Corrected vending and UI/VFX pilots also remain HUMAN REVIEW PENDING.
+- No master, motion pose board, or runtime frame has HUMAN APPROVAL.
+`
+  : '';
+
 const blockerBody =
   errors.length === 0
     ? `# ASSET_BLOCKERS
 
-No KTM-034 file-mapping blockers. Required 98/98 selected files exist and map 1:1 to manifest asset IDs.
+No ${ticket} file-mapping blockers. Required 98/98 selected files exist and map 1:1 to manifest asset IDs.
 
 Open HUMAN APPROVAL items (not auto-cleared):
 
 - Visual contact-sheet approval (watermark/brand/readable text on all 98, not only sampled frames)
-- Commercial-use confirmation of xAI Grok Imagine terms
-- ui-load icon is a backpack copy of ui-icon-master
+- Commercial-use confirmation for the selected generated-image providers
+- Human visual review of all 98 frames and contact sheets
 `
     : `# ASSET_BLOCKERS
 
+R1 status: **REJECTED**. R2 status: **BLOCKED — HUMAN APPROVAL PENDING**.
+No R1 frame is auto-promoted into R2 and no placeholder is permitted.
+
 ${errors.map((e) => `- ${e}`).join('\n')}
+${r2PilotBlockers}
 `;
 
 writeFileSync(BLOCKERS, blockerBody);
 
+const visualSample = isArtV2R2
+  ? 'No R2 runtime frame is selected yet; master pilots were inspected separately and remain HUMAN REVIEW PENDING.'
+  : `Inspected selected frames: ${sampledNoWatermark.join(', ')}.\n\nNo watermark, signature, or readable brand/package lettering was visible on those samples. Chroma-green isolation backgrounds are expected and are not watermarks. Remaining frames: **UNKNOWN** without OCR / human contact sheets.`;
+
+const knownSessionNotes = isArtV2R2
+  ? 'Banli and imagegen world-board raw outputs are 1672×941 despite a 2048×1152 request. No local resize is treated as provider generation or approval.'
+  : 'shutter-far is a hanging panel; exit includes surrounding wall; snack 8×8 ahash is used as a warning heuristic only.';
+
 const report = `# ASSET_INTAKE_REPORT
 
-Ticket: KTM-034  
-Date: 2026-08-19  
-Baseline tag: \`v1.1.0\` (\`1b68592\`)  
-Source freeze: \`artifacts/asset-source/grok-v1/\`  
-Checksums: \`artifacts/asset-source/grok-v1/checksums-source.sha256\` (${checksumLines} files)
+Ticket: ${ticket}
+Date: ${generatedAt}
+Baseline tag: \`${baselineTag}\` (\`${baselineCommit.slice(0, 7)}\`)
+Source freeze: \`artifacts/asset-source/${ASSET_VERSION}/\`
+Checksums: \`artifacts/asset-source/${ASSET_VERSION}/checksums-source.sha256\` (${checksumLines} files)
 
 ## Counts
 
@@ -234,38 +305,36 @@ Checksums: \`artifacts/asset-source/grok-v1/checksums-source.sha256\` (${checksu
 - Duplicate asset_id / job_id / phaser_key: ${errors.filter((e) => e.startsWith('duplicate')).length}
 - Case conflicts: ${errors.filter((e) => e.includes('case')).length}
 
-Snack domain IDs use underscore (\`gum_pack\`); Grok \`asset_id\` / Phaser keys use kebab (\`snack-gum-pack\` / \`snack:gum-pack\`). Mapping is exact (underscore → hyphen), not fuzzy.
+Snack domain IDs use underscore (\`gum_pack\`); manifest \`asset_id\` / Phaser keys use kebab (\`snack-gum-pack\` / \`snack:gum-pack\`). Mapping is exact (underscore → hyphen), not fuzzy.
 
 ## Provenance
 
-- Generator: xAI Grok Imagine (\`image_gen\` / \`image_edit\`), session 2026-08-19
-- Prompt records: \`artifacts/asset-source/grok-v1/prompts/\`
-- Job index: \`artifacts/asset-source/grok-v1/prompts/GROK_GENERATION_JOBS.jsonl\`
+- Generator: ${generatorLabel}, session ${generatedAt}
+- Prompt records: \`artifacts/asset-source/${ASSET_VERSION}/prompts/\`
+- Generation ledger: \`artifacts/asset-source/${ASSET_VERSION}/generation-ledger.json\`
 - References: team session masters under \`metadata/references/\` (not third-party packs)
-- License field in manifest: \`generated-xai-grok-imagine\`
+- License field in manifest: \`${licenseLabel}\`
 - Commercial-use confirmation: **PENDING** (HUMAN APPROVAL). Recorded, not invented.
 
 ## Visual sample (Codex inspected, not a human sign-off)
 
-Inspected selected frames: ${sampledNoWatermark.join(', ')}.
+${visualSample}
 
-No Grok watermark, signature, or readable brand/package lettering was visible on those samples. Chroma-green isolation backgrounds are expected and are not watermarks. Remaining frames: **UNKNOWN** without OCR / human contact sheets.
-
-Known session notes (not auto-rejected): shutter-far is a hanging panel; exit includes surrounding wall; \`ui-load\` copies the backpack master; snack 8×8 ahash collisions in the package validator.
+Known session notes (not auto-rejected): ${knownSessionNotes}
 
 ## HUMAN APPROVAL
 
 | Item | Status | Approver | Date |
 | --- | --- | --- | --- |
 | Contact-sheet visual pass | PENDING | — | — |
-| xAI commercial terms | PENDING | — | — |
-| Optional bag overlay (not in v1.2.0 runtime) | EXCLUDED | — | — |
+| Generated-image commercial terms | PENDING | — | — |
+| Optional bag overlay (not in v1.3.0 runtime) | EXCLUDED | — | — |
 
 Codex did not stamp approver names.
 
 ## Game source
 
-KTM-034 does not modify \`src/\`. Freeze + reports + \`v1.1.0\` tag / \`phase3/grok-asset-integration\` branch only.
+${isArtV2 ? 'Art V2 runtime integration preserves gameplay rules, physics constants, save schema, and input contracts.' : 'KTM-034 does not modify `src/`. Freeze + reports + `v1.1.0` tag / `phase3/grok-asset-integration` branch only.'}
 
 ## Errors
 

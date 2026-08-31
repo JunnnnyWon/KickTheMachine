@@ -1,7 +1,12 @@
 {
-  "measuredAt": "2026-08-19T04:15:18.814Z",
-  "gitSha": "34f655123de27312f4f7664b24c67dc85bac942c",
-  "version": "1.2.0",
+  "measuredAt": "2026-08-20T18:34:02.924Z",
+  "gitSha": "19ff4943f2151beba056220ca15b9712a71678ed",
+  "branch": "codex/art-v2-rebuild",
+  "workingTreeDirty": true,
+  "version": "1.3.0",
+  "assetVersion": "art-v2",
+  "releaseChannel": "local-rc",
   "publicUrl": "https://kickthemachine.junnnny.kr",
+  "deploymentPerformed": false,
   "productionHook": false
 }

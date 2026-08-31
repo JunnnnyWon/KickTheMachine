@@ -35,6 +35,8 @@ async function playOneRound(page: Page): Promise<void> {
   await page.waitForTimeout(400);
   await page.keyboard.press('Enter');
   await page.waitForTimeout(1000);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(900);
   await page.keyboard.down('Space');
   await page.waitForTimeout(900);
   await page.keyboard.up('Space');

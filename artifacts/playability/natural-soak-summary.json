@@ -1,0 +1,19 @@
+{
+  "rounds": 10,
+  "reasons": [
+    "SUCCESS",
+    "SHUTTER",
+    "SUCCESS",
+    "SHUTTER",
+    "SHUTTER",
+    "SHUTTER",
+    "SHUTTER",
+    "SHUTTER",
+    "SHUTTER",
+    "SHUTTER"
+  ],
+  "persistedRuns": 10,
+  "listenerStart": 1,
+  "listenerEnd": 1,
+  "mutators": []
+}

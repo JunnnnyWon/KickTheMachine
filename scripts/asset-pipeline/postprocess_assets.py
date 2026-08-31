@@ -103,8 +103,8 @@ def fit_canvas(im: Image.Image, w: int, h: int, anchor: str) -> Image.Image:
     return canvas
 
 
-def center_crop_background(im: Image.Image, w: int, h: int) -> Image.Image:
-    im = im.convert("RGB")
+def center_crop_background(im: Image.Image, w: int, h: int, preserve_alpha: bool = False) -> Image.Image:
+    im = im.convert("RGBA" if preserve_alpha else "RGB")
     scale = max(w / im.width, h / im.height)
     nw = round(im.width * scale)
     nh = round(im.height * scale)
@@ -114,19 +114,47 @@ def center_crop_background(im: Image.Image, w: int, h: int) -> Image.Image:
     return im.crop((left, top, left + w, top + h))
 
 
+def preserve_full_canvas(im: Image.Image, w: int, h: int) -> Image.Image:
+    """Resize/crop without alpha trimming or changing registration."""
+
+    im = im.convert("RGBA")
+    if im.size == (w, h):
+        return im
+    scale = max(w / im.width, h / im.height)
+    nw, nh = round(im.width * scale), round(im.height * scale)
+    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+    left, top = max(0, (nw - w) // 2), max(0, (nh - h) // 2)
+    return im.crop((left, top, left + w, top + h))
+
+
 def edge_blend_tile(im: Image.Image, blend: int = 96) -> Image.Image:
-    im = im.convert("RGB")
+    has_alpha = "A" in im.getbands()
+    im = im.convert("RGBA" if has_alpha else "RGB")
+    source = im.copy()
     px = im.load()
+    src = source.load()
     w, h = im.size
     blend = min(blend, w // 4)
-    for x in range(blend):
-        t = (x + 1) / (blend + 1)
+    # Blend mirrored edge pairs toward the same seam value.  The first and
+    # last columns become byte-identical, while the blend falls back to the
+    # original art before the 96px safety window ends.  This is deterministic
+    # for RGB and alpha-bearing layers alike.
+    for distance in range(blend):
+        t = distance / max(1, blend - 1)
+        left_x = distance
+        right_x = w - 1 - distance
         for y in range(h):
-            left = px[x, y]
-            right = px[w - blend + x, y]
-            mix = tuple(round((1 - t) * right[i] + t * left[i]) for i in range(3))
-            px[x, y] = mix
-            px[w - blend + x, y] = mix
+            left = src[left_x, y]
+            right = src[right_x, y]
+            average = tuple(round((left[i] + right[i]) / 2) for i in range(4 if has_alpha else 3))
+            left_mix = tuple(round((1 - t) * average[i] + t * left[i]) for i in range(4 if has_alpha else 3))
+            right_mix = tuple(round((1 - t) * average[i] + t * right[i]) for i in range(4 if has_alpha else 3))
+            if has_alpha:
+                px[left_x, y] = left_mix
+                px[right_x, y] = right_mix
+            else:
+                px[left_x, y] = left_mix
+                px[right_x, y] = right_mix
     return im
 
 
@@ -140,6 +168,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--asset")
     ap.add_argument("--no-tile-blend", action="store_true")
+    ap.add_argument("--asset-version")
+    ap.add_argument("--build-root")
+    ap.add_argument("--publish", action="store_true")
     args = ap.parse_args()
     PROCESSED.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(MANIFEST_CSV.open(encoding="utf-8-sig")))
@@ -153,11 +184,19 @@ def main() -> None:
             continue
         im = Image.open(src)
         w, h = int(r["final_width"]), int(r["final_height"])
+        mode = r.get("normalizeMode", "")
         if r["atlas"] == "background":
-            out = center_crop_background(im, w, h)
+            preserve = r["asset_id"] in {"background-mid", "background-near"}
+            out = center_crop_background(im, w, h, preserve_alpha=preserve)
+            # All three parallax layers are authored as two-repeat tiles.  The
+            # near layer is alpha-bearing but still receives the same edge
+            # blend so camera positions at 0/2048/4096 cannot expose a seam.
             if not args.no_tile_blend:
                 out = edge_blend_tile(out)
-            save_png(out.convert("RGB"), PROCESSED / f"{r['asset_id']}.png")
+            save_png(out.convert("RGBA" if preserve else "RGB"), PROCESSED / f"{r['asset_id']}.png")
+        elif mode == "preserve-full-canvas" or r["group"] == "shutter":
+            out = preserve_full_canvas(chroma_alpha(im), w, h)
+            save_png(out, PROCESSED / f"{r['asset_id']}.png")
         else:
             keyed = chroma_alpha(im)
             keyed = despill_edge(keyed)

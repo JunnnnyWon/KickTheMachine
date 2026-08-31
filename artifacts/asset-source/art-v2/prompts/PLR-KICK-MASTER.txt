@@ -1,0 +1,4 @@
+provider: banli
+model: gpt-image-2
+
+Preserve the approved street snack runner identity and derive production frames with fixed 96x128 bottom registration.

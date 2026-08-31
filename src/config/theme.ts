@@ -2,12 +2,63 @@ import { COPY, type UiCopyKey } from './copy.ts';
 import { OBSTACLES } from '../data/obstacles.ts';
 import { SNACKS } from '../data/snacks.ts';
 
-export const PALETTE = ['#17365D', '#4F81BD', '#F2C811', '#EF4444', '#F8FAFC', '#1F2937'] as const;
+export const PALETTE = ['#141B2D', '#2F6BFF', '#FFD447', '#FF5A5F', '#4DE2C5', '#FFF3D6'] as const;
 
-export const ASSET_VERSION = 'grok-v1';
+/**
+ * R2 is intentionally opt-in while the human approval gate is pending.  A
+ * dev-only `?assetVersion=art-v2-r2` preview selects the staging middleware;
+ * production and ordinary local runs continue to use the published R1 cache.
+ */
+const requestedPreview =
+  import.meta.env.DEV &&
+  typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('assetVersion');
+export const ASSET_VERSION = import.meta.env.PROD
+  ? 'art-v2'
+  : (import.meta.env.VITE_KTM_ASSET_VERSION ??
+    (requestedPreview === 'art-v2-r2' ? 'art-v2-r2' : 'art-v2'));
+const STAGING_PREVIEW = ASSET_VERSION === 'art-v2-r2' && import.meta.env.DEV;
+
+export const VISUAL_THEME = {
+  palette: {
+    inkNavy: '#141B2D',
+    cobalt: '#2F6BFF',
+    safetyYellow: '#FFD447',
+    coral: '#FF5A5F',
+    mint: '#4DE2C5',
+    warmCream: '#FFF3D6',
+  },
+  fonts: {
+    display: 'Trebuchet MS, Avenir Next, Arial, sans-serif',
+    body: 'Avenir Next, Trebuchet MS, Arial, sans-serif',
+    mono: 'SFMono-Regular, Menlo, Consolas, monospace',
+  },
+  depth: {
+    far: 0,
+    mid: 1,
+    near: 2,
+    ground: 3,
+    world: 5,
+    player: 7,
+    shutter: 8,
+    vfx: 12,
+    hud: 20,
+    overlay: 25,
+  },
+  vfxScale: {
+    dust: 0.45,
+    spark: 0.35,
+    ring: 0.5,
+    star: 0.4,
+    crown: 0.4,
+    warning: 0.35,
+  },
+} as const;
 
 export function withAssetVersion(path: string): string {
-  return `${path}?v=${ASSET_VERSION}`;
+  const stagingPath =
+    STAGING_PREVIEW && path.startsWith('assets/images/') ? `/__ktm_asset_staging__/${path}` : path;
+  return `${stagingPath}?v=${ASSET_VERSION}`;
 }
 
 export const FRAME_KEYS = {
@@ -39,6 +90,7 @@ export const FRAME_KEYS = {
 
 export const TEXTURE_KEYS = {
   playerAtlas: 'player-atlas',
+  playerCrouchAtlas: 'player-crouch-atlas',
   worldAtlas: 'world-atlas',
   uiAtlas: 'ui-atlas',
   vfxAtlas: 'vfx-atlas',
@@ -67,6 +119,7 @@ export const PLAYER_ANIMS = [
 
 export type ThemeAssetKey =
   | 'player-atlas'
+  | 'player-crouch-atlas'
   | 'world-atlas'
   | 'ui-atlas'
   | 'vfx-atlas'
@@ -105,6 +158,7 @@ const obstacleAssets = Object.fromEntries(
 
 export const THEME_ASSETS = {
   'player-atlas': withAssetVersion('assets/images/player/player-atlas.webp'),
+  'player-crouch-atlas': withAssetVersion('assets/images/player/player-crouch-atlas.png'),
   'world-atlas': withAssetVersion('assets/images/world/world-atlas.webp'),
   'ui-atlas': withAssetVersion('assets/images/ui/ui-atlas.webp'),
   'vfx-atlas': withAssetVersion('assets/images/vfx/vfx-atlas.webp'),

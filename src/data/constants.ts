@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.3.0';
 
 export const LOGICAL_WIDTH = 1280;
 export const LOGICAL_HEIGHT = 720;
@@ -12,6 +12,15 @@ export const PLAYER_BODY_WIDTH = 52;
 export const PLAYER_BODY_HEIGHT = 96;
 export const PLAYER_SPRITE_WIDTH = 96;
 export const PLAYER_SPRITE_HEIGHT = 128;
+export const PLAYER_FOOT_PADDING = 16;
+export const PLAYER_STAND_BODY_WIDTH = 42;
+export const PLAYER_STAND_BODY_HEIGHT = 93;
+export const PLAYER_SLIDE_BODY_HEIGHT = 52;
+export const PLAYER_FOOT_LINE = 112;
+export const OVERHEAD_OBSTACLE_CLEARANCE = 60;
+export const PLAYER_DASH_MS = 300;
+export const PLAYER_DASH_COOLDOWN_MS = 4000;
+export const PLAYER_DASH_SPEED_MULTIPLIER = 1.75;
 
 export const BASE_RUN_SPEED = 260;
 export const SHOES_SPEED_PER_LEVEL = 12;

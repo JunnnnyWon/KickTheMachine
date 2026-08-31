@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { COPY } from '../config/copy.ts';
+import { VISUAL_THEME } from '../config/theme.ts';
 import { HUD, LOGICAL_HEIGHT, LOGICAL_WIDTH, RESULT_PURCHASE_DELAY_MS } from '../data/constants.ts';
 import { UPGRADES, upgradeCost } from '../data/upgrades.ts';
 import type { RoundResult, UpgradeId, UpgradeLevels } from '../types/game.ts';
@@ -18,6 +19,12 @@ export class ResultOverlay {
   private best = 0;
   private wins = 0;
   private isNewBest = false;
+  private readonly upgradeDescriptions: Record<UpgradeId, string> = {
+    kick: 'Kick power: increases value gained from the machine.',
+    shoes: 'Shoes: increases automatic running speed.',
+    luck: 'Luck: increases the chance of rare snacks.',
+    bag: 'Bag: increases maximum carried weight.',
+  };
 
   constructor(scene: Phaser.Scene, onBuy: (id: UpgradeId) => boolean, onAgain: () => void) {
     this.scene = scene;
@@ -48,8 +55,8 @@ export class ResultOverlay {
     this.root.removeAll(true);
     this.root.setVisible(true);
     const bg = this.scene.add
-      .rectangle(0, 0, HUD.result.w, HUD.result.h, 0x111111, 0.94)
-      .setStrokeStyle(4, 0xf8fafc);
+      .rectangle(0, 0, HUD.result.w, HUD.result.h, 0x141b2d, 0.97)
+      .setStrokeStyle(4, 0xffd447);
     const title = result.success
       ? COPY.escaped
       : result.reason === 'TIMEOUT'
@@ -57,23 +64,26 @@ export class ResultOverlay {
         : COPY.caught;
     const heading = this.scene.add
       .text(0, -260, title, {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.display,
         fontSize: '48px',
-        color: result.success ? '#4f81bd' : '#ef4444',
+        color: result.success ? VISUAL_THEME.palette.mint : VISUAL_THEME.palette.coral,
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     const body = this.scene.add
       .text(0, -190, '', {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.body,
         fontSize: '22px',
-        color: '#f8fafc',
+        color: VISUAL_THEME.palette.warmCream,
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     const records = this.scene.add
       .text(0, -150, '', {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.body,
         fontSize: '20px',
-        color: '#f2c811',
+        color: VISUAL_THEME.palette.safetyYellow,
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     this.root.add([bg, heading, body, records]);
@@ -116,42 +126,60 @@ export class ResultOverlay {
       const maxed = cost === null;
       const can = !maxed && coins >= (cost ?? 0);
       const card = this.scene.add
-        .rectangle(x, y, 360, 140, can ? 0x4f81bd : 0x4a4a4a)
-        .setStrokeStyle(4, rec === upgrade.id ? 0xf2c811 : 0x111111);
+        .rectangle(x, y, 360, 140, can ? 0x2f6bff : 0x293149)
+        .setStrokeStyle(4, rec === upgrade.id ? 0xffd447 : 0x4de2c5);
       const label = this.scene.add
         .text(x, y - 24, `${upgrade.displayName}  Lv ${levels[upgrade.id]}${maxed ? ' MAX' : ''}`, {
-          fontFamily: 'Georgia, Times New Roman, serif',
+          fontFamily: VISUAL_THEME.fonts.body,
           fontSize: '22px',
-          color: '#111111',
+          color: '#fff3d6',
+          fontStyle: 'bold',
         })
         .setOrigin(0.5);
       const price = this.scene.add
-        .text(x, y + 20, maxed ? 'MAX' : `${cost} COINS`, {
-          fontFamily: 'Georgia, Times New Roman, serif',
-          fontSize: '20px',
-          color: '#111111',
+        .text(x, y + 28, maxed ? 'MAX' : `${cost} COINS`, {
+          fontFamily: VISUAL_THEME.fonts.mono,
+          fontSize: '18px',
+          color: '#fff3d6',
         })
         .setOrigin(0.5);
-      if (tutorial && rec === upgrade.id) {
-        this.root.add(
-          this.scene.add
-            .text(x + 150, y - 50, COPY.upgrade, { fontSize: '18px', color: '#f2c811' })
-            .setOrigin(0.5),
-        );
-      }
+      const description = this.scene.add
+        .text(x, y + 6, this.upgradeDescriptions[upgrade.id], {
+          fontFamily: VISUAL_THEME.fonts.body,
+          fontSize: '13px',
+          color: '#fff3d6',
+          wordWrap: { width: 320 },
+          align: 'center',
+        })
+        .setOrigin(0.5);
       if (can) {
         card.setInteractive({ useHandCursor: true });
         card.setData('ui', true);
         card.on('pointerup', () => this.buy(upgrade.id));
       }
-      this.root.add([card, label, price]);
+      this.root.add([card, label, description, price]);
+      if (tutorial && rec === upgrade.id) {
+        // Keep the recommendation inside its card.  Adding it before the
+        // cards made the later rectangles paint over the badge and left a
+        // clipped text fragment visible between cards on narrow viewports.
+        const badge = this.scene.add
+          .text(x, y - 54, COPY.upgrade, {
+            fontFamily: VISUAL_THEME.fonts.body,
+            fontSize: '18px',
+            color: VISUAL_THEME.palette.safetyYellow,
+            fontStyle: 'bold',
+          })
+          .setOrigin(0.5);
+        this.root.add(badge);
+      }
     });
-    const again = this.scene.add.rectangle(0, 250, 280, 64, 0xf8fafc);
+    const again = this.scene.add.rectangle(0, 250, 280, 64, 0xffd447);
     const againText = this.scene.add
       .text(0, 250, COPY.runAgain, {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.display,
         fontSize: '24px',
-        color: '#111111',
+        color: '#141b2d',
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     again.setInteractive({ useHandCursor: true }).setData('ui', true);

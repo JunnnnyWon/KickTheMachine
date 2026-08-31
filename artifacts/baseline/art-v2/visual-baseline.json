@@ -1,0 +1,38 @@
+{
+  "assetVersion": "art-v2",
+  "appVersion": "1.3.0",
+  "branch": "codex/art-v2-rebuild",
+  "baselineTag": "v1.2.0",
+  "previousBaselineCommit": "19ff4943f2151beba056220ca15b9712a71678ed",
+  "humanApproval": "PENDING",
+  "snapshots": {
+    "01-menu-chromium-visual-darwin.png": "767b56d0e6c1045292e270b3652456941be10971f85ab1b045f6e45eab5d8dd2",
+    "02-ready-idle-chromium-visual-darwin.png": "e96a0713ffb37a0f39ae4ccb2fc6b1cdb7b88b9c9496c93615b161217e9ef425",
+    "03-charging-chromium-visual-darwin.png": "c70aa2786fc559671d9840f50787129adfe1658ac0c9562c9f9b1b00696df0b8",
+    "04-kick-impact-chromium-visual-darwin.png": "d863faa5ba230ca2a684dae0298b616a9fa07ada7030aa08a134d7129b6bc8d2",
+    "05-run-safe-chromium-visual-darwin.png": "0edcbe73caa1ca86b4ebe1611bc40f9cca29085ad720c7cce82aa17761bd7ed2",
+    "06-run-load-chromium-visual-darwin.png": "1c7684536ddc6c8e3643c9ef7f57911c3c9a83a9907ea7171cf146a575121172",
+    "07-obstacles-chromium-visual-darwin.png": "2a5910bf46c990eda156bedefb86a037fa01b830e18bb4a35214a9d92c91a661",
+    "08-shutter-warning-chromium-visual-darwin.png": "05d30216a51e16e99c5b9f4642f42a6664dd406e1a08e0ece92e699d18f64f56",
+    "09-result-fail-chromium-visual-darwin.png": "b94a6d389834c26b3108b6cc346864d85ff6d1cb95f28191172d6df3c27d7374",
+    "10-result-success-chromium-visual-darwin.png": "d2ea9eaa9029c2eac87933599d983c83a4d984a083059032f26f04bf0a1c43f7",
+    "11-caught-chromium-visual-darwin.png": "025e2172ca1cb925a7b6abe26391497ccf6b5306fef556dcd3c72e9021105ba0",
+    "12-reduced-motion-chromium-visual-darwin.png": "1691737d015af4d1896d8c4d3dcacb7ab8cd0270134dfb42f91a82f4b340dcc9",
+    "13-hud-small-chromium-visual-darwin.png": "db6d564edefdcc6ccdf59e370d536645358be253ed525e5fba1d740ee5323623",
+    "14-grayscale-menu-chromium-visual-darwin.png": "0c1ed1d339049bb5d0d47c3e038142338611b329922ea5d16ac0add2a4c71d08"
+  },
+  "atlases": {
+    "public/assets/images/player/player-atlas.webp": "a3d2edb6472f15a47cefcc2c89b634f786840c970ab48639526e49c4d3734635",
+    "public/assets/images/world/world-atlas.webp": "e99ef9083731d5d5bef9a4a05878cd884dfa62d27eb5ace1d997714f67979d98",
+    "public/assets/images/ui/ui-atlas.webp": "bd8a8ece70895cf3ba74b4406acda71474f7d1a5a5cbaa98c408b5bf7a68f296",
+    "public/assets/images/vfx/vfx-atlas.webp": "27aac93467a0795bc69068224e5cdf84181efcb618c2a91e2cde558afbabe7f5",
+    "public/assets/images/background/bg-far.webp": "0fd9dae782fb9399b6da29c88c54779f69a8aa9d881290fb79f1bb11cd9a36f4",
+    "public/assets/images/background/bg-mid.webp": "2e249971628d16c49ea784c352fc078deede40f352c7bb3b50964ea4a6bc2c70",
+    "public/assets/images/background/bg-near.webp": "58203b90d3ba0d9ffb773ca040598535e3b5ca9149290ecae1c8eb3095f83788"
+  },
+  "gameplayRegression": {
+    "fixture": "tests/fixtures/golden-seeds.json",
+    "contract": "same seed/input as v1.2.0; spawn, collision, collection, speed, shutter gap, result, coins, save unchanged",
+    "status": "AUTOMATED PASS (62 unit, 30 e2e, 4 prod e2e, 100-round soak)"
+  }
+}

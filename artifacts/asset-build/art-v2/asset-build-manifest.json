@@ -1,0 +1,85 @@
+{
+  "assetVersion": "art-v2",
+  "sourceLockSha256": "ed04a99f4e596e8daabf84ac130b44c9b1df30ee908ef95223781c63c2f2950c",
+  "published": false,
+  "tools": {
+    "python": "3.12.11",
+    "pillow": "12.2.0",
+    "atlasBuilder": "ff47e6dff377869782fcaf1ea31b64670a0cbcb142bb6131a5ed7d2e9be73959"
+  },
+  "outputs": [
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/player-atlas.webp",
+      "sha256": "a3d2edb6472f15a47cefcc2c89b634f786840c970ab48639526e49c4d3734635",
+      "bytes": 417782,
+      "width": 2048,
+      "height": 512,
+      "frames": 44
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/player-atlas.json",
+      "sha256": "36291109cff02b358cd77974aebf8f895eff5a468ec76d289c0142d9d09cec52",
+      "bytes": 17915
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/world-atlas.webp",
+      "sha256": "e99ef9083731d5d5bef9a4a05878cd884dfa62d27eb5ace1d997714f67979d98",
+      "bytes": 853284,
+      "width": 2048,
+      "height": 2048,
+      "frames": 33
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/world-atlas.json",
+      "sha256": "e6afab3ba93a3913f2e985c14c43056dc1dfd44b6310c3654158e0448aa42a41",
+      "bytes": 13603
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/ui-atlas.webp",
+      "sha256": "bd8a8ece70895cf3ba74b4406acda71474f7d1a5a5cbaa98c408b5bf7a68f296",
+      "bytes": 56232,
+      "width": 1024,
+      "height": 128,
+      "frames": 12
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/ui-atlas.json",
+      "sha256": "fe00bb92659edf0af8f750b4dbaf31c8b2791cbc4d3eff6a996934b89408d549",
+      "bytes": 4977
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/vfx-atlas.webp",
+      "sha256": "27aac93467a0795bc69068224e5cdf84181efcb618c2a91e2cde558afbabe7f5",
+      "bytes": 267804,
+      "width": 2048,
+      "height": 512,
+      "frames": 6
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/vfx-atlas.json",
+      "sha256": "52f03543b37226407d42fa0e4ee334970d401071e8f95615430887c3648718e0",
+      "bytes": 2620
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/background/bg-far.webp",
+      "sha256": "0fd9dae782fb9399b6da29c88c54779f69a8aa9d881290fb79f1bb11cd9a36f4",
+      "bytes": 35842,
+      "width": 2048,
+      "height": 720
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/background/bg-mid.webp",
+      "sha256": "2e249971628d16c49ea784c352fc078deede40f352c7bb3b50964ea4a6bc2c70",
+      "bytes": 72682,
+      "width": 2048,
+      "height": 720
+    },
+    {
+      "path": "artifacts/asset-build/art-v2/atlases/background/bg-near.webp",
+      "sha256": "58203b90d3ba0d9ffb773ca040598535e3b5ca9149290ecae1c8eb3095f83788",
+      "bytes": 129048,
+      "width": 2048,
+      "height": 720
+    }
+  ]
+}

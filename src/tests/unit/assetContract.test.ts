@@ -38,9 +38,9 @@ describe('KTM-040 asset contract', () => {
   });
 
   it('loads local WebP atlases with cache-busting version', () => {
-    expect(ASSET_VERSION).toBe('grok-v1');
+    expect(ASSET_VERSION).toBe('art-v2');
     expect(THEME_ASSETS['player-atlas']).toContain('player-atlas.webp');
-    expect(THEME_ASSETS['player-atlas']).toContain('v=grok-v1');
+    expect(THEME_ASSETS['player-atlas']).toContain('v=art-v2');
     expect(THEME_ASSETS['player-atlas']).not.toContain('http://');
     expect(THEME_ASSETS['player-atlas']).not.toContain('https://');
     expect(PRODUCTION_ASSETS.version).toBe(ASSET_VERSION);

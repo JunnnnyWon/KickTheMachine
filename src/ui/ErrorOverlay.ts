@@ -7,6 +7,7 @@ export function showFatalError(
   version: string = APP_VERSION,
 ): void {
   element.hidden = false;
+  element.className = 'ktm-error-panel';
   element.replaceChildren();
   const title = document.createElement('h2');
   title.textContent = 'Something broke';

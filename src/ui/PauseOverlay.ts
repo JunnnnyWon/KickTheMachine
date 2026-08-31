@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH, RESUME_COUNTDOWN_MS } from '../data/constants.ts';
 import { COPY } from '../config/copy.ts';
+import { VISUAL_THEME } from '../config/theme.ts';
 
 export class PauseOverlay {
   private readonly root: Phaser.GameObjects.Container;
@@ -12,12 +13,13 @@ export class PauseOverlay {
       .container(LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2)
       .setScrollFactor(0)
       .setDepth(25);
-    const bg = scene.add.rectangle(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0x000000, 0.55);
+    const bg = scene.add.rectangle(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0x141b2d, 0.78);
     this.label = scene.add
       .text(0, 0, COPY.pause, {
-        fontFamily: 'Georgia, Times New Roman, serif',
+        fontFamily: VISUAL_THEME.fonts.display,
         fontSize: '48px',
-        color: '#f4f0e6',
+        color: VISUAL_THEME.palette.warmCream,
+        fontStyle: 'bold',
       })
       .setOrigin(0.5);
     this.root.add([bg, this.label]);

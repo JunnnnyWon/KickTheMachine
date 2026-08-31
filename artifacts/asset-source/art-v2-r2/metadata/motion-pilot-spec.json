@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "art-v2-r2",
+  "status": "SPEC_ONLY_APPROVAL_PENDING",
+  "identityReference": "artifacts/asset-source/art-v2-r2/masters/player-master-banli-corrected.png",
+  "facing": "screen-left",
+  "canvasContract": {
+    "width": 96,
+    "height": 128,
+    "alphaBboxHeightMin": 118,
+    "alphaBboxHeightMax": 124,
+    "baselineTolerancePx": 2,
+    "torsoCenterTolerancePx": 4,
+    "headHeightTolerancePx": 4,
+    "normalizeMode": "bottom-register"
+  },
+  "generationRules": {
+    "providerOrder": ["banli", "imagegen"],
+    "providerOutputRequiredPerFrame": true,
+    "localPoseSynthesisAllowed": false,
+    "referencesRequired": ["identityReference", "poseBoard", "previousApprovedFrame"],
+    "banliQualityAttempts": 2,
+    "banliTechnicalRetries": 1,
+    "imagegenQualityAttempts": 2
+  },
+  "families": {
+    "run": {
+      "loop": true,
+      "frames": [
+        {
+          "assetId": "player-run-00",
+          "frameIndex": 0,
+          "phase": "left-contact",
+          "supportFoot": "left",
+          "legs": "left heel contacts screen-left ahead of hips; right leg reaches screen-right behind",
+          "arms": "right arm swings screen-left; left arm swings screen-right",
+          "torso": "slight forward lean, hips at neutral height",
+          "previousApprovedFrame": "identityReference",
+          "loopTarget": "player-run-07"
+        },
+        {
+          "assetId": "player-run-01",
+          "frameIndex": 1,
+          "phase": "left-recoil",
+          "supportFoot": "left",
+          "legs": "left knee compresses under the torso; right toes trail behind and begin lifting",
+          "arms": "right elbow passes the chest; left arm reaches back",
+          "torso": "lowest run pose with controlled forward lean",
+          "previousApprovedFrame": "player-run-00"
+        },
+        {
+          "assetId": "player-run-02",
+          "frameIndex": 2,
+          "phase": "left-passing",
+          "supportFoot": "left",
+          "legs": "left foot is directly below hips; right knee passes forward toward screen-left",
+          "arms": "arms cross neutral in opposition to the legs",
+          "torso": "rising from recoil, head remains level",
+          "previousApprovedFrame": "player-run-01"
+        },
+        {
+          "assetId": "player-run-03",
+          "frameIndex": 3,
+          "phase": "left-high-point",
+          "supportFoot": "none-flight",
+          "legs": "left leg extends behind toward screen-right; right knee leads screen-left; both feet clear ground",
+          "arms": "left arm begins forward swing; right arm begins rear swing",
+          "torso": "highest run pose, forward lean unchanged",
+          "previousApprovedFrame": "player-run-02"
+        },
+        {
+          "assetId": "player-run-04",
+          "frameIndex": 4,
+          "phase": "right-contact",
+          "supportFoot": "right",
+          "legs": "right heel contacts screen-left ahead of hips; left leg reaches screen-right behind",
+          "arms": "left arm swings screen-left; right arm swings screen-right",
+          "torso": "mirror rhythm of frame 0 without mirroring costume details",
+          "previousApprovedFrame": "player-run-03"
+        },
+        {
+          "assetId": "player-run-05",
+          "frameIndex": 5,
+          "phase": "right-recoil",
+          "supportFoot": "right",
+          "legs": "right knee compresses under the torso; left toes trail behind and begin lifting",
+          "arms": "left elbow passes the chest; right arm reaches back",
+          "torso": "lowest run pose, identity and bag placement unchanged",
+          "previousApprovedFrame": "player-run-04"
+        },
+        {
+          "assetId": "player-run-06",
+          "frameIndex": 6,
+          "phase": "right-passing",
+          "supportFoot": "right",
+          "legs": "right foot is directly below hips; left knee passes forward toward screen-left",
+          "arms": "arms cross neutral in opposition to the legs",
+          "torso": "rising from recoil, head remains level",
+          "previousApprovedFrame": "player-run-05"
+        },
+        {
+          "assetId": "player-run-07",
+          "frameIndex": 7,
+          "phase": "right-high-point",
+          "supportFoot": "none-flight",
+          "legs": "right leg extends behind toward screen-right; left knee leads screen-left; both feet clear ground",
+          "arms": "right arm begins forward swing; left arm begins rear swing",
+          "torso": "highest run pose and a continuous lead-in to frame 0",
+          "previousApprovedFrame": "player-run-06",
+          "loopTarget": "player-run-00"
+        }
+      ]
+    },
+    "kick": {
+      "loop": false,
+      "contactFrame": "player-kick-03",
+      "frames": [
+        {
+          "assetId": "player-kick-00",
+          "frameIndex": 0,
+          "phase": "anticipation",
+          "supportFoot": "right",
+          "legs": "right foot plants behind the hips; left foot reaches lightly toward the machine at screen-left",
+          "arms": "both elbows widen to prepare balance",
+          "torso": "weight shifts screen-right away from the machine",
+          "previousApprovedFrame": "identityReference"
+        },
+        {
+          "assetId": "player-kick-01",
+          "frameIndex": 1,
+          "phase": "load",
+          "supportFoot": "right",
+          "legs": "right knee bends deeply; left foot withdraws under the hips",
+          "arms": "left arm draws back; right forearm guards the chest",
+          "torso": "hips lower with visible stored force",
+          "previousApprovedFrame": "player-kick-00"
+        },
+        {
+          "assetId": "player-kick-02",
+          "frameIndex": 2,
+          "phase": "chamber",
+          "supportFoot": "right",
+          "legs": "right foot stays planted; left knee lifts high toward screen-left with heel tucked",
+          "arms": "right arm counters backward; left arm braces forward",
+          "torso": "hips rotate slightly toward the machine without changing side-view readability",
+          "previousApprovedFrame": "player-kick-01"
+        },
+        {
+          "assetId": "player-kick-03",
+          "frameIndex": 3,
+          "phase": "impact",
+          "supportFoot": "right",
+          "legs": "right leg is braced; left leg fully extends screen-left and the sole contacts the approved machine strike point",
+          "arms": "arms snap into opposing balance with no duplicated limbs",
+          "torso": "strong forward compression while head and costume identity remain fixed",
+          "previousApprovedFrame": "player-kick-02",
+          "registrationReference": "approved vending-machine master strike point"
+        },
+        {
+          "assetId": "player-kick-04",
+          "frameIndex": 4,
+          "phase": "recoil",
+          "supportFoot": "right",
+          "legs": "right foot remains planted; left knee retracts sharply from the machine",
+          "arms": "arms reverse the impact counter-swing",
+          "torso": "hips pull screen-right while baseline remains stable",
+          "previousApprovedFrame": "player-kick-03"
+        },
+        {
+          "assetId": "player-kick-05",
+          "frameIndex": 5,
+          "phase": "recovery",
+          "supportFoot": "right",
+          "legs": "left foot lowers toward a neutral stance; right knee straightens without sliding",
+          "arms": "arms settle toward the run-ready silhouette",
+          "torso": "returns to the approved neutral forward lean",
+          "previousApprovedFrame": "player-kick-04"
+        }
+      ]
+    }
+  }
+}

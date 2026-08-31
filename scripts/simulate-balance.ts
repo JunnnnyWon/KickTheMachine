@@ -7,13 +7,19 @@ import { computeRunSpeed } from '../src/systems/speed.ts';
 import { shutterSpeed } from '../src/systems/ShutterSystem.ts';
 import { ScoreWeightSystem } from '../src/systems/ScoreWeightSystem.ts';
 import { CollisionResolver } from '../src/systems/CollisionResolver.ts';
+import { judgeObstacleCrossing } from '../src/systems/ObstacleJudge.ts';
+import { analyzePlayability } from '../src/systems/PlayabilityAnalysis.ts';
 import {
   EXIT_X,
+  GRAVITY_Y,
+  GROUND_Y,
+  JUMP_VELOCITY,
   PLAYER_START_X,
   RUN_TIMEOUT_MS,
   SHUTTER_CAPTURE_GAP,
   SHUTTER_START_X,
 } from '../src/data/constants.ts';
+import { OBSTACLE_BY_ID } from '../src/data/obstacles.ts';
 import { SeededRng } from '../src/core/SeededRng.ts';
 import type { ShiftLevel, SnackId } from '../src/types/game.ts';
 
@@ -40,12 +46,6 @@ function collectChance(profile: Profile, band: string, load: number, shift: Shif
   return 0.78;
 }
 
-function avoidChance(profile: Profile, obstacleId: string): number {
-  const jumpable = obstacleId === 'can' || obstacleId === 'puddle';
-  const base = profile === 'CAUTIOUS' ? 0.95 : profile === 'GREEDY' ? 0.75 : 0.85;
-  return jumpable ? Math.min(0.98, base + 0.12) : base;
-}
-
 function simulate(seed: number, shift: ShiftLevel, profile: Profile) {
   const kick = resolveKick(chargeMs(profile), 0);
   const layout = generateLayout({
@@ -64,6 +64,18 @@ function simulate(seed: number, shift: ShiftLevel, profile: Profile) {
   let shutterX = SHUTTER_START_X;
   let t = 0;
   const dt = 16;
+  const routeSpeed = computeRunSpeed({
+    shoesLevel: 0,
+    bagLevel: 0,
+    totalWeight: 0,
+    stumbleMultiplier: 1,
+  });
+  const route = analyzePlayability(layout.obstacles, routeSpeed);
+  let nextJump = 0;
+  let footY = GROUND_Y;
+  let velocityY = 0;
+  let previousX = x;
+  let previousFootY = footY;
   const snackDone = new Set<string>();
   const obstacleDone = new Set<string>();
   while (t < RUN_TIMEOUT_MS) {
@@ -74,7 +86,24 @@ function simulate(seed: number, shift: ShiftLevel, profile: Profile) {
       totalWeight: scores.totalWeight(),
       stumbleMultiplier: hits.stumbleMultiplier(t),
     });
+    const wasGrounded = footY >= 609.999 && velocityY >= 0;
+    if (
+      wasGrounded &&
+      route.jumpStartsMs[nextJump] !== undefined &&
+      t >= route.jumpStartsMs[nextJump]!
+    ) {
+      velocityY = JUMP_VELOCITY;
+      nextJump += 1;
+    }
+    previousX = x;
+    previousFootY = footY;
     x -= speed * (dt / 1000);
+    velocityY += GRAVITY_Y * (dt / 1000);
+    footY += velocityY * (dt / 1000);
+    if (footY >= GROUND_Y) {
+      footY = GROUND_Y;
+      velocityY = 0;
+    }
     shutterX -= shutterSpeed(shift, t / 1000) * (dt / 1000);
     const load = scores.totalWeight() / 9;
     for (const snack of layout.snacks) {
@@ -89,14 +118,25 @@ function simulate(seed: number, shift: ShiftLevel, profile: Profile) {
     }
     for (const obstacle of layout.obstacles) {
       if (obstacleDone.has(obstacle.instanceId)) continue;
-      if (Math.abs(x - obstacle.worldX) > 40) continue;
+      const definition = OBSTACLE_BY_ID[obstacle.obstacleId];
+      if (!definition) continue;
+      const crossing = judgeObstacleCrossing({
+        previousX,
+        currentX: x,
+        obstacleX: obstacle.worldX,
+        previousFootY,
+        currentFootY: footY,
+        obstacleId: obstacle.obstacleId,
+        sensorHeight: definition.sensorHeight,
+      });
+      if (!crossing.crossed) continue;
       obstacleDone.add(obstacle.instanceId);
-      if (rng.next() > avoidChance(profile, obstacle.obstacleId)) {
+      if (crossing.outcome === 'HIT') {
         hits.resolve({
           instanceId: obstacle.instanceId,
           obstacleId: obstacle.obstacleId,
           nowMs: t,
-          airborne: false,
+          airborne: crossing.airborne,
           scores,
         });
       }

@@ -6,6 +6,7 @@ import hashlib
 import json
 import shutil
 import sys
+import argparse
 from pathlib import Path
 
 from PIL import Image
@@ -18,6 +19,8 @@ from paths import (
     PROCESSED,
     PUBLIC_IMAGES,
     REPO,
+    ASSET_VERSION,
+    PUBLISH,
 )
 
 OPTIONAL_RUNTIME = {"player-bag-low", "player-bag-mid", "player-bag-full"}
@@ -96,7 +99,34 @@ def write_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def report_path(path: Path) -> str:
+    """Render repo-relative paths while permitting an external staging root."""
+
+    try:
+        return str(path.relative_to(REPO)).replace("\\", "/")
+    except ValueError:
+        return str(path).replace("\\", "/")
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--asset-version")
+    ap.add_argument("--build-root")
+    ap.add_argument("--publish", action="store_true")
+    args = ap.parse_args()
+    publish = PUBLISH or args.publish
+    if publish and ASSET_VERSION.startswith("art-v2"):
+        lock_path = BUILD_MANIFEST.parent / "asset-lock.json"
+        if not lock_path.exists():
+            raise SystemExit(
+                f"REFUSING publish for {ASSET_VERSION}: asset-lock.json is missing; human approval is required"
+            )
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+        status = lock.get("humanApproval", {}).get("status")
+        if status != "APPROVED":
+            raise SystemExit(
+                f"REFUSING publish for {ASSET_VERSION}: humanApproval.status={status!r}; staging only"
+            )
     ATLAS_BUILD.mkdir(parents=True, exist_ok=True)
     plan = json.loads(ATLAS_PLAN.read_text(encoding="utf-8"))
     rows = list(csv.DictReader(MANIFEST_CSV.open(encoding="utf-8-sig")))
@@ -138,8 +168,8 @@ def main() -> None:
         atlas_json = {
             "frames": frames,
             "meta": {
-                "app": "KTM Grok Asset Pipeline",
-                "version": "1.2.0",
+                "app": "KTM Art Asset Pipeline",
+                "version": ASSET_VERSION,
                 "image": img_path.name,
                 "format": "RGBA8888",
                 "size": {"w": w, "h": h},
@@ -156,13 +186,14 @@ def main() -> None:
             dest_dir = PUBLIC_IMAGES / "player"
         else:
             dest_dir = PUBLIC_IMAGES / "world"
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(img_path, dest_dir / img_path.name)
-        shutil.copy2(json_path, dest_dir / json_path.name)
+        if publish:
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(img_path, dest_dir / img_path.name)
+            shutil.copy2(json_path, dest_dir / json_path.name)
         print(f"BUILT {atlas}: {w}x{h}, {len(items)} frames")
         outputs.append(
             {
-                "path": str((dest_dir / img_path.name).relative_to(REPO)).replace("\\", "/"),
+                "path": report_path((dest_dir if publish else ATLAS_BUILD) / img_path.name),
                 "sha256": sha256_file(img_path),
                 "bytes": img_path.stat().st_size,
                 "width": w,
@@ -172,7 +203,7 @@ def main() -> None:
         )
         outputs.append(
             {
-                "path": str((dest_dir / json_path.name).relative_to(REPO)).replace("\\", "/"),
+                "path": report_path((dest_dir if publish else ATLAS_BUILD) / json_path.name),
                 "sha256": sha256_file(json_path),
                 "bytes": json_path.stat().st_size,
             }
@@ -187,11 +218,15 @@ def main() -> None:
         if not src.exists():
             raise SystemExit(f"MISSING {src}")
         dest = bg_out / f"bg-{name}.webp"
-        Image.open(src).convert("RGB").save(dest, "WEBP", quality=82, method=6)
-        shutil.copy2(dest, bg_pub / dest.name)
+        source = Image.open(src)
+        mode = "RGB" if name == "far" else "RGBA"
+        source.convert(mode).save(dest, "WEBP", quality=82, method=6)
+        if publish:
+            bg_pub.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(dest, bg_pub / dest.name)
         outputs.append(
             {
-                "path": str((bg_pub / dest.name).relative_to(REPO)).replace("\\", "/"),
+                "path": report_path((bg_pub if publish else bg_out) / dest.name),
                 "sha256": sha256_file(dest),
                 "bytes": dest.stat().st_size,
                 "width": 2048,
@@ -209,7 +244,7 @@ def main() -> None:
         PUBLIC_IMAGES / "background" / "bg-mid.png",
         PUBLIC_IMAGES / "background" / "bg-near.png",
     ):
-        if leftover.exists():
+        if publish and leftover.exists():
             leftover.unlink()
 
     py_ver = sys.version.split()[0]
@@ -220,8 +255,9 @@ def main() -> None:
     write_json(
         BUILD_MANIFEST,
         {
-            "assetVersion": "grok-v1",
-            "sourceLockSha256": sha256_file(REPO / "artifacts/asset-source/grok-v1/checksums-source.sha256"),
+            "assetVersion": ASSET_VERSION,
+            "sourceLockSha256": sha256_file(REPO / f"artifacts/asset-source/{ASSET_VERSION}/checksums-source.sha256"),
+            "published": publish,
             "tools": {
                 "python": py_ver,
                 "pillow": PIL.__version__,

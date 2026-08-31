@@ -1,6 +1,6 @@
 {
-  "rounds": 100,
-  "durationMs": 358485,
+  "rounds": 2,
+  "durationMs": 7307,
   "ok": true,
   "listenersStart": 1,
   "listenersEnd": 1

@@ -153,6 +153,45 @@ export const PATTERNS = [
       { band: 'ground', d: 320 },
     ],
   },
+  {
+    id: 'P11_LOW_CART',
+    difficulty: 1,
+    minShift: 1,
+    shift5Only: false,
+    firstSegmentAllowed: false,
+    obstacles: [{ id: 'cart', d: 250, overhead: true }],
+    snacks: [
+      { band: 'low', d: 150 },
+      { band: 'ground', d: 250 },
+      { band: 'high', d: 350 },
+    ],
+  },
+  {
+    id: 'P12_OVERHEAD_SIGN',
+    difficulty: 1,
+    minShift: 1,
+    shift5Only: false,
+    firstSegmentAllowed: false,
+    obstacles: [{ id: 'sign', d: 230, overhead: true }],
+    snacks: [
+      { band: 'low', d: 140 },
+      { band: 'ground', d: 230 },
+      { band: 'high', d: 340 },
+    ],
+  },
+  {
+    id: 'P13_OVERHEAD_BOX',
+    difficulty: 2,
+    minShift: 2,
+    shift5Only: false,
+    firstSegmentAllowed: false,
+    obstacles: [{ id: 'box', d: 255, overhead: true }],
+    snacks: [
+      { band: 'low', d: 150 },
+      { band: 'premium', d: 255 },
+      { band: 'ground', d: 350 },
+    ],
+  },
 ] as const satisfies readonly PatternDefinition[];
 
 export const PATTERN_BY_ID: Record<PatternId, PatternDefinition> = indexById(PATTERNS);
